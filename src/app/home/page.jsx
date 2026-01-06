@@ -1,19 +1,27 @@
 import React from 'react'
 import HeroSection from './components/HeroSection'
-import Header from './components/Header'
-import Footer from './components/Footer'
+import Teams from './components/team/Team'
+import Category from './components/category/Category'
+import FriendShipWork from './components/FriendShipWork'
+import Featured from './components/Featured/Featured'
 
 function HomePage() {
   return <>
   <div className='bg-gray-100 w-full h-full mx-auto'>
     <div>
-      <Header />
-    </div>
-    <div>
       <HeroSection />
     </div>
     <div>
-      <Footer />
+      <Teams />
+    </div>
+    <div>
+      <Category />
+    </div>
+    <div>
+      <FriendShipWork />
+    </div>
+    <div>
+      <Featured />
     </div>
     </div>
   </>
