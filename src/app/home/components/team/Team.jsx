@@ -1,21 +1,44 @@
+"use client";
 import React from "react";
 import { Logos } from "./logo";
+
+import "react-multi-carousel/lib/styles.css";
+import Carousel from "react-multi-carousel";
+
 const Team = () => {
+  const responsive = {
+    superLargeDesktop: {
+      // the naming can be any, depends on you.
+      breakpoint: { max: 4000, min: 3000 },
+      items: 5,
+    },
+    desktop: {
+      breakpoint: { max: 3000, min: 1024 },
+      items: 3,
+    },
+    tablet: {
+      breakpoint: { max: 1024, min: 640 },
+      items: 2,
+    },
+    mobile: {
+      breakpoint: { max: 639, min: 0 },
+      items: 1,
+    },
+  };
+
   return (
-    <div className="bg-white w-full py-6 flex flex-col gap-6 justify-center items-center">
-      <div className="text-xs sm:text-sm text-gray-700">
+    <div className="bg-white py-6 px-4 flex flex-col gap-6">
+      <div className="text-xs sm:text-sm text-gray-700 text-center">
         TRUSTED BY TEAMS THAT CARE ABOUT PEOPLE
       </div>
-      <div className="flex flex-row gap-4 justify-center w-full overflow-hidden overflow-x-auto scroll-smooth">
+
+      <Carousel responsive={responsive} autoPlay autoPlaySpeed={5000} itemClass="flex justify-center">
         {Logos.map((item) => (
-          <div
-            key={item.id}
-            className="min-w-[140px] h-20 flex items-center justify-center"
-          >
+          <div key={item.id} className="h-20">
             <img src={item.src} alt={item.name} className="h-20" />
           </div>
         ))}
-      </div>
+      </Carousel>
     </div>
   );
 };

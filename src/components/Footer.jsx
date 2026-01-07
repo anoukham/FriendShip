@@ -43,16 +43,16 @@ const Footer = () => {
                 sm:max-h-full`}
             >
               <div className="flex flex-col gap-1 text-gray-600">
-                <a className="hover:text-gray-900" href="">
+                <a className="hover:text-black" href="">
                   Browse Jobs
                 </a>
-                <a className="hover:text-gray-900" href="">
+                <a className="hover:text-black" href="">
                   Browse Companies
                 </a>
-                <a className="hover:text-gray-900" href="">
+                <a className="hover:text-black" href="">
                   Salary Search
                 </a>
-                <a className="hover:text-gray-900" href="">
+                <a className="hover:text-black" href="">
                   Career Advice
                 </a>
               </div>
@@ -78,16 +78,16 @@ const Footer = () => {
                 sm:max-h-full`}
             >
               <div className="flex flex-col gap-1 text-gray-600">
-                <a className="hover:text-gray-900" href="">
+                <a className="hover:text-black" href="">
                   Post a Job
                 </a>
-                <a className="hover:text-gray-900" href="">
+                <a className="hover:text-black" href="">
                   Pricing
                 </a>
-                <a className="hover:text-gray-900" href="">
+                <a className="hover:text-black" href="">
                   Hiring Solutions
                 </a>
-                <a className="hover:text-gray-900" href="">
+                <a className="hover:text-black" href="">
                   Resources
                 </a>
               </div>
@@ -113,16 +113,16 @@ const Footer = () => {
                 sm:max-h-full`}
             >
               <div className="flex flex-col gap-1 text-gray-600">
-                <a className="hover:text-gray-900" href="">
+                <a className="hover:text-black" href="">
                   About Us
                 </a>
-                <a className="hover:text-gray-900" href="">
+                <a className="hover:text-black" href="">
                   Contact
                 </a>
-                <a className="hover:text-gray-900" href="">
+                <a className="hover:text-black" href="">
                   Privacy Policy
                 </a>
-                <a className="hover:text-gray-900" href="">
+                <a className="hover:text-black" href="">
                   Terms of Service
                 </a>
               </div>

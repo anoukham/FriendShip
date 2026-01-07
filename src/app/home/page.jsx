@@ -4,6 +4,8 @@ import Teams from './components/team/Team'
 import Category from './components/category/Category'
 import FriendShipWork from './components/FriendShipWork'
 import Featured from './components/Featured/Featured'
+import ManageWork from './components/ManageWork'
+import Testtionminal from './components/testtionminal/Testtionminal'
 
 function HomePage() {
   return <>
@@ -22,6 +24,12 @@ function HomePage() {
     </div>
     <div>
       <Featured />
+    </div>
+    <div>
+      <ManageWork />
+    </div>
+    <div>
+      <Testtionminal />
     </div>
     </div>
   </>

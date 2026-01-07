@@ -10,9 +10,9 @@ const Featured = () => {
           Hand-picked jobs from companies with verified great cultures.
         </div>
       </div>
-      <div className="flex md:grid md:grid-cols-3 overflow-hidden overflow-x-auto gap-4">
-        {Works.map((item) => (
-          <div
+      <div className="grid md:grid-cols-3 overflow-hidden overflow-x-auto gap-4">
+        {Works.map((item,index) => (
+         index<6&& <div
             key={item.id}
             className="bg-white my-4 rounded-xl p-4 flex flex-col gap-4"
           >
@@ -20,7 +20,9 @@ const Featured = () => {
               <div className="font-bold rounded bg-gray-200 py-2 px-4">
                 {item.username?.charAt(0).toUpperCase()}
               </div>
-              <div></div>
+              <div className={`${item.postime}`}>
+
+              </div>
             </div>
             <div className="flex flex-col gap-2">
               <div className="font-bold text-sm">{item.name}</div>
