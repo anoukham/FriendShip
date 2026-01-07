@@ -14,7 +14,7 @@ const Team = () => {
     },
     desktop: {
       breakpoint: { max: 3000, min: 1024 },
-      items: 3,
+      items: 5,
     },
     tablet: {
       breakpoint: { max: 1024, min: 640 },
@@ -27,8 +27,8 @@ const Team = () => {
   };
 
   return (
-    <div className="bg-white py-6 px-4 flex flex-col gap-6">
-      <div className="text-xs sm:text-sm text-gray-700 text-center">
+    <div className="bg-white py-12 px-4 flex flex-col gap-4">
+      <div className="text-xs sm:text-sm text-slate-500 text-center">
         TRUSTED BY TEAMS THAT CARE ABOUT PEOPLE
       </div>
 

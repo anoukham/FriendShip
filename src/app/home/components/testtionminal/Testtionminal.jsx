@@ -26,7 +26,7 @@ const Testtionminal = () => {
     },
   };
   return (
-    <div className="px-4 py-8 lg:p-14 flex flex-col gap-8">
+    <div className="px-4 py-8 lg:py-14 flex flex-col gap-8 container mx-auto">
       <div className="font-bold sm:text-2xl text-center">Success Stories</div>
       <Carousel
         responsive={responsive}
@@ -43,7 +43,8 @@ const Testtionminal = () => {
                 flex flex-col gap-4 
                 bg-white p-4 rounded-2xl shadow
                 w-[80%] sm:w-[250px] md:w-[280px] lg:w-[280px] 
-                min-w-[200px] max-w-[320px]
+                min-w-[320px] max-w-[320px]
+
               "
             >
               <div className="flex gap-1">

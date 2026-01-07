@@ -4,7 +4,7 @@ import React from "react";
 const ManageWork = () => {
   return (
     <div className="px-4 py-8 lg:py-12 lg:px-14 bg-white">
-      <div className="grid sm:grid-cols-2 grid-cols-1 bg-gray-100 rounded-xl sm:rounded-2xl divide-y sm:divide-y-0 sm:divide-x divide-gray-300">
+      <div className="container mx-auto grid sm:grid-cols-2 grid-cols-1 bg-gray-100 rounded-xl sm:rounded-2xl divide-y sm:divide-y-0 sm:divide-x divide-gray-300">
         <div className="p-8 flex flex-col gap-4">
           <div className="text-blue-500 font-bold text-[10px] sm:text-xs bg-blue-100 w-fit py-1 px-2 rounded-full">
             FOR CANDIDATES
@@ -51,7 +51,7 @@ const ManageWork = () => {
               <div>Fast-track hiring process tools</div>
             </div>
           </div>
-          <div className="flex flex-col flex-1 justify-end text-green-500 font-bold text-sm hover:text-green-600 hover:scale-101">
+          <div className="flex flex-col cursor-pointer flex-1 justify-end text-green-500 font-bold text-sm hover:text-green-600 hover:scale-101">
             Upload your resume ￫
           </div>
         </div>

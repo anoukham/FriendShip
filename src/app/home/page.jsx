@@ -9,28 +9,14 @@ import Testtionminal from './components/testtionminal/Testtionminal'
 
 function HomePage() {
   return <>
-  <div className='bg-gray-100 w-full h-full mx-auto'>
-    <div>
+    <div className='bg-gray-100 w-full h-full mx-auto'>
       <HeroSection />
-    </div>
-    <div>
       <Teams />
-    </div>
-    <div>
       <Category />
-    </div>
-    <div>
       <FriendShipWork />
-    </div>
-    <div>
       <Featured />
-    </div>
-    <div>
       <ManageWork />
-    </div>
-    <div>
       <Testtionminal />
-    </div>
     </div>
   </>
 }

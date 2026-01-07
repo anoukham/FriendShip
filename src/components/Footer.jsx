@@ -11,7 +11,7 @@ const Footer = () => {
   };
 
   return (
-    <footer className="bg-white w-full px-4 lg:px-14">
+    <footer className="bg-white w-full px-4 lg:px-14 container mx-auto text-sm">
       <div className="py-8 lg:py-12 flex flex-col lg:flex-row gap-10">
         <div className="flex flex-col w-full gap-4 lg:w-1/5 sm:items-center lg:items-start">
           <div className="flex gap-2 items-center">
@@ -133,7 +133,7 @@ const Footer = () => {
 
       <hr className="text-gray-300" />
 
-      <div className="flex justify-between py-4">
+      <div className="flex justify-between py-6">
         <div className="text-xs sm:text-sm text-gray-600">
           © 2023 FriendShip Inc. All rights reserved.
         </div>
