@@ -11,7 +11,7 @@ const Footer = () => {
   };
 
   return (
-    <footer className="bg-white w-full px-4 lg:px-14">
+    <footer className="bg-white w-full px-4 lg:px-14 container mx-auto text-sm">
       <div className="py-8 lg:py-12 flex flex-col lg:flex-row gap-10">
         <div className="flex flex-col w-full gap-4 lg:w-1/5 sm:items-center lg:items-start">
           <div className="flex gap-2 items-center">
@@ -43,16 +43,16 @@ const Footer = () => {
                 sm:max-h-full`}
             >
               <div className="flex flex-col gap-1 text-gray-600">
-                <a className="hover:text-gray-900" href="">
+                <a className="hover:text-black" href="">
                   Browse Jobs
                 </a>
-                <a className="hover:text-gray-900" href="">
+                <a className="hover:text-black" href="">
                   Browse Companies
                 </a>
-                <a className="hover:text-gray-900" href="">
+                <a className="hover:text-black" href="">
                   Salary Search
                 </a>
-                <a className="hover:text-gray-900" href="">
+                <a className="hover:text-black" href="">
                   Career Advice
                 </a>
               </div>
@@ -78,16 +78,16 @@ const Footer = () => {
                 sm:max-h-full`}
             >
               <div className="flex flex-col gap-1 text-gray-600">
-                <a className="hover:text-gray-900" href="">
+                <a className="hover:text-black" href="">
                   Post a Job
                 </a>
-                <a className="hover:text-gray-900" href="">
+                <a className="hover:text-black" href="">
                   Pricing
                 </a>
-                <a className="hover:text-gray-900" href="">
+                <a className="hover:text-black" href="">
                   Hiring Solutions
                 </a>
-                <a className="hover:text-gray-900" href="">
+                <a className="hover:text-black" href="">
                   Resources
                 </a>
               </div>
@@ -113,16 +113,16 @@ const Footer = () => {
                 sm:max-h-full`}
             >
               <div className="flex flex-col gap-1 text-gray-600">
-                <a className="hover:text-gray-900" href="">
+                <a className="hover:text-black" href="">
                   About Us
                 </a>
-                <a className="hover:text-gray-900" href="">
+                <a className="hover:text-black" href="">
                   Contact
                 </a>
-                <a className="hover:text-gray-900" href="">
+                <a className="hover:text-black" href="">
                   Privacy Policy
                 </a>
-                <a className="hover:text-gray-900" href="">
+                <a className="hover:text-black" href="">
                   Terms of Service
                 </a>
               </div>
@@ -133,7 +133,7 @@ const Footer = () => {
 
       <hr className="text-gray-300" />
 
-      <div className="flex justify-between py-4">
+      <div className="flex justify-between py-6">
         <div className="text-xs sm:text-sm text-gray-600">
           © 2023 FriendShip Inc. All rights reserved.
         </div>
