@@ -24,11 +24,11 @@ const Header = () => {
             <div className="font-bold text-xl">FriendShip</div>
           </div>
 
-          <div className="hidden lg:flex justify-center items-center gap-4">
-            <a className='hover:font-bold hover:scale-105' href="">Find Jobs</a>
-            <a className='hover:font-bold hover:scale-105' href="">Companies</a>
-            <a className='hover:font-bold hover:scale-105' href="">Salaries</a>
-            <a className='hover:font-bold hover:scale-105' href="">Create Advice</a>
+          <div className="hidden lg:flex justify-center items-center gap-4 text-sm">
+            <a className='hover:font-bold hover:scale-105 transform transition-all duration-300 ease-in-out' href="">Find Jobs</a>
+            <a className='hover:font-bold hover:scale-105 transform transition-all duration-300 ease-in-out' href="">Companies</a>
+            <a className='hover:font-bold hover:scale-105 transform transition-all duration-300 ease-in-out' href="">Salaries</a>
+            <a className='hover:font-bold hover:scale-105 transform transition-all duration-300 ease-in-out' href="">Create Advice</a>
           </div>
 
           <div className="flex justify-end lg:gap-4">
