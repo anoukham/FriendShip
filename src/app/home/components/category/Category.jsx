@@ -9,7 +9,7 @@ const Category = () => {
           View all categories ￫
         </div>
       </div>
-      <div className="w-full flex flex-row gap-4 mt-8">
+      <div className="w-full flex flex-row flex-wrap gap-4 mt-8">
         {categoryList.map((item) => {
           const Icon = item.icon;
           return (

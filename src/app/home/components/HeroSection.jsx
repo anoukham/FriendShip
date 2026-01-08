@@ -3,7 +3,7 @@ import React from "react";
 //py-16 = paddingtop:64px + paddingbottom:64px
 function HeroSection() {
   return (
-    <div className="flex flex-col py-16 mb-6 lg:py-16 px-4 lg:px-0 container  mx-auto lg:pt-[calc(64px+64px)] lg:flex-row gap-8 items-center">
+    <div className="flex flex-col py-16 mb-6 lg:py-16 px-4 lg:px-0 container mx-auto lg:pt-[calc(64px+64px)] lg:flex-row gap-8 items-center">
       <div className="lg:w-1/2">
         <div className="flex w-fit gap-2 py-1 my-4 items-center bg-blue-100 px-3 rounded-2xl">
           <BadgeCheck className="text-blue-500 w-4 h-4 sm:w-5 sm:h-5" />
