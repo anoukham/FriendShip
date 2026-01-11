@@ -3,7 +3,7 @@ import React from "react";
 
 const OurPurpose = () => {
   return (
-    <div className="container mx-auto px-4 py-8 md:px-12 lg:py-16">
+    <div className="container mx-auto px-4 py-8 md:px-12 lg:py-18">
       <div className="flex flex-col text-center gap-2">
         <div className="font-bold sm:text-2xl">Our Purpose</div>
         <div className="text-slate-600 text-xs sm:text-sm">
@@ -17,7 +17,7 @@ const OurPurpose = () => {
             <Flag className="text-blue-500" size={18} />
           </div>
           <div className="font-semibold text-sm sm:text-base">Our Mission</div>
-          <div className="text-slate-600 text-xs sm:text-sm mt-8">
+          <div className="text-slate-600 text-xs sm:text-sm mt-6">
             To humanize the hiring process for everyone. We strive to create a
             platform where skills are valued, personalities, and connections are
             genuine. We exist to bridge the gap between ambitoin and
@@ -30,7 +30,7 @@ const OurPurpose = () => {
             <Eye className="text-blue-500" size={18} />
           </div>
           <div className="font-semibold text-sm sm:text-base">Our Vision</div>
-          <div className="text-slate-600 text-xs sm:text-sm mt-8">
+          <div className="text-slate-600 text-xs sm:text-sm mt-6">
             To humanize the hiring process for everyone. We strive to create a
             platform where skills are valued, personalities, and connections are
             genuine. We exist to bridge the gap between ambitoin and

@@ -105,11 +105,11 @@ const Footer = () => {
           <div className="flex gap-4">
             <Bird
               size={20}
-              className="text-slate-600 transition-all duration-300 ease-in-out hover:text-slate-900 hover:scale-105 hover:-translate-y-0.5"
+              className="text-slate-600 transition-all duration-300 ease-in-out cursor-pointer hover:text-slate-900 hover:scale-105 hover:-translate-y-0.5"
             />
             <Instagram
               size={20}
-              className="text-slate-600 transition-all duration-300 ease-in-out hover:text-slate-900 hover:scale-105 hover:-translate-y-0.5"
+              className="text-slate-600 transition-all duration-300 ease-in-out cursor-pointer hover:text-slate-900 hover:scale-105 hover:-translate-y-0.5"
             />
           </div>
         </div>

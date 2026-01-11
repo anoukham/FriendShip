@@ -5,7 +5,7 @@ const Category = () => {
     <div className="px-4 py-8 lg:py-20 flex flex-col gap-2 container mx-auto">
       <div className="flex flex-row items-center justify-between">
         <div className="sm:text-2xl font-bold">Browse by Category</div>
-        <div className="text-xs sm:text-sm text-blue-500 hover:text-blue-700 hover:scale-102">
+        <div className="text-xs cursor-pointer sm:text-sm text-blue-500 hover:text-blue-700 hover:scale-102">
           View all categories ￫
         </div>
       </div>

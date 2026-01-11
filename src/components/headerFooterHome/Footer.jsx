@@ -139,8 +139,8 @@ const Footer = () => {
             © 2023 FriendShip Inc. All rights reserved.
           </div>
           <div className="flex gap-4">
-            <Bird className="text-gray-600 transition-all duration-300 ease-in-out hover:text-gray-900 hover:scale-105 hover:-translate-y-0.5" />
-            <Instagram className="text-gray-600 transition-all duration-300 ease-in-out hover:text-gray-900 hover:scale-105 hover:-translate-y-0.5" />
+            <Bird className="text-gray-600 cursor-pointer transition-all duration-300 ease-in-out hover:text-gray-900 hover:scale-105 hover:-translate-y-0.5" />
+            <Instagram className="text-gray-600 cursor-pointer transition-all duration-300 ease-in-out hover:text-gray-900 hover:scale-105 hover:-translate-y-0.5" />
           </div>
         </div>
       </footer>
