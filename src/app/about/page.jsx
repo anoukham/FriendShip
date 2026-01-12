@@ -1,5 +1,4 @@
-import Footer from '@/components/headerFooterAbout/Footer'
-import Header from '@/components/headerFooterAbout/Header'
+import FooterAbout from '@/components/headerFooterAbout/Footer'
 import React from 'react'
 import HeroSection from './components/HeroSection'
 import People from './components/People'
@@ -8,11 +7,12 @@ import CoreValues from './components/CoreValues'
 import OurJourney from './components/OurJourney'
 import MeetTheTeam from './components/meetTheTeam/MeetTheTeam'
 import Ready from './components/Ready'
+import HeaderAbout from '@/components/headerFooterAbout/Header'
 
 const AboutPage = () => {
   return (
     <div className='bg-gray-100 w-full h-full mx-auto'>
-      <Header />
+      <HeaderAbout />
       <HeroSection />
       <People />
       <OurPurpose />
@@ -20,7 +20,7 @@ const AboutPage = () => {
       <OurJourney />
       <MeetTheTeam />
       <Ready />
-      <Footer />
+      <FooterAbout />
     </div>
   )
 }

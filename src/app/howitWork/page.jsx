@@ -10,7 +10,7 @@ import People from './components/People'
 import Frequently from './components/Frequently'
 import Ready from './components/Ready'
 
-const HowitWork = () => {
+const HowitWorkPage = () => {
   return (
     <div className='bg-gray-100 w-full h-full mx-auto'>
       <Header />
@@ -27,4 +27,4 @@ const HowitWork = () => {
   )
 }
 
-export default HowitWork
+export default HowitWorkPage

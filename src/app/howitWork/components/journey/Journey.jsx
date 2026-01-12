@@ -55,7 +55,7 @@ const Journey = () => {
             <div
               key={index}
               className={`relative flex flex-col gap-4 ${
-                index !== stepsData[active].length - 1 ? "step-line" : ""
+                index !== stepsData[active].length - 1 ? "step-lineB step-lineS" : ""
               }`}
             >
               <div className="flex flex-col gap-4 items-center relative z-10">

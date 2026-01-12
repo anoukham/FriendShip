@@ -3,7 +3,7 @@
 import { HeartPlus, Menu, X } from "lucide-react";
 import { useState } from "react";
 
-const Header = () => {
+const HeaderAbout = () => {
   const [isopen, setIsopen] = useState(false);
 
   return (
@@ -72,4 +72,4 @@ const Header = () => {
   );
 };
 
-export default Header;
+export default HeaderAbout;

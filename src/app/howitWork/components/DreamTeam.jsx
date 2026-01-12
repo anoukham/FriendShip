@@ -14,7 +14,7 @@ const DreamTeam = () => {
       <div className="grid grid-cols-1 gap-8 md:grid-cols-4 px-16 my-16">
         <div className="flex flex-col gap-4">
           <div className="flex flex-col gap-4 items-center">
-            <div className="bg-white w-fit p-4 lg:p-8 rounded-full border border-blue-200 relative step-line1">
+            <div className="bg-white w-fit p-4 lg:p-8 rounded-full border border-blue-200 relative step-line1 step-lineS1">
               <FilePenLine size={28} className="text-blue-500" />
             </div>
             <div className="text-white text-xs bg-blue-500 rounded-full py-0.5 px-2">
@@ -31,7 +31,7 @@ const DreamTeam = () => {
         </div>
         <div className="flex flex-col gap-4">
           <div className="flex flex-col gap-4 items-center">
-            <div className="bg-white w-fit p-4 lg:p-8 rounded-full border border-blue-200 relative step-line2">
+            <div className="bg-white w-fit p-4 lg:p-8 rounded-full border border-blue-200 relative step-line1 step-line2 step-lineS1 step-lineS2">
               <FilePenLine size={28} className="text-blue-500 " />
             </div>
             <div className="text-white text-xs bg-blue-500 rounded-full py-0.5 px-2">
@@ -50,7 +50,7 @@ const DreamTeam = () => {
         </div>
         <div className="flex flex-col gap-4">
           <div className="flex flex-col gap-4 items-center">
-            <div className="bg-white w-fit p-4 lg:p-8 rounded-full border border-blue-200">
+            <div className="bg-white w-fit p-4 lg:p-8 rounded-full border border-blue-200 relative step-line1 step-line2 step-lineS1 step-lineS2">
               <FilePenLine size={28} className="text-blue-500" />
             </div>
             <div className="text-white text-xs bg-blue-500 rounded-full py-0.5 px-2">
@@ -67,7 +67,7 @@ const DreamTeam = () => {
         </div>
         <div className="flex flex-col gap-4">
           <div className="flex flex-col gap-4 items-center">
-            <div className="bg-white w-fit lg:p-8 p-4 rounded-full border border-blue-200">
+            <div className="bg-white w-fit lg:p-8 p-4 rounded-full border border-blue-200 relative step-line2 step-lineS2">
               <FilePenLine size={28} className="text-blue-500" />
             </div>
             <div className="text-white text-xs bg-blue-500 rounded-full py-0.5 px-2">
