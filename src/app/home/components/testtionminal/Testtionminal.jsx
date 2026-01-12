@@ -27,7 +27,7 @@ const Testtionminal = () => {
   };
   return (
     <div className="px-4 py-8 lg:py-14 flex flex-col gap-8 container mx-auto">
-      <div className="font-bold sm:text-2xl text-center">Success Stories</div>
+      <div className="font-bold sm:text-2xl text-center ">Success Stories</div>
       <Carousel
         responsive={responsive}
         autoPlay
