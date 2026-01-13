@@ -1,10 +1,6 @@
 import CredentialsProvider from "next-auth/providers/credentials";
 import axios from "axios";
 
-/**
- * NextAuth configuration options
- * Uses JWT strategy with Credentials provider
- */
 export const authOptions = {
     providers: [
         CredentialsProvider({
@@ -16,7 +12,6 @@ export const authOptions = {
             },
             async authorize(credentials) {
                 // ========== MOCK MODE ==========
-                // Set NEXT_PUBLIC_MOCK_AUTH=true in .env to enable mock mode for testing
                 const isMockMode = process.env.NEXT_PUBLIC_MOCK_AUTH === 'true';
 
                 if (isMockMode) {
@@ -25,7 +20,6 @@ export const authOptions = {
                     // Simulate API delay
                     await new Promise(resolve => setTimeout(resolve, 500));
 
-                    // Mock successful login - accept any email/password
                     return {
                         id: "mock-user-123",
                         email: credentials.email,
@@ -51,7 +45,6 @@ export const authOptions = {
                     const data = response.data;
 
                     if (data && data.access_token) {
-                        // Return user object with tokens
                         return {
                             id: data.user?.id || data.id,
                             email: data.user?.email || credentials.email,

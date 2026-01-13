@@ -9,7 +9,6 @@ import MeetTheTeam from './components/meetTheTeam/MeetTheTeam'
 import Ready from './components/Ready'
 import Header from '@/components/general/Header'
 import Footer from '@/components/general/Footer'
-
 const AboutPage = () => {
   return (
     <div className='bg-gray-100 w-full h-full mx-auto'>

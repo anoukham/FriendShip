@@ -10,7 +10,7 @@ import Ready from './components/Ready'
 import Header from '@/components/general/Header'
 import Footer from '@/components/general/Footer'
 
-const HowitWork = () => {
+const HowitWorkPage = () => {
   return (
     <div className='bg-gray-100 w-full h-full mx-auto'>
       <Header />
@@ -27,4 +27,4 @@ const HowitWork = () => {
   )
 }
 
-export default HowitWork
+export default HowitWorkPage

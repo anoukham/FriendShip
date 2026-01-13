@@ -5,9 +5,6 @@ import { useSession } from "next-auth/react";
 import axiosPrivate from "@/lib/axios.private";
 
 /**
- * Custom hook to fetch user profile
- * Demonstrates TanStack Query with authenticated axios requests
- *
  * @returns {Object} Query result with data, isLoading, error, etc.
  */
 export function useUserProfile() {
@@ -22,19 +19,10 @@ export function useUserProfile() {
             const response = await axiosPrivate.get("/user/profile");
             return response.data;
         },
-
-        // Only fetch when user is authenticated
         enabled: status === "authenticated" && !!session?.user?.accessToken,
-
-        // Keep previous data while refetching
         placeholderData: (previousData) => previousData,
-
-        // Custom stale time for this query (5 minutes)
         staleTime: 5 * 60 * 1000,
-
-        // Retry configuration
         retry: (failureCount, error) => {
-            // Don't retry on 401/403 errors
             if (error?.response?.status === 401 || error?.response?.status === 403) {
                 return false;
             }
@@ -44,10 +32,6 @@ export function useUserProfile() {
     });
 }
 
-/**
- * Alternative hook example: Fetch user by ID
- * Demonstrates parameterized queries
- */
 export function useUserById(userId) {
     const { status } = useSession();
 

@@ -24,41 +24,37 @@ export function useNews(params = {}) {
 }
 
 /**
- * Lấy danh sách tin tức với Infinite Scroll / Load More
- * Sử dụng useInfiniteQuery để tự động gộp các pages
+ * Infinite Scroll / Load More
+ * useInfiniteQuery combine all pages into 1 array
  * 
- * @param {Object} filters - { category, search } - các filter cố định
- * @param {number} limit - số item mỗi lần load (default: 10)
+ * @param {Object} filters - { category, search }
+ * @param {number} limit - (default: 10)
  * 
  * =====================================================
- * TanStack Query's useInfiniteQuery TỰ ĐỘNG RETURN:
+ * TanStack Query's useInfiniteQuery:
  * =====================================================
  * - data          : { pages: [page1, page2, ...], pageParams: [...] }
- * - fetchNextPage : Function để load page tiếp theo (KHÔNG CẦN TỰ ĐỊNH NGHĨA)
- * - hasNextPage   : Boolean - còn data để load không?
- * - isFetchingNextPage : Boolean - đang fetch page mới không?
- * - isLoading     : Boolean - đang loading lần đầu?
- * - isError       : Boolean - có lỗi không?
- * - error         : Error object nếu có lỗi
- * - refetch       : Function để refetch từ đầu
+ * - fetchNextPage 
+ * - hasNextPage   : Boolean 
+ * - isFetchingNextPage : Boolean 
+ * - isLoading     : Boolean 
+ * - isError       : Boolean 
+ * - error         : Error object 
+ * - refetch       : Function
  * 
  * @example
- * // Trong component:
+ * // Use in component:
  * const { data, fetchNextPage, hasNextPage, isFetchingNextPage } = useNewsInfinite();
  * 
- * // Gộp tất cả pages thành 1 mảng (thay cho [...state, action.payload] trong Redux):
+ * // Combine all pages into 1 array:
  * const allNews = data?.pages.flatMap(page => page.data) || [];
  * 
  * // Load more button:
  * <button onClick={() => fetchNextPage()} disabled={!hasNextPage}>Load More</button>
  */
 export function useNewsInfinite(filters = {}, limit = 10) {
-    // useInfiniteQuery sẽ return object chứa data, fetchNextPage, hasNextPage, etc.
-    // Mình KHÔNG cần định nghĩa các function này - TanStack Query tự động cung cấp!
     return useInfiniteQuery({
         queryKey: ["news", "infinite", filters],
-
-        // queryFn nhận pageParam từ TanStack Query (offset hiện tại)
         queryFn: async ({ pageParam = 0 }) => {
             const response = await axiosPublic.get("/news", {
                 params: {
@@ -70,15 +66,11 @@ export function useNewsInfinite(filters = {}, limit = 10) {
             return response.data;
         },
 
-        // Offset ban đầu = 0
         initialPageParam: 0,
-
-        // Hàm này quyết định offset của page tiếp theo
-        // Return undefined = hết data, không còn page nào để load
         getNextPageParam: (lastPage, allPages) => {
             const hasMore = lastPage.data?.length === limit;
-            if (!hasMore) return undefined; // Hết data
-            return allPages.length * limit;  // Offset tiếp theo
+            if (!hasMore) return undefined;
+            return allPages.length * limit;
         },
 
         staleTime: 5 * 60 * 1000,
@@ -86,9 +78,6 @@ export function useNewsInfinite(filters = {}, limit = 10) {
 }
 
 
-/**
- * Lấy chi tiết tin tức theo ID (PUBLIC)
- */
 export function useNewsDetail(id) {
     return useQuery({
         queryKey: ["news", id],
@@ -96,13 +85,10 @@ export function useNewsDetail(id) {
             const response = await axiosPublic.get(`/news/${id}`);
             return response.data;
         },
-        enabled: !!id, // Chỉ fetch khi có id
+        enabled: !!id, //only fetch when id is available
     });
 }
 
-/**
- * Lấy danh mục (PUBLIC)
- */
 export function useCategories(params = {}) {
     return useQuery({
         queryKey: ["categories", params],
@@ -113,13 +99,7 @@ export function useCategories(params = {}) {
     });
 }
 
-// ============================================
-// PRIVATE HOOKS (cần auth - token tự động gắn)
-// ============================================
 
-/**
- * Lấy tin tức đã lưu của user (PRIVATE - cần login)
- */
 export function useSavedNews() {
     return useQuery({
         queryKey: ["savedNews"],
@@ -130,9 +110,6 @@ export function useSavedNews() {
     });
 }
 
-/**
- * Lưu tin tức vào danh sách yêu thích (PRIVATE)
- */
 export function useSaveNews() {
     const queryClient = useQueryClient();
 
@@ -142,15 +119,11 @@ export function useSaveNews() {
             return response.data;
         },
         onSuccess: () => {
-            // Invalidate cache để refresh danh sách saved news
             queryClient.invalidateQueries({ queryKey: ["savedNews"] });
         },
     });
 }
 
-/**
- * Xóa tin tức khỏi danh sách yêu thích (PRIVATE)
- */
 export function useRemoveSavedNews() {
     const queryClient = useQueryClient();
 
@@ -161,62 +134,6 @@ export function useRemoveSavedNews() {
         },
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ["savedNews"] });
-        },
-    });
-}
-
-// ============================================
-// ADMIN HOOKS (cần auth + quyền admin)
-// ============================================
-
-/**
- * Tạo tin tức mới (ADMIN - PRIVATE)
- */
-export function useCreateNews() {
-    const queryClient = useQueryClient();
-
-    return useMutation({
-        mutationFn: async (newsData) => {
-            const response = await axiosPrivate.post("/news", newsData);
-            return response.data;
-        },
-        onSuccess: () => {
-            queryClient.invalidateQueries({ queryKey: ["news"] });
-        },
-    });
-}
-
-/**
- * Cập nhật tin tức (ADMIN - PRIVATE)
- */
-export function useUpdateNews() {
-    const queryClient = useQueryClient();
-
-    return useMutation({
-        mutationFn: async ({ id, data }) => {
-            const response = await axiosPrivate.put(`/news/${id}`, data);
-            return response.data;
-        },
-        onSuccess: (_, variables) => {
-            queryClient.invalidateQueries({ queryKey: ["news"] });
-            queryClient.invalidateQueries({ queryKey: ["news", variables.id] });
-        },
-    });
-}
-
-/**
- * Xóa tin tức (ADMIN - PRIVATE)
- */
-export function useDeleteNews() {
-    const queryClient = useQueryClient();
-
-    return useMutation({
-        mutationFn: async (id) => {
-            const response = await axiosPrivate.delete(`/news/${id}`);
-            return response.data;
-        },
-        onSuccess: () => {
-            queryClient.invalidateQueries({ queryKey: ["news"] });
         },
     });
 }
