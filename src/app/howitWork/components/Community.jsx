@@ -3,10 +3,10 @@ import React from "react";
 
 const Community = () => {
   return (
-    <div className="container mx-auto px-4 py-8 rounded-2xl border-[0.5] border-slate-100 bg-white grid grid-cols-1 md:grid-cols-2">
+    <div className="container mx-auto px-4 py-8 my-8 rounded-2xl border-[0.5] border-slate-100 bg-white grid grid-cols-1 md:grid-cols-2">
       <div className="p-8">
         <img
-          className="rounded-xl h-60 w-full"
+          className="rounded-xl w-full"
           src="https://nypost.com/wp-content/uploads/sites/2/2018/11/110418-work-feature.jpg?quality=90&strip=all&w=1200"
           alt=""
         />

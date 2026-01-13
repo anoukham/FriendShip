@@ -3,7 +3,7 @@ import React from "react";
 
 const Efficiency = () => {
   return (
-    <div className="container mx-auto px-4 py-8 my-8 lg:my-12 gap-4 bg-white rounded-2xl border-[0.5] border-slate-100 grid grid-cols-1 md:grid-cols-2">
+    <div className="container mx-auto px-4 py-8 my-8 gap-4 bg-white rounded-2xl border-[0.5] border-slate-100 grid grid-cols-1 md:grid-cols-2">
       <div className="flex flex-col gap-6 px-4">
         <div className="flex gap-2 items-center">
           <div>
@@ -33,7 +33,7 @@ const Efficiency = () => {
       </div>
       <div className="p-4">
         <img
-          className="rounded-xl h-60 w-full"
+          className="rounded-xl w-full"
           src="https://daily.wordreference.com/wp-content/uploads/2017/04/work.jpg"
           alt=""
         />

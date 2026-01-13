@@ -1,5 +1,3 @@
-import Footer from '@/components/headerFooterHowitWork/Footer'
-import Header from '@/components/headerFooterHowitWork/Header'
 import React from 'react'
 import HeroSection from './components/HeroSection'
 import Journey from './components/journey/Journey'
@@ -9,6 +7,8 @@ import Efficiency from './components/Efficiency'
 import People from './components/People'
 import Frequently from './components/Frequently'
 import Ready from './components/Ready'
+import Header from '@/components/general/Header'
+import Footer from '@/components/general/Footer'
 
 const HowitWork = () => {
   return (

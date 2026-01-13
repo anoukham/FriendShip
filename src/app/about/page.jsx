@@ -1,5 +1,4 @@
-import Footer from '@/components/headerFooterAbout/Footer'
-import Header from '@/components/headerFooterAbout/Header'
+
 import React from 'react'
 import HeroSection from './components/HeroSection'
 import People from './components/People'
@@ -8,6 +7,8 @@ import CoreValues from './components/CoreValues'
 import OurJourney from './components/OurJourney'
 import MeetTheTeam from './components/meetTheTeam/MeetTheTeam'
 import Ready from './components/Ready'
+import Header from '@/components/general/Header'
+import Footer from '@/components/general/Footer'
 
 const AboutPage = () => {
   return (

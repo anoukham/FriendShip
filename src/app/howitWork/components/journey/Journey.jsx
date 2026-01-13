@@ -47,7 +47,7 @@ const Journey = () => {
             : "Hire smarter with a simple and transparent process."}
         </div>
       </div>
-      <div className="grid grid-cols-1 gap-4 mt-4 md:grid-cols-4 px-16">
+      <div className="grid grid-cols-1 gap-4 mt-8 md:grid-cols-4 px-16">
         {stepsData[active].map((item, index) => {
           const Icon = item.icon;
 
@@ -59,8 +59,8 @@ const Journey = () => {
               }`}
             >
               <div className="flex flex-col gap-4 items-center relative z-10">
-                <div className="bg-white w-fit p-4 lg:p-8 rounded-full border border-blue-200">
-                  <Icon size={28} className="text-blue-500" />
+                <div className="bg-white w-fit p-4 lg:p-6 rounded-full border border-blue-200">
+                  <Icon size={24} className="text-blue-500" />
                 </div>
 
                 <div className="text-white text-xs bg-blue-500 rounded-full py-0.5 px-2">

@@ -1,4 +1,5 @@
 import "./globals.css";
+import { Providers } from "@/providers/Providers";
 
 export const metadata = {
   title: "Employment Service",
@@ -11,12 +12,12 @@ export default function RootLayout({ children }) {
       <body
         className={`antialiased`}
       >
-        
-
-        {children}
-        
+        <Providers>
+          {children}
+        </Providers>
       </body>
-      
+
     </html>
   );
 }
+

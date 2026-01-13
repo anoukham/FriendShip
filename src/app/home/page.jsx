@@ -6,8 +6,8 @@ import FriendShipWork from './components/FriendShipWork'
 import Featured from './components/Featured/Featured'
 import ManageWork from './components/ManageWork'
 import Testtionminal from './components/testionminal/Testionminal'
-import Header from '@/components/headerFooterHome/Header'
-import Footer from '@/components/headerFooterHome/Footer'
+import Header from '@/components/general/Header'
+import Footer from '@/components/general/Footer'
 
 function HomePage() {
   return <>
