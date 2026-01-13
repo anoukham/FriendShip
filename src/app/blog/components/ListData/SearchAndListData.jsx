@@ -8,14 +8,14 @@ const SearchPage = () => {
   const [activeCategory, setActiveCategory] = useState(1);
   return (
     <div className="container mx-auto flex flex-col gap-12 px-4 py-16">
-      <div className="flex justify-between">
+      <div className="flex flex-col gap-4 sm:gap-0 sm:flex-row sm:justify-between">
         <div className="flex gap-2 lg:gap-4 items-center">
           {categoryList.map((item) => (
              <div
               key={item.id}
               onClick={() => setActiveCategory(item.id)}
               className={`
-                cursor-pointer lg:text-xs sm:text-[8px] text-[4px] py-1 px-2 rounded-sm sm:rounded-lg sm:px-4 sm:py-2 border
+                cursor-pointer text-[10px] p-1 lg:text-xs sm:text-[10px] rounded-sm sm:rounded-lg sm:p-2 md:px-4 md:py-2 border
                 transition-all duration-200
                 ${
                   activeCategory === item.id
@@ -28,12 +28,12 @@ const SearchPage = () => {
             </div>
           ))}
         </div>
-        <div className="flex relative lg:w-1/4 w-1/3 items-center bg-white rounded-sm sm:rounded-lg border border-slate-300">
+        <div className="flex relative lg:w-1/4 w-3/5 sm:w-1/3 items-center bg-white rounded-sm sm:rounded-lg border border-slate-300">
           <Search className="absolute left-2 text-gray-400 w-2 h-2 sm:w-6 sm:h-6" />
           <input
             type="text"
             placeholder="Search articles, topics..."
-            className="pl-6 sm:pl-8 lg:pl-10 h-2 md:h-4 lg:h-9 w-full text-[8px] sm:text-xs lg:text-sm"
+            className="h-6 pl-6 sm:pl-8 lg:pl-10 md:h-4 lg:h-9 w-full text-[8px] sm:text-xs lg:text-sm"
           />
         </div>
       </div>
@@ -97,8 +97,8 @@ const SearchPage = () => {
         })}
       </div>
       <div className="flex justify-center">
-        <div className="flex items-center gap-2 bg-white w-fit px-6 py-2 rounded-lg border border-slate-300">
-          <div className="text-sm">Load More Articles</div>
+        <div className="flex items-center gap-2 bg-white w-fit px-4 py-1 sm:px-6 sm:py-2 rounded-lg border border-slate-300">
+          <div className="text-xs sm:text-sm">Load More Articles</div>
           <ChevronDown />
         </div>
       </div>
