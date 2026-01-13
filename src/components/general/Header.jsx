@@ -44,9 +44,9 @@ const Header = () => {
             </div>
 
             <div className="flex justify-end lg:gap-4">
-              <button className="lg:hidden bg-gray-200 p-1 rounded">
+              <Link href="/login" className="lg:hidden bg-gray-200 p-1 rounded">
                 Sign In
-              </button>
+              </Link>
 
               <div className="hidden lg:flex gap-4">
 
@@ -64,9 +64,9 @@ const Header = () => {
                       </button>
                     </div>
                   ) : (
-                    <button className="hover:bg-gray-100 py-2 px-4 rounded-full cursor-pointer text-sm">
+                    <Link href="/login" className="hover:bg-gray-100 py-2 px-4 rounded-full cursor-pointer text-sm">
                       Sign In
-                    </button>
+                    </Link>
                   )
                 }
               </div>
