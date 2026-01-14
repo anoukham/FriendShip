@@ -6,7 +6,7 @@ import { Plane } from "lucide-react";
 const Body = () => {
   return (
     <div className="container mx-auto flex flex-col py-8 px-4 md:px-0">
-      <div className="flex gap-4 px-4">
+      <div className="flex gap-4 px-4 md:px-0">
         <a className="flex text-xs md:text-base text-blue-800" href="">
           Home {``} <p className="pl-4">/</p>
         </a>
