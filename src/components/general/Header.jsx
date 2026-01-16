@@ -23,7 +23,7 @@ const Header = () => {
 
               <HeartPlus className="w-10 h-10 text-blue-500 bg-blue-100 p-2 rounded-xl" />
               <Link href="/" className="font-bold text-xl">
-                FriendShip
+                FriendShipfgyhvfghh
               </Link>
             </div>
 
