@@ -1,10 +1,14 @@
 "use client";
 import React, { useState } from "react";
+import { useSelector, useDispatch } from 'react-redux'
 import { category, listdata } from "./listdata";
 import { Bookmark, LayoutGrid, LayoutList, MapPin } from "lucide-react";
+import { setOpenModalFindJobDetail } from "@/store/slices/configSlice";
 
 const ContentRight = () => {
   const [view, setView] = useState("list");
+  const dispatch = useDispatch()
+
 
   return (
     <div className="container mx-auto sm:px-4 md:px-0">
@@ -69,7 +73,7 @@ const ContentRight = () => {
         {listdata.map(
           (item, index) =>
             (view === "list" ? index < 4 : index < 6) && (
-              <div key={item.id} className="bg-white rounded-xl gap-8 flex p-4">
+              <div key={item.id} onClick={() =>{dispatch(setOpenModalFindJobDetail())}} className="bg-white rounded-xl gap-8 flex p-4">
                 <div className="hidden md:block bg-gray-500 w-fit h-2/6 rounded-xl p-4">
                   profile
                 </div>

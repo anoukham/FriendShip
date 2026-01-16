@@ -4,11 +4,13 @@ import { HeartPlus, LogOut, Menu, X } from "lucide-react";
 import { signOut, useSession } from "next-auth/react";
 import Link from "next/link";
 import { useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
 
 const Header = () => {
   const [isopen, setIsopen] = useState(false);
   const { data: session, status } = useSession();
-
+  const  dispatch = useDispatch()
+ const auth = useSelector(state=>state.auth)
   return (
     <>
       <div className="bg-white px-4 fixed z-50 w-full border-b border-gray-200">
