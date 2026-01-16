@@ -12,7 +12,7 @@ export default function RootLayout({ children }) {
       <body
         className={`antialiased`}
       >
-        <Providers>
+        <Providers >
           {children}
         </Providers>
       </body>
