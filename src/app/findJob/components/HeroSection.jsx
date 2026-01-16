@@ -9,7 +9,7 @@ const HeroSection = () => {
           <div className="text-3xl md:text-5xl font-semibold">
             Find a workplace where you belong
           </div>
-          <div className="text-slate-600 md:text-base text-xs">
+          <div className="text-slate-600 md:text-sm text-xs">
             Discover thousands of job opportunities with all the information you
             need.
           </div>

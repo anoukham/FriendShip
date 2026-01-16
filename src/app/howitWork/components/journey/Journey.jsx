@@ -9,7 +9,7 @@ const Journey = () => {
   return (
     <div className="container mx-auto py-8 text-center">
       <div className="flex justify-center">
-        <div className="relative bg-white rounded-md text-xs md:text-base w-fit flex">
+        <div className="relative bg-white rounded-md text-xs md:text-sm w-fit flex">
           <div
             className={`absolute top-1 bottom-1 w-1/2 rounded-md bg-blue-500 transition-all duration-300 ease-in-out
               ${active === "seeker" ? "left-1" : "left-1/2"}
@@ -69,7 +69,7 @@ const Journey = () => {
               </div>
 
               <div className="flex flex-col gap-2 text-center">
-                <div className="text-base font-semibold">{item.title}</div>
+                <div className="text-sm font-semibold">{item.title}</div>
                 <div className="text-slate-600 text-xs sm:text-sm">
                   {item.desc}
                 </div>

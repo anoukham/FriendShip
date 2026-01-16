@@ -17,7 +17,7 @@ const ContentLeft = () => {
                 {list.title}
               </div>
               <div className="flex gap-2 items-center">
-                <div className="text-slate-600 md:text-base text-sm">
+                <div className="text-slate-600 md:text-sm text-sm">
                   {list.name}
                 </div>
                 <BadgeCheck size={16} className="text-blue-500" />
@@ -25,18 +25,18 @@ const ContentLeft = () => {
             </div>
           </div>
           <div className="flex gap-4">
-            <div className="items-center flex gap-2 text-xs md:text-sm lg:text-base font-semibold bg-slate-200 rounded-lg px-2 md:px-4 py-2">
+            <div className="items-center flex gap-2 text-xs md:text-sm lg:text-sm font-semibold bg-slate-200 rounded-lg px-2 md:px-4 py-2">
               <div>
                 <Heart size={18} />
               </div>
               <div>Save</div>
             </div>
-            <div className="bg-blue-500 text-white text-xs md:text-sm lg:text-base font-semibold rounded-lg px-4 py-2 md:px-8">
+            <div className="bg-blue-500 text-white text-xs md:text-sm lg:text-sm font-semibold rounded-lg px-4 py-2 md:px-8">
               Apply Now
             </div>
           </div>
         </div>
-        <div className="sm:flex grid grid-cols-2 px-4 sm:px-0 gap-4 text-xs mt-4 sm:mt-0 md:text-sm lg:text-base">
+        <div className="sm:flex grid grid-cols-2 px-4 sm:px-0 gap-4 text-xs mt-4 sm:mt-0 md:text-sm lg:text-sm">
           <div className="bg-slate-200 rounded-sm px-4 py-1 sm:py-0">
             Romote
           </div>
@@ -53,16 +53,16 @@ const ContentLeft = () => {
       </div>
       <div className="bg-white p-4 md:p-8 flex rounded-lg flex-col gap-8 lg:mb-18">
         <div className="flex flex-col gap-4">
-          <div className="font-semibold text-base md:text-lg">
+          <div className="font-semibold text-sm md:text-lg">
             About the role
           </div>
-          <div className="text-slate-600 md:text-base text-sm">{list.text}</div>
+          <div className="text-slate-600 md:text-sm text-sm">{list.text}</div>
         </div>
         <div>
-          <div className="font-semibold text-base md:text-lg pb-2">
+          <div className="font-semibold text-sm md:text-lg pb-2">
             Responsibilities
           </div>
-          <div className="flex flex-col gap-2 md:text-base text-sm">
+          <div className="flex flex-col gap-2 md:text-sm text-sm">
             <div className="flex items-center gap-4">
               <CheckCircle2 size={16} className="text-blue-500" />
               <div className="text-slate-600">
@@ -108,29 +108,29 @@ const ContentLeft = () => {
           </div>
         </div>
         <div>
-          <div className="font-semibold text-base md:text-lg pb-2">
+          <div className="font-semibold text-sm md:text-lg pb-2">
             Benefits & Perks
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="flex gap-4 items-center text-sm md:text-base bg-slate-100 p-4 rounded-lg">
+            <div className="flex gap-4 items-center text-sm md:text-sm bg-slate-100 p-4 rounded-lg">
               <div className="bg-blue-200 p-2 text-blue-500 rounded-md">
                 <HeartPulse />
               </div>
               <div>Full Health Insurance</div>
             </div>
-            <div className="flex gap-4 items-center text-sm md:text-base bg-slate-100 p-4 rounded-lg">
+            <div className="flex gap-4 items-center text-sm md:text-sm bg-slate-100 p-4 rounded-lg">
               <div className="bg-blue-200 p-2 text-blue-500 rounded-md">
                 <HeartPulse />
               </div>
               <div>Full Health Insurance</div>
             </div>
-            <div className="flex gap-4 items-center text-sm md:text-base bg-slate-100 p-4 rounded-lg">
+            <div className="flex gap-4 items-center text-sm md:text-sm bg-slate-100 p-4 rounded-lg">
               <div className="bg-blue-200 p-2 text-blue-500 rounded-md">
                 <HeartPulse />
               </div>
               <div>Full Health Insurance</div>
             </div>
-            <div className="flex gap-4 items-center text-sm md:text-base bg-slate-100 p-4 rounded-lg">
+            <div className="flex gap-4 items-center text-sm md:text-sm bg-slate-100 p-4 rounded-lg">
               <div className="bg-blue-200 p-2 text-blue-500 rounded-md">
                 <HeartPulse />
               </div>

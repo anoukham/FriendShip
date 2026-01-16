@@ -76,7 +76,7 @@ const SearchPage = () => {
                   <div className="text-xs text-slate-600">{item.date}</div>
                 </div>
                 <div className="flex flex-col my-4">
-                  <div className="font-semibold text-base">{item.title}</div>
+                  <div className="font-semibold text-sm">{item.title}</div>
                   <div className="text-slate-600 text-sm line-clamp-2">
                     {item.text}
                   </div>

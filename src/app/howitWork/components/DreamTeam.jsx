@@ -22,7 +22,7 @@ const DreamTeam = () => {
             </div>
           </div>
           <div className="flex flex-col gap-4">
-            <div className="text-sm sm:text-base font-semibold">Post a Job</div>
+            <div className="text-sm sm:text-sm font-semibold">Post a Job</div>
             <div className="text-slate-600 text-xs sm:text-sm">
               Create a detailed listing in minutes. Our templates help you
               describe the role and culture effectively.
@@ -39,7 +39,7 @@ const DreamTeam = () => {
             </div>
           </div>
           <div className="flex flex-col gap-4">
-            <div className="text-sm sm:text-base font-semibold">
+            <div className="text-sm sm:text-sm font-semibold">
               Smart Matching
             </div>
             <div className="text-slate-600 text-xs sm:text-sm">
@@ -58,7 +58,7 @@ const DreamTeam = () => {
             </div>
           </div>
           <div className="flex flex-col gap-4">
-            <div className="text-sm font-semibold sm:text-base">Interview</div>
+            <div className="text-sm font-semibold sm:text-sm">Interview</div>
             <div className="text-slate-600 sm:text-sm text-xs">
               Create a detailed listing in minutes. Our templates help you
               describe the role and culture effectively.
@@ -75,7 +75,7 @@ const DreamTeam = () => {
             </div>
           </div>
           <div className="flex flex-col gap-4">
-            <div className="text-sm font-semibold sm:text-base">
+            <div className="text-sm font-semibold sm:text-sm">
               Hire & Onboard
             </div>
             <div className="text-slate-600 text-xs sm:text-sm">

@@ -8,8 +8,12 @@ const nextConfig = {
         destination: '/howitWork',
       },
       {
-        source: '/find-jobs',
+        source: '/find-dream-job',
         destination: '/findJob',
+      },
+      {
+        source: '/companies',
+        destination: '/companies',
       },
     ]
   },

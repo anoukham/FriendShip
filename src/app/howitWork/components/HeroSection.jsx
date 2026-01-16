@@ -8,7 +8,7 @@ const HeroSection = () => {
           Connecting Talent with <br />
           <span className="text-blue-500">Opportunity</span>
         </div>
-        <div className="text-xs sm:text-base text-slate-600">
+        <div className="text-xs sm:text-sm text-slate-600">
           Simple, transparent, friendly. Whether you are looking for your next
           career <br /> move or building your dream team, we make the process
           human.

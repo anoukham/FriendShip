@@ -14,14 +14,14 @@ const ContentLeft = () => {
       <div className="flex p-4 flex-col gap-4 md:gap-0 w-full bg-white h-fit">
         <div className="flex justify-between items-center">
           <div className="md:text-lg font-semibold">Filter Jobs</div>
-          <div className="text-xs md:text-base text-blue-500 cursor-pointer">
+          <div className="text-xs md:text-sm text-blue-500 cursor-pointer">
             Clear All
           </div>
         </div>
         <div className="grid grid-cols-2 sm:flex gap-8 sm:gap-4 sm:flex-row md:flex-col">
           <div className="flex flex-col gap-2">
-            <div className="text-sm md:text-base font-semibold">Job Type</div>
-            <div className="flex flex-col text-sm md:text-base gap-2 text-slate-600">
+            <div className="text-sm md:text-sm font-semibold">Job Type</div>
+            <div className="flex flex-col text-sm md:text-sm gap-2 text-slate-600">
               <div className="flex gap-2 items-center">
                 <div>
                   <input type="checkbox" />
@@ -64,8 +64,8 @@ const ContentLeft = () => {
             <hr className="text-slate-300" />
           </div>
           <div className="flex flex-col gap-2">
-            <div className="text-sm md:text-base font-semibold">Location</div>
-            <div className="flex flex-col text-sm md:text-base text-slate-600 gap-2">
+            <div className="text-sm md:text-sm font-semibold">Location</div>
+            <div className="flex flex-col text-sm md:text-sm text-slate-600 gap-2">
               <div className="flex gap-2">
                 <div>
                   <input type="checkbox" />
@@ -90,7 +90,7 @@ const ContentLeft = () => {
             <hr className="text-slate-300" />
           </div>
           <div className="flex flex-col gap-2">
-            <div className="text-sm md:text-base font-semibold">
+            <div className="text-sm md:text-sm font-semibold">
               Salary Range
             </div>
             <div>
@@ -135,10 +135,10 @@ const ContentLeft = () => {
             <hr className="text-slate-300" />
           </div>
           <div className="flex flex-col gap-2">
-            <div className="text-sm md:text-base font-semibold">
+            <div className="text-sm md:text-sm font-semibold">
               Experience Level
             </div>
-            <div className="flex flex-col text-sm md:text-base text-slate-600 gap-2">
+            <div className="flex flex-col text-sm md:text-sm text-slate-600 gap-2">
               <div className="flex gap-2">
                 <div>
                   <input type="checkbox" />

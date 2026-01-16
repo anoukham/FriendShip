@@ -10,8 +10,8 @@ const ContentRight = () => {
             <Mail />
           </div>
           <div>
-            <div className="text-sm md:text-base font-semibold">Email Us</div>
-            <div className="text-sm md:text-base text-slate-600">
+            <div className="text-sm md:text-sm font-semibold">Email Us</div>
+            <div className="text-sm md:text-sm text-slate-600">
               Hello@friendship.jobs
             </div>
             <div className="text-slate-600 text-xs md:text-sm">
@@ -24,8 +24,8 @@ const ContentRight = () => {
             <Phone />
           </div>
           <div>
-            <div className="text-sm md:text-base font-semibold">Email Us</div>
-            <div className="text-sm md:text-base text-slate-600">
+            <div className="text-sm md:text-sm font-semibold">Email Us</div>
+            <div className="text-sm md:text-sm text-slate-600">
               Hello@friendship.jobs
             </div>
             <div className="text-slate-600 text-xs md:text-sm">
@@ -38,8 +38,8 @@ const ContentRight = () => {
             <MapPin />
           </div>
           <div>
-            <div className="text-sm md:text-base font-semibold">Email Us</div>
-            <div className="text-sm md:text-base text-slate-600">
+            <div className="text-sm md:text-sm font-semibold">Email Us</div>
+            <div className="text-sm md:text-sm text-slate-600">
               Hello@friendship.jobs
             </div>
             <div className="text-slate-600 text-xs md:text-sm">
@@ -53,7 +53,7 @@ const ContentRight = () => {
           MAP
         </div>
         <div className="flex flex-col gap-4">
-          <div className="text-sm md:text-base font-semibold">Follow us</div>
+          <div className="text-sm md:text-sm font-semibold">Follow us</div>
           <div className="flex gap-4">
             <div className="bg-white p-2 rounded-full border border-slate-300">
               <Instagram />

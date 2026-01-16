@@ -12,7 +12,7 @@ const ContentRight = () => {
         <div className="flex gap-4 items-center">
           <div className="bg-green-800 p-6 rounded-lg">Profile</div>
           <div className="flex gap-2 items-center">
-            <div className="font-semibold text-base md:text-lg">Solutions</div>
+            <div className="font-semibold text-sm md:text-lg">Solutions</div>
             <BadgeCheck className="text-blue-500" />
           </div>
         </div>
@@ -39,10 +39,10 @@ const ContentRight = () => {
           MAP
         </div>
         <div className="flex justify-between">
-          <div className="border border-slate-300 text-sm sm:text-base px-8 md:px-12 py-2 rounded-lg">
+          <div className="border border-slate-300 text-sm sm:text-sm px-8 md:px-12 py-2 rounded-lg">
             Follow
           </div>
-          <div className="border border-slate-300 text-sm sm:text-base px-8 md:px-12 py-2 rounded-lg">
+          <div className="border border-slate-300 text-sm sm:text-sm px-8 md:px-12 py-2 rounded-lg">
             Contact
           </div>
         </div>

@@ -16,7 +16,7 @@ const OurPurpose = () => {
           <div className="bg-blue-100 w-fit p-4 rounded-xl mb-4">
             <Flag className="text-blue-500" size={18} />
           </div>
-          <div className="font-semibold text-sm sm:text-base">Our Mission</div>
+          <div className="font-semibold text-sm sm:text-sm">Our Mission</div>
           <div className="text-slate-600 text-xs sm:text-sm mt-6">
             To humanize the hiring process for everyone. We strive to create a
             platform where skills are valued, personalities, and connections are
@@ -29,7 +29,7 @@ const OurPurpose = () => {
           <div className="bg-blue-100 w-fit p-4 rounded-xl mb-4">
             <Eye className="text-blue-500" size={18} />
           </div>
-          <div className="font-semibold text-sm sm:text-base">Our Vision</div>
+          <div className="font-semibold text-sm sm:text-sm">Our Vision</div>
           <div className="text-slate-600 text-xs sm:text-sm mt-6">
             To humanize the hiring process for everyone. We strive to create a
             platform where skills are valued, personalities, and connections are

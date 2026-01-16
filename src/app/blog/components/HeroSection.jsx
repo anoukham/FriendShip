@@ -16,7 +16,7 @@ function HeroSection() {
           Insights for your Career Journey
           
         </div>
-        <span className="text-slate-600 text-xs sm:text-base">
+        <span className="text-slate-600 text-xs sm:text-sm">
           Expert advice on job hunting, resume building, and finding the perfect workplace culture that aligns with your values.
         </span>
         <div className=" flex flex-row gap-4">

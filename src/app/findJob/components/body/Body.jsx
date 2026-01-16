@@ -7,13 +7,13 @@ const Body = () => {
   return (
     <div className="container mx-auto flex flex-col py-8 px-4 md:px-0">
       <div className="flex gap-4 px-4 md:px-0">
-        <a className="flex text-xs md:text-base text-blue-800" href="">
+        <a className="flex text-xs md:text-sm text-blue-800" href="">
           Home {``} <p className="pl-4">/</p>
         </a>
-        <a className="flex text-xs md:text-base text-blue-800" href="">
+        <a className="flex text-xs md:text-sm text-blue-800" href="">
           Jobs {``} <p className="pl-4">/</p>
         </a>
-        <a className="text-xs md:text-base" href="">
+        <a className="text-xs md:text-sm" href="">
           Search Results
         </a>
       </div>
@@ -25,7 +25,7 @@ const Body = () => {
           <ContentRight />
         </div>
       </div>
-      <div className="flex items-center justify-center py-8 gap-2 text-xs sm:text-sm md:text-base">
+      <div className="flex items-center justify-center py-8 gap-2 text-xs sm:text-sm md:text-sm">
         <div className="bg-white py-1 px-4 rounded-lg border border-slate-300 cursor-pointer">
           {"< "}
         </div>
@@ -51,7 +51,7 @@ const Body = () => {
           <Plane size={30} />
         </div>
         <div className="flex flex-col">
-          <div className="text-base text-white font-semibold">
+          <div className="text-sm text-white font-semibold">
             Upload your CV
           </div>
           <div className="text-sm text-slate-300">

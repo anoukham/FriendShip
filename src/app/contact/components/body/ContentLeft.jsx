@@ -14,7 +14,7 @@ const ContentLeft = () => {
       <div className="flex flex-col gap-8">
         <div className="flex gap-4">
           <div className="flex-1/2">
-            <div className="text-sm md:text-base">Full Name</div>
+            <div className="text-sm md:text-sm">Full Name</div>
             <input
               className="w-full bg-white border border-slate-300 rounded-lg p-2"
               type="text"
@@ -22,7 +22,7 @@ const ContentLeft = () => {
             />
           </div>
           <div className="flex-1/2">
-            <div className="text-sm md:text-base">Email Address</div>
+            <div className="text-sm md:text-sm">Email Address</div>
             <input
               className="w-full bg-white border border-slate-300 rounded-lg p-2"
               type="text"
@@ -31,7 +31,7 @@ const ContentLeft = () => {
           </div>
         </div>
         <div>
-          <div className="text-sm md:text-base">I am a...</div>
+          <div className="text-sm md:text-sm">I am a...</div>
           <select className="w-full bg-white border cursor-pointer border-slate-300 rounded-lg p-2">
             <option value="" disabled>
               Select an option
@@ -42,7 +42,7 @@ const ContentLeft = () => {
           </select>
         </div>
         <div>
-          <div className="text-sm md:text-base">Your Message</div>
+          <div className="text-sm md:text-sm">Your Message</div>
           <input
             className="w-full md:h-30 lg:h-50 bg-white border border-slate-300 rounded-lg p-2"
             type="text"
@@ -51,7 +51,7 @@ const ContentLeft = () => {
         </div>
       </div>
       <div className="bg-blue-500 w-fit px-4 py-2 rounded-lg shadow-lg">
-        <button className="text-sm md:text-base text-white">
+        <button className="text-sm md:text-sm text-white">
           Send Message
         </button>
       </div>

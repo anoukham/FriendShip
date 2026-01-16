@@ -18,8 +18,8 @@ const ContentRight = () => {
         </div>
         <div className="flex gap-4">
           <div className="flex gap-4 items-center">
-            <div className="text-sm md:text-base text-slate-600">Sort by:</div>
-            <div className="bg-white px-4 py-1 text-sm md:text-base rounded-md border border-slate-300">
+            <div className="text-sm md:text-sm text-slate-600">Sort by:</div>
+            <div className="bg-white px-4 py-1 text-sm md:text-sm rounded-md border border-slate-300">
               <select className="cursor-pointer">
                 {/* <option value="" disabled>
                   -- Select an option --
@@ -52,7 +52,7 @@ const ContentRight = () => {
           </div>
         </div>
       </div>
-      <div className="flex gap-4 items-center my-4 text-sm md:text-base">
+      <div className="flex gap-4 items-center my-4 text-sm md:text-sm">
         <div className="flex gap-2  bg-white border border-slate-300 text-slate-600 px-4 py-1 rounded-full">
           <div>Design</div>
           <div className="cursor-pointer">x</div>
@@ -80,7 +80,7 @@ const ContentRight = () => {
                 <div className="flex flex-col gap-4">
                   <div className="flex justify-between items-center">
                     <div className="flex flex-col">
-                      <div className="text-base md:text-lg font-semibold">
+                      <div className="text-sm md:text-lg font-semibold">
                         {item.title}
                       </div>
                       <div className="flex flex-col md:flex-row gap-2 md:gap-4 text-xs md:text-sm">
@@ -127,7 +127,7 @@ const ContentRight = () => {
                     <div className="text-slate-400 text-xs md:text-sm">
                       {item.posttime}
                     </div>
-                    <button className="text-blue-500 border px-2 py-1 text-sm md:text-base rounded-lg cursor-pointer">
+                    <button className="text-blue-500 border px-2 py-1 text-sm md:text-sm rounded-lg cursor-pointer">
                       Apply Now
                     </button>
                   </div>

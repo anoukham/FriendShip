@@ -16,7 +16,7 @@ function HeroSection() {
             Friendly Way
           </span>
         </div>
-        <span className="text-slate-600 text-xs sm:text-base">
+        <span className="text-slate-600 text-xs sm:text-sm">
           Access over [350,000]+ logos through Design.com’s logo maker, the
           biggest (and best) logo maker library in the world, covering every
           style and industry logo maker library in the world, covering every

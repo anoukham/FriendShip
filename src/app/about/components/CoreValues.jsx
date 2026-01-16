@@ -16,7 +16,7 @@ const CoreValues = () => {
             <div className="bg-white w-fit px-4 py-6 rounded-xl">
               <HeartPlus className="text-blue-500" />
             </div>
-            <div className="font-semibold text-sm sm:text-base">Trust & Transparency</div>
+            <div className="font-semibold text-sm sm:text-sm">Trust & Transparency</div>
             <div className="text-slate-600 text-xs sm:text-sm">
               No hidden fees, no ghosting. We believe open communication builds
               the strongest foundations for professional relationships.
@@ -26,7 +26,7 @@ const CoreValues = () => {
             <div className="bg-white w-fit px-4 py-6 rounded-xl">
               <HeartPlus className="text-blue-500" />
             </div>
-            <div className="font-semibold text-sm sm:text-base">Community First</div>
+            <div className="font-semibold text-sm sm:text-sm">Community First</div>
             <div className="text-slate-600 text-xs sm:text-sm">
               No hidden fees, no ghosting. We believe open communication builds
               the strongest foundations for professional relationships.
@@ -36,7 +36,7 @@ const CoreValues = () => {
             <div className="bg-white w-fit px-4 py-6 rounded-xl">
               <HeartPlus className="text-blue-500" />
             </div>
-            <div className="font-semibold text-sm sm:text-base">Unwavering Support</div>
+            <div className="font-semibold text-sm sm:text-sm">Unwavering Support</div>
             <div className="text-slate-600 text-xs sm:text-sm">
               No hidden fees, no ghosting. We believe open communication builds
               the strongest foundations for professional relationships.

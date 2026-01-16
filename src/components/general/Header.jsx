@@ -28,10 +28,10 @@ const Header = () => {
             </div>
 
             <div className="hidden lg:flex justify-center items-center gap-4 text-sm">
-              <Link className="hover:text-blue-500" href="/">
+              <Link className="hover:text-blue-500" href="/find-dream-job">
                 Find Jobs
               </Link>
-              <Link className="hover:text-blue-500" href="/">
+              <Link className="hover:text-blue-500" href="/companies">
                 Companies
               </Link>
               <Link className="hover:text-blue-500" href="/about">
