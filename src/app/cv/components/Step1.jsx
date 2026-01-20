@@ -12,7 +12,7 @@ import React from "react";
 const Step1 = () => {
   return (
     <div className="flex flex-col">
-      <div className="bg-white sm:p-8 p-4 flex flex-col sm:gap-8 gap-4 rounded-t-lg border border-slate-200">
+      <div className="bg-white sm:p-8 p-4 flex flex-col sm:gap-8 gap-4 rounded-t-lg border border-slate-200 shadow-md shadow-slate-200">
         <div className="flex flex-col sm:gap-4">
           <div className="sm:text-lg font-semibold">
             Let's start with the basics
@@ -137,13 +137,13 @@ const Step1 = () => {
           </div>
         </form>
       </div>
-      <div className="flex justify-between p-4 sm:py-4 sm:px-8 rounded-b-lg border border-slate-200 bg-gray-100 text-xs sm:text-sm">
+      <div className="flex justify-between p-4 sm:py-4 sm:px-8 rounded-b-lg border border-slate-200 bg-gray-100 text-xs sm:text-sm shadow-md shadow-slate-200">
         <button className="text-slate-400">← Back</button>
         <button className="text-white bg-blue-500 px-6 py-2 rounded-lg">
           Continue to Experience ￫
         </button>
       </div>
-      <div className="mt-8 mb-12 bg-blue-50 p-4 flex gap-2 sm:gap-4 rounded-lg border border-blue-100">
+      <div className="mt-8 mb-12 bg-blue-50 p-4 flex gap-2 sm:gap-4 rounded-lg border border-blue-100 shadow-md shadow-slate-200">
         <div className="text-blue-500">
           <BadgeCheck size={22} />
         </div>

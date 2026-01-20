@@ -4,7 +4,7 @@ import React from 'react'
 const Step3 = () => {
   return (
     <div className='flex flex-col gap-8'>
-    <div className='bg-white p-8 flex flex-col gap-6 rounded-lg border border-slate-200'>
+    <div className='bg-white p-8 flex flex-col gap-6 rounded-lg border border-slate-200 shadow-md shadow-slate-200'>
       <div>
         <div className='sm:text-lg font-semibold'>What are you great at?</div>
         <div className='text-xs sm:text-sm text-slate-600'>Add at least 5 skills to help employers find you faster. Don't worry, you can always change this later.</div>

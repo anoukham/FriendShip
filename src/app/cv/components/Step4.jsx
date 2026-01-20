@@ -4,7 +4,7 @@ import React from "react";
 const Step4 = () => {
   return (
     <div className="flex flex-col gap-12">
-      <div className="bg-white p-8 flex flex-col lg:flex-row gap-8 rounded-lg border border-slate-200">
+      <div className="bg-white p-8 flex flex-col lg:flex-row gap-8 rounded-lg border border-slate-200 shadow-md shadow-slate-200">
         <div className="flex flex-col flex-2/3 gap-8">
           <div>
             <div className="sm:text-lg font-semibold">
