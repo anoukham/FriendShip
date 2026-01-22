@@ -42,7 +42,7 @@ const Step5 = () => {
       </div>
       <div className="flex flex-col flex-3/4 bg-white rounded-lg border border-slate-200 p-8 gap-8 shadow-md shadow-slate-200">
         <div className="flex flex-col gap-2">
-          <div className="sm:text-lg font-semibold">
+          <div className="text-lg sm:text-xl font-semibold">
             What kind of work are you looking for?
           </div>
           <div className="text-xs sm:text-sm text-slate-600">
@@ -51,7 +51,7 @@ const Step5 = () => {
           </div>
         </div>
         <div className="flex flex-col gap-2">
-          <div>
+          <div className="flex flex-col gap-1">
             <div className="text-sm">Desired Job Titles</div>
             <div className="text-slate-600 text-xs">
               Add up to 5 job titles you are open to.
@@ -163,71 +163,6 @@ const Step5 = () => {
               <ChevronDown size={16} className="text-slate-400" />
             </div>
           </div>
-        </div>
-        {/* <div className="flex flex-col gap-2">
-          <div className="flex flex-1 gap-4 text-sm">
-            <div className="flex flex-2/3 flex-col gap-2">
-              <div>Preferred Location</div>
-              <div className="relative">
-                <MapPin
-                  size={18}
-                  className="absolute z-10 top-2.5 left-2 text-slate-400"
-                />
-                <input
-                  placeholder="City, State or Zip"
-                  className="w-full appearance-none pl-8 bg-slate-100 rounded-sm block px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900  focus:outline-none focus:ring-blue-500 focus:border-blue-500 text-xs sm:text-sm"
-                />
-              </div>
-            </div>
-            <div className="flex flex-col gap-2">
-              <div>Salary Expectations</div>
-               <div className="relative">
-                  <DollarSign
-                    size={18}
-                    className="absolute z-10 top-2.5 left-2 text-slate-400"
-                  />
-                  <input
-                    placeholder="Min"
-                    className="bg-amber-50"
-                  />
-                </div>
-               <div className=" items-center gap-4">
-               
-                <div> - </div>
-                <div className="relative">
-                  <MapPin
-                    size={18}
-                    className="absolute z-10 top-2.5 left-2 text-slate-400"
-                  />
-                  <input
-                    placeholder="Max"
-                    className="appearance-none pl-8 bg-slate-100 rounded-sm block px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900  focus:outline-none focus:ring-blue-500 focus:border-blue-500 text-xs sm:text-sm"
-                  />
-                </div>
-              </div> 
-            </div>
-          </div>
-          <div className="flex justify-between text-xs">
-            <div className="flex gap-2 items-center">
-              <input type="checkbox" className="bg-slate-100 w-4 h-4" />
-              <div>I am open to relocation</div>
-            </div>
-            <div className="flex gap-2 items-center text-slate-600">
-              <div>per year</div>
-              <ChevronDown size={16} className="text-slate-400" />
-            </div>
-          </div> 
-        </div> */}
-        <div className="text-slate-200">
-          <hr />
-        </div>
-        <div className="flex justify-between text-xs sm:text-sm py-8">
-          <button className="border border-slate-300 px-4 rounded-lg">
-            ← Back
-          </button>
-          <button className="text-white bg-blue-500 px-6 py-2 rounded-lg">
-            Next: Review ￫
-          </button>
         </div>
       </div>
       <div className="lg:flex flex-col flex-1/4 gap-8 hidden lg:block">

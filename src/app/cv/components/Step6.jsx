@@ -5,7 +5,7 @@ const Step6 = () => {
   return (
     <div className="flex flex-col">
       <div className="pb-8">
-        <div className="sm:text-lg font-semibold">Review your Profile</div>
+        <div className="text-lg sm:text-xl font-semibold">Review your Profile</div>
         <div className="text-xs sm:text-sm text-slate-600">
           Please double-check your details below. This is exactly what hiring
           managers will see when they view your applocation card.
@@ -16,7 +16,8 @@ const Step6 = () => {
         <div className="bg-gray-200 p-8 rounded-full border-4 border-white">
           <User />
         </div>
-        <div>
+        <div className="flex justify-between w-full">
+          <div>
           <div>Alex Johnson</div>
           <div className="text-sm text-slate-600">Senior Product Designer</div>
           <div className="flex flex-col sm:flex-row sm:gap-4">
@@ -28,6 +29,11 @@ const Step6 = () => {
               <MapPin size={12} />
               <div className="text-xs">7 Years Exp.</div>
             </div>
+          </div>
+          </div>
+          <div className="flex gap-2 text-blue-500 text-xs">
+            <Pen className="" size={16} /> 
+            <div>Edit</div>
           </div>
         </div>
       </div>
@@ -76,11 +82,11 @@ const Step6 = () => {
                 <Building />
               </div>
               <div>
-                <div>Senior Product Designer</div>
-                <div className="text-slate-600 text-sm">
+                <div className="text-sm">Senior Product Designer</div>
+                <div className="text-slate-600 text-xs">
                   TechFlow Inc. • Full-time
                 </div>
-                <div className="text-slate-600 text-sm">
+                <div className="text-slate-600 text-xs">
                   Jan 2021 - Present • 3 yrs 2 mos
                 </div>
               </div>
@@ -90,11 +96,11 @@ const Step6 = () => {
                 <Building />
               </div>
               <div>
-                <div>UX Designer</div>
-                <div className="text-slate-600 text-sm">
+                <div className="text-sm">UX Designer</div>
+                <div className="text-slate-600 text-xs">
                   TechFlow Inc. • Full-time
                 </div>
-                <div className="text-slate-600 text-sm">
+                <div className="text-slate-600 text-xs">
                   Jan 2021 - Present • 3 yrs 2 mos
                 </div>
               </div>
@@ -169,7 +175,7 @@ const Step6 = () => {
         </div>
         </div>
 
-      <div className="bg-white p-8 border my-8 border-slate-200 rounded-lg">
+      <div className="flex flex-col gap-4 bg-white p-8 border my-8 border-slate-200 rounded-lg">
         <div className="flex gap-2">
           <div>
             <input type="checkbox" className="bg-slate-100 w-4 h-4" />
@@ -182,15 +188,6 @@ const Step6 = () => {
               contact details without your permission.
             </div>
           </div>
-        </div>
-        <div className="flex justify-between py-8 gap-4 text-sm">
-          <button className="border border-slate-300 flex-2/6 py-2 rounded-lg">
-            ← Back
-          </button>
-          <button className="text-white justify-center flex flex-4/6 gap-2 items-center bg-blue-500 py-2 rounded-lg">
-            <div>Submit Profile</div>
-            <CircleCheck size={18}/>
-          </button>
         </div>
         <div className="flex justify-center gap-2 items-center">
           <div className="text-green-500">

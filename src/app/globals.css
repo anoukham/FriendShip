@@ -116,7 +116,17 @@ body {
   z-index: 0;
 }
 
-
+.step-lineLog::before {
+  content: "";
+  position: absolute;
+  top: 50%;             
+  right: 50%;
+  width:90%;
+  height: 0.5px;
+  transform: translateX(50%);
+  background: slategray ;
+  z-index: 0;
+}
 
 
 @media (min-width: 1024px) {

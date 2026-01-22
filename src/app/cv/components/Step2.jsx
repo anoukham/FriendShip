@@ -4,8 +4,8 @@ import React from "react";
 const Step2 = () => {
   return (
     <div className="flex flex-col gap-4 w-full">
-      <div className="flex flex-col gap-4">
-        <div className="sm:text-lg font-semibold">
+      <div className="flex flex-col sm:gap-2">
+        <div className="text-lg sm:text-xl font-semibold">
           Let's talk about your history
         </div>
         <span className="text-xs sm:text-sm text-slate-600">
@@ -13,7 +13,8 @@ const Step2 = () => {
           expertence yet- <br /> every bit counts!
         </span>
       </div>
-      <div className="flex bg-blue-50 px-2 sm:px-8 py-4 rounded-lg gap-4 border border-blue-100 items-center mb-4 shadow-md shadow-slate-200">
+      <div className="flex justify-between bg-blue-50 px-2 sm:px-8 py-4 rounded-lg border border-blue-100 items-center mb-4 shadow-md shadow-slate-200">
+        <div className="flex items-center gap-4">
         <div className="text-blue-500">
           <FlameKindling size={22} />
         </div>
@@ -23,6 +24,7 @@ const Step2 = () => {
             Try to list specific things you accomplished rather than just your
             daily duties.
           </div>
+        </div>
         </div>
         <div className="text-blue-500 whitespace-nowrap text-xs sm:text-sm">
           X Dismiss
@@ -99,18 +101,12 @@ const Step2 = () => {
         <CirclePlus size={18} />
         <div>Add Another Position</div>
       </div>
-      <div className="flex gap-4 mb-8">
+      <div className="flex gap-4">
         <input type="checkbox" className="bg-slate-100 w-4" />
         <div className="text-sm">I don't have any work experience yet</div>
       </div>
-      <div className="text-slate-200">
+      <div className="text-slate-200 pt-8">
         <hr />
-      </div>
-      <div className="flex justify-between text-xs sm:text-sm pb-8">
-        <button className="text-slate-600">← Back</button>
-        <button className="text-white bg-blue-500 px-4 sm:px-6 py-2 rounded-lg">
-          Save & Continue ￫
-        </button>
       </div>
     </div>
   );
