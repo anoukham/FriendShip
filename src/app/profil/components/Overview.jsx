@@ -27,7 +27,7 @@ const Overview = () => {
             Ready to find your next adventure? You have {``} <span className="text-blue-500">3 new job matches</span> today.
           </div>
         </div>
-        <button className="flex gap-2 text-xs items-center bg-white px-4 py-2 rounded-lg border border-slate-300 hover:bg-slate-50 cursor-pointer">
+        <button className="whitespace-nowrap flex gap-2 text-xs items-center bg-white px-4 py-2 rounded-lg border border-slate-300 hover:bg-slate-50 cursor-pointer">
           <CalendarRange size={16}/>
           <div>Edit Availability</div>
         </button>
@@ -53,72 +53,74 @@ const Overview = () => {
           );
         })}
       </div> */}
-      <div className="grid grid-cols-4 gap-4 py-8">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 lg:gap-4 py-4 lg:py-8 text-xs lg:text-sm">
         <div className="flex justify-between bg-white p-4 rounded-lg border border-slate-300">
           <div className="flex flex-col gap-4">
-            <div className="text-blue-500 bg-blue-100 w-fit px-2 py-3 rounded-lg">
-              <Eye />
+            <div className="text-blue-500 bg-blue-100 w-fit px-1 lg:px-2 py-2 lg:py-3 rounded-lg">
+              <Eye size={20}/>
             </div>
-            <div className="text-slate-600 text-sm">Profile Views</div>
+            <div className="flex flex-1 flex-col justify-between">
+            <div className="text-slate-600">Profile Views</div>
             <div className="text-lg">12</div>
+            </div>
           </div>
           <div className="bg-green-100 h-fit py-1 px-2 text-green-700 rounded-lg text-xs">+15%</div>
         </div>
         <div className="flex justify-between bg-white p-4 rounded-lg border border-slate-300">
           <div className="flex flex-col gap-4">
-            <div className="text-orange-500 bg-orange-100 w-fit px-2 py-3 rounded-lg">
-              <BriefcaseBusiness />
+            <div className="text-orange-500 bg-orange-100 w-fit px-1 lg:px-2 py-2 lg:py-3 rounded-lg">
+              <BriefcaseBusiness size={20}/>
             </div>
-            <div className="text-slate-600 text-sm">Active Applications</div>
+            <div className="text-slate-600">Active Applications</div>
             <div className="text-lg">5</div>
           </div>
           <div className="bg-green-100 h-fit py-1 px-2 text-green-700 rounded-lg text-xs">+2</div>
         </div>
         <div className="flex justify-between bg-white p-4 rounded-lg border border-slate-300">
           <div className="flex flex-col gap-4">
-            <div className="text-purple-500 bg-purple-100 w-fit px-2 py-3 rounded-lg">
-              <Bookmark />
+            <div className="text-purple-500 bg-purple-100 w-fit px-1 lg:px-2 py-2 lg:py-3 rounded-lg">
+              <Bookmark size={20}/>
             </div>
-            <div className="text-slate-600 text-sm">Saved Jobs</div>
+            <div className="text-slate-600">Saved Jobs</div>
             <div className="text-lg">8</div>
           </div>
           <div className="bg-red-100 h-fit py-1 px-2 text-red-700 rounded-lg text-xs">-1</div>
         </div>
         <div className="flex justify-between bg-white p-4 rounded-lg border border-slate-300">
           <div className="flex flex-col gap-4">
-            <div className="text-pink-500 bg-pink-100 w-fit px-2 py-3 rounded-lg">
-              <Mail />
+            <div className="text-pink-500 bg-pink-100 w-fit px-1 lg:px-2 py-2 lg:py-3 rounded-lg">
+              <Mail size={20}/>
             </div>
-            <div className="text-slate-600 text-sm">New Messages</div>
+            <div className="text-slate-600">New Messages</div>
             <div className="text-lg">3</div>
           </div>
           <div className="bg-slate-100 h-fit py-1 px-2 text-slate-700 rounded-lg text-xs">0</div>
         </div>
       </div>
-      <div className="flex gap-8">
-        <div className="flex flex-col flex-3/4 gap-4 h-[420px] ">
+      <div className="flex sm:flex-row flex-col gap-4 lg:gap-8">
+        <div className="flex flex-col flex-3/4 gap-2 lg:gap-4 h-[420px]">
           <div className="flex justify-between">
             <div>Recommended for You</div>
-            <button className="text-sm text-blue-500">View all</button>
+            <button className="text-sm cursor-pointer text-blue-500">View all</button>
           </div>
-          <div className="flex flex-col gap-4 overflow-hidden overflow-y-auto pr-2">
-            {listdata.map((item) => (
-              <div key={item.id} className="bg-white p-4 rounded-lg border border-slate-300 flex gap-4">
+          <div className="flex flex-col gap-2 lg:gap-4">
+            {listdata.map((item, index) => (
+              index <2 && <div key={item.id} className="bg-white p-4 rounded-lg border border-slate-300 flex gap-4">
                 <div className="bg-slate-100 h-fit p-2 rounded-lg">
                   <Heart />
                 </div>
                 <div className="w-full">
                   <div>
                   <div className="flex justify-between">
-                    <div>{item.title}</div>
+                    <div className="">{item.title}</div>
                     <Bookmark size={20} className="text-slate-400 cursor-pointer"/>
                   </div>
-                  <div className="flex gap-2 text-slate-600 text-sm">
+                  <div className="flex gap-2 text-slate-600 text-xs lg:text-sm">
                     <div>{item.name} •</div>
                     <div>{item.location}</div>
                   </div>
                   </div>
-                  <div className="flex gap-2 text-xs py-4">
+                  <div className="flex gap-2 text-xs py-2 lg:py-4">
                     <div className="bg-slate-100 px-2 py-1 rounded-sm">{item.category.time}</div>
                     <div className="bg-green-100 text-green-500 px-2 py-1 rounded-sm">{item.category.salary}</div>
                     <div className="bg-slate-100 px-2 py-1 rounded-sm">{item.category.level}</div>
@@ -149,8 +151,8 @@ const Overview = () => {
             </div>
             <div className="cursor-pointer border text-center border-slate-300 rounded-lg py-1 text-sm mt-4">Complete Profile</div>
           </div>
-          <div>
-            <img className="h-50 w-full rounded-lg" src="https://static.vecteezy.com/system/resources/thumbnails/031/623/230/small_2x/background-for-productgraphy-ai-generated-photo.jpg" alt="" />
+          <div className="">
+            <img className="h-30 md:h-50 w-full rounded-lg" src="https://static.vecteezy.com/system/resources/thumbnails/031/623/230/small_2x/background-for-productgraphy-ai-generated-photo.jpg" alt="" />
           </div>
         </div>
       </div>
