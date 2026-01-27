@@ -6,7 +6,7 @@ const Step4 = () => {
       <div className="bg-white p-8 flex flex-col lg:flex-row gap-8 rounded-lg border border-slate-200 shadow-md shadow-slate-200">
         <div className="flex flex-col flex-2/3 gap-8">
           <div>
-            <div className="text-lg sm:text-xl font-semibold">
+            <div className="text-lg sm:text-xl font-bold">
               Let's talk about your education
             </div>
             <div className="text-slate-600 text-sm sm:text-base">

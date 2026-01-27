@@ -42,7 +42,7 @@ const Step5 = () => {
       </div>
       <div className="flex flex-col flex-3/4 bg-white rounded-lg border border-slate-200 p-8 gap-8 shadow-md shadow-slate-200">
         <div className="flex flex-col gap-2">
-          <div className="text-lg sm:text-xl font-semibold">
+          <div className="text-lg sm:text-xl font-bold">
             What kind of work are you looking for?
           </div>
           <div className="text-xs sm:text-sm text-slate-600">
@@ -52,7 +52,7 @@ const Step5 = () => {
         </div>
         <div className="flex flex-col gap-2">
           <div className="flex flex-col gap-1">
-            <div className="text-sm">Desired Job Titles</div>
+            <div className="text-sm font-semibold">Desired Job Titles</div>
             <div className="text-slate-600 text-xs">
               Add up to 5 job titles you are open to.
             </div>
@@ -69,7 +69,7 @@ const Step5 = () => {
           </div>
         </div>
         <div className="flex flex-col gap-2">
-          <div className="text-sm">Employment Type</div>
+          <div className="text-sm font-semibold">Employment Type</div>
           <div className="text-[10px] sm:text-xs flex flex-wrap gap-4">
             {[
               "Full-time",
@@ -95,7 +95,7 @@ const Step5 = () => {
           </div>
         </div>
         <div className="text-sm flex flex-col gap-2">
-          <div>Work Style</div>
+          <div className="font-semibold">Work Style</div>
           <div className="flex flex-wrap text-[10px] gap-4 sm:text-xs">
             {["On-site", "Hybrid", "Remote"].map((style) => (
               <button

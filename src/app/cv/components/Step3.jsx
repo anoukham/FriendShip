@@ -6,7 +6,7 @@ const Step3 = () => {
 
     <div className='bg-white p-8 flex flex-col gap-6 rounded-lg border border-slate-200 shadow-md shadow-slate-200'>
       <div>
-        <div className='text-lg sm:text-xl font-semibold'>What are you great at?</div>
+        <div className='text-lg sm:text-xl font-bold'>What are you great at?</div>
         <div className='text-xs sm:text-sm text-slate-600'>Add at least 5 skills to help employers find you faster. Don't worry, you can always change this later.</div>
       </div>
       <div className='relative'>

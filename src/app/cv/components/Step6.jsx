@@ -5,7 +5,7 @@ const Step6 = () => {
   return (
     <div className="flex flex-col">
       <div className="pb-8">
-        <div className="text-lg sm:text-xl font-semibold">Review your Profile</div>
+        <div className="text-lg sm:text-xl font-bold">Review your Profile</div>
         <div className="text-xs sm:text-sm text-slate-600">
           Please double-check your details below. This is exactly what hiring
           managers will see when they view your applocation card.

@@ -43,17 +43,14 @@ const ContentLeft = () => {
         </div>
         <div>
           <div className="text-sm md:text-sm">Your Message</div>
-          <input
-            className="w-full md:h-30 lg:h-50 bg-white border border-slate-300 rounded-lg p-2"
-            type="text"
+          <textarea
+            className="w-full md:h-30 lg:h-50 bg-white border border-slate-300 rounded-lg p-3 resize-none"
             placeholder="How can we help you today?"
-          />
+          ></textarea>
         </div>
       </div>
       <div className="bg-blue-500 w-fit px-4 py-2 rounded-lg shadow-lg">
-        <button className="text-sm md:text-sm text-white">
-          Send Message
-        </button>
+        <button className="cursor-pointer text-sm md:text-sm text-white">Send Message</button>
       </div>
     </div>
   );

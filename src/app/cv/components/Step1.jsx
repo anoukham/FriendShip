@@ -14,7 +14,7 @@ const Step1 = () => {
     <div className="flex flex-col">
       <div className="bg-white sm:p-8 p-4 flex flex-col sm:gap-8 gap-4 rounded-t-lg border border-slate-200 shadow-md shadow-slate-200">
         <div className="flex flex-col sm:gap-2">
-          <div className="xext-lg sm:text-xl font-semibold">
+          <div className="xext-lg sm:text-xl font-bold">
             Let's start with the basics
           </div>
           <div className="text-slate-600 text-xs sm:text-sm">
