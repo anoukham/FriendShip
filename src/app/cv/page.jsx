@@ -17,7 +17,7 @@ const page = () => {
     <div className="bg-gray-50 h-screen w-full">
       <Header />
       <div className="container pt-[calc(40px+40px)] mx-auto flex flex-col sm:justify-center px-4">
-          <div className="flex justify-between text-xs">
+          <div className="flex justify-between text-sm">
             <div>Job Preferences</div>
             <div>Step {step} of 6</div>
           </div>

@@ -5,7 +5,7 @@ const Step2 = () => {
   return (
     <div className="flex flex-col gap-4 w-full">
       <div className="flex flex-col sm:gap-2">
-        <div className="text-lg sm:text-xl font-semibold">
+        <div className="text-lg sm:text-xl font-bold">
           Let's talk about your history
         </div>
         <span className="text-xs sm:text-sm text-slate-600">

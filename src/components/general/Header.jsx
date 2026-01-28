@@ -57,10 +57,12 @@ const Header = () => {
                 </button>
                 {
                   status === "authenticated" ? (
-                    <div className="flex gap-2 items-center justify-center">
-                      <span className="text-sm">
+                    <div className="flex gap-2 items-center justify-center cursor-pointer">
+                      <Link
+                      href="/profile"
+                      className="text-sm">
                         Hi, {session.user.name}
-                      </span>
+                      </Link>
                       <button className=" cursor-pointer text-sm hover:text-pink-500" onClick={() => signOut()}>
                         <LogOut size={16} />
                       </button>

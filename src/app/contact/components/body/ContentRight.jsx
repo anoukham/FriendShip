@@ -55,13 +55,13 @@ const ContentRight = () => {
         <div className="flex flex-col gap-4">
           <div className="text-sm md:text-sm font-semibold">Follow us</div>
           <div className="flex gap-4">
-            <div className="bg-white p-2 rounded-full border border-slate-300">
+            <div className="cursor-pointer bg-white p-2 rounded-full border border-slate-300">
               <Instagram />
             </div>
-            <div className="bg-white p-2 rounded-full border border-slate-300">
+            <div className="cursor-pointer bg-white p-2 rounded-full border border-slate-300">
               <Instagram />
             </div>
-            <div className="bg-white p-2 rounded-full border border-slate-300">
+            <div className="cursor-pointer bg-white p-2 rounded-full border border-slate-300">
               <Instagram />
             </div>
           </div>
