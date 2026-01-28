@@ -1,12 +1,13 @@
 import axios from "axios";
 import { getSession, signOut } from "next-auth/react";
+import config from "./config";
 
 /**
  * Private Axios Instance
- * Used for authenticated requests - automatically attaches Bearer token
+ * Automatically includes authentication token and language headers
  */
 const axiosPrivate = axios.create({
-    baseURL: process.env.PUBLIC_API_URL,
+    baseURL: `${config.baseUrl}api`,
     headers: {
         "Content-Type": "application/json",
     },
@@ -15,23 +16,32 @@ const axiosPrivate = axios.create({
 
 /**
  * Request Interceptor
- * Attaches Authorization header from NextAuth session
+ * Attaches Authorization header from NextAuth session and language from localStorage
  */
 axiosPrivate.interceptors.request.use(
     async (config) => {
         // Get session from NextAuth
         const session = await getSession();
 
+        // Get language from localStorage
+        const lang = typeof window !== 'undefined' 
+            ? localStorage.getItem('lang') || 'en'
+            : 'en';
+
         // Attach Bearer token if session exists
         if (session?.user?.accessToken) {
-            config.headers.Authorization = `Bearer ${session.user.accessToken}`;
+            config.headers.token = session.user.accessToken;
         }
 
+        // Attach language header
+        config.headers.lang = lang;
+
         // Development logging
-        if (process.env.NODE_ENV === "development") {
+        if (process.env.NODE_ENV === 'development') {
             console.log(
                 `[Private API] ${config.method?.toUpperCase()} ${config.url}`,
-                session ? "(authenticated)" : "(no session)"
+                session ? "(authenticated)" : "(no session)",
+                `lang: ${lang}`
             );
         }
 

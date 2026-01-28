@@ -1,0 +1,36 @@
+{
+  "common": {
+    "findJobs": "ຊອກຫາວຽກ",
+    "companies": "ບໍລິສັດ", 
+    "about": "ກ່ຽວກັບ",
+    "howItWork": "ວິທີການເຮັດວຽກ",
+    "contact": "ຕິດຕໍ່",
+    "postAJob": "ໂພສວຽກ",
+    "signIn": "ເຂົ້າສູ່ລະບົບ",
+    "hi": "ສະບາຍດີ",
+    "logout": "ອອກຈາກລະບົບ",
+    "language": "ພາສາ"
+  },
+  "login": {
+    "welcomeBackJobSeekers": "ຍິນດີຕ້ອນຮັບກັບມາ! ຜູ້ຫາວຽກ",
+    "welcomeBackEmployer": "ຍິນດີຕ້ອນຮັບກັບມາ! ນາຍຈ້າງ",
+    "pleaseEnterDetails": "ກະລຸນາໃສ່ຂໍ້ມູນຂອງທ່ານເພື່ອເຂົ້າເຖິງບັນຊີຂອງທ່ານ.",
+    "pleaseEnterDetailsEmployer": "ກະລຸນາໃສ່ຂໍ້ມູນຂອງທ່ານເພື່ອເຂົ້າເຖິງບັນຊີຂອງທ່ານ. ນາຍຈ້າງ",
+    "jobSeekers": "ຜູ້ຫາວຽກ", 
+    "employer": "ນາຍຈ້າງ",
+    "emailAddress": "ອີເມວ",
+    "password": "ລະຫັດຜ່ານ",
+    "forgotPassword": "ລືມລະຫັດຜ່ານ?",
+    "login": "ເຂົ້າສູ່ລະບົບ",
+    "signingIn": "ກຳລັງເຂົ້າສູ່ລະບົບ...",
+    "newToFriendship": "ໃໝ່ກັບ FriendShip?",
+    "createAccount": "ສ້າງບັນຊີ",
+    "backToHome": "← ກັບຫາໜ້າຫຼັກ",
+    "orContinueWith": "ຫຼື ດຳເນີນການຕໍ່ດ້ວຍ",
+    "google": "Google",
+    "linkedIn": "LinkedIn",
+    "trustedByCompanies": "ເຊື່ອຖືໂດຍ 10,000+ ບໍລິສັດ",
+    "connectWithTalent": "ເຊື່ອມຕໍ່ກັບພອນສະຫນອງທີ່ຊ່ວຍພັດທະນາທຸລະກິດຂອງທ່ານ.",
+    "supportiveNetworking": "ເຂົ້າຮ່ວມຊຸມຊົນທີ່ການເຄືອຂ່າຍທີ່ສະໜັບສະໜູນພົບກັບການພັດທະນາວິຊາຊີບ."
+  }
+}
