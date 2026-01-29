@@ -3,14 +3,12 @@
 import { ChevronDown, Search, User } from "lucide-react";
 import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { fetchCategories, fetchNews, fetchNewDetail } from "@/store/slices/blogSlice";
+import {  fetchNews, fetchCategories, fetchNewDetail } from "@/lib/actions/blogAction";
 import { setOpenModalBlogDetail } from "@/store/slices/configSlice";
 
 const SearchPage = () => {
   const dispatch = useDispatch();
-  const { categories, news } = useSelector(
-    (state) => state.NewsCategoriesSlice,
-  );
+  const { news, categories, newsDetail } = useSelector((state) => state.blog);
   const [activeCategory, setActiveCategory] = useState(null);
   const [expanded, setExpanded] = useState(false);
   const visibleCount = expanded ? news.length : 6;
@@ -20,7 +18,7 @@ const SearchPage = () => {
     dispatch(fetchNews());
   }, [dispatch]);
 
-  // console.log("tesdt", activeCategory);
+  console.log("tesdt", newsDetail);
   return (
     <div className="container mx-auto flex flex-col gap-12 px-4 py-16">
       <div className="flex flex-col gap-4 sm:gap-0 sm:flex-row sm:justify-between">
@@ -57,10 +55,11 @@ const SearchPage = () => {
         .filter(item => !activeCategory || item.categoryCode === activeCategory) 
         .slice(0, visibleCount).map((item, index) => {
           const cat = categories.find(c => c.code === item.categoryCode);
+         
           return (
             <div
               key={item.id}
-              onClick={() => {dispatch(fetchNewDetail(item.id)); dispatch(setOpenModalBlogDetail())}}
+              onClick={() => {dispatch(fetchNewDetail(item.id)), dispatch(setOpenModalBlogDetail())}}
               className="cursor-pointer bg-white rounded-xl flex flex-col justify-between"
             >
               <div className="">
@@ -74,20 +73,20 @@ const SearchPage = () => {
                 <div className="flex gap-4 items-center">
                   <div
                     className={`text-xs px-2 rounded-sm ${
-                        cat.name === "Business"
+                        cat?.name === "Business"
                         ? "bg-green-100 text-green-600"
-                        : cat.name === "Company Events"
+                        : cat?.name === "Company Events"
                         ? "bg-blue-100 text-blue-600"
-                        : cat.name === "Technology"
+                        : cat?.name === "Technology"
                         ? "bg-red-100 text-red-600"
-                        : cat.name === "Career Advice"
+                        : cat?.name === "Career Advice"
                         ? "bg-purple-100 text-purple-600"
-                        : cat.name === "Market Trends"
+                        : cat?.name === "Market Trends"
                         ? "bg-orange-100 text-orange-600"
                         : "bg-pink-100 text-pink-600"
                     }`}
                   >
-                    {cat.name}
+                    {cat?.name}
                   </div>
                   <div className="text-xs text-slate-600">
                     {" "}

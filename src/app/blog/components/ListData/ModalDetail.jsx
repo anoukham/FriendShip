@@ -8,16 +8,11 @@ import { setCloseModalBlogDetail } from "@/store/slices/configSlice";
 
 const ModalDetail = () => {
   const dispatch = useDispatch();
-  const { newDetail, loading, categories } = useSelector(
-    (state) => state.NewsCategoriesSlice,
-  );
+  const { newsDetail } = useSelector((state) => state.blog);
 
-  if (loading) return <div>Loading...</div>;
-  if (!newDetail) return null;
+  // const cat = categories.find((c) => c.code === newDetail.categoryCode);
 
-  const cat = categories.find((c) => c.code === newDetail.categoryCode);
-
-  console.log("test-1", cat);
+  // console.log("test-1", newsDetail);
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40">
       <div className="bg-white w-3/4 md:w-2/4 h-fit rounded-lg shadow-lg p-6">
@@ -37,7 +32,7 @@ const ModalDetail = () => {
           />
         </div>
         <div className="flex justify-between items-center pb-2">
-          <div
+          {/* <div
             className={`text-xs px-2 rounded-sm ${
               cat.name === "Business"
                 ? "bg-green-100 text-green-600"
@@ -53,10 +48,10 @@ const ModalDetail = () => {
             }`}
           >
             {cat.name}
-          </div>
+          </div> */}
           <div className="text-xs text-slate-600">
             {" "}
-            {new Date(newDetail.created).toLocaleString("en-GB", {
+            {new Date(newsDetail.created).toLocaleString("en-GB", {
               day: "2-digit",
               month: "short",
               year: "numeric",
@@ -65,17 +60,17 @@ const ModalDetail = () => {
             })}
           </div>
         </div>
-        <h1 className="sm:text-xl font-bold">{newDetail.name}</h1>
-        <p className="text-sm">{newDetail.title}</p>
-        <p className="mt-4 text-xs sm:text-sm text-slate-600">{newDetail.description}</p>
-        <p className="mt-4 text-xs sm:text-sm text-slate-600">{newDetail.brief}</p>
+        <h1 className="sm:text-xl font-bold">{newsDetail.name}</h1>
+        <p className="text-sm">{newsDetail.title}</p>
+        <p className="mt-4 text-xs sm:text-sm text-slate-600">{newsDetail.description}</p>
+        <p className="mt-4 text-xs sm:text-sm text-slate-600">{newsDetail.brief}</p>
         <hr className="text-slate-300 my-4" />
         <div className="flex items-center gap-4">
           <div className="bg-amber-200 rounded-full p-1">
             <User className="w-3 h-3 sm:w-8 sm:h-8 text-slate-400" />
           </div>
           <div>
-            <div className="text-sm">{newDetail.name}</div>
+            <div className="text-sm">{newsDetail.name}</div>
           </div>
         </div>
       </div>

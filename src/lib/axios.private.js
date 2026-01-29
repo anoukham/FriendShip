@@ -31,6 +31,7 @@ axiosPrivate.interceptors.request.use(
         // Attach Bearer token if session exists
         if (session?.user?.accessToken) {
             config.headers.token = session.user.accessToken;
+            
         }
 
         // Attach language header

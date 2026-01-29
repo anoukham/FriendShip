@@ -8,8 +8,10 @@ import {
   BriefcaseBusiness,
   Mail,
 } from "lucide-react";
-import React from "react";
+import React, { useEffect } from "react";
 import { useSession, signOut } from "next-auth/react";
+import { fetchProfile } from "@/lib/actions/profileAction";
+import { useDispatch, useSelector } from "react-redux";
 
 const Overview = () => {
   //   const boxData = [
@@ -19,6 +21,14 @@ const Overview = () => {
   //   {id: 4,title: "Profile Score",value: "85%",icon: Star,iconBg: "bg-yellow-100",iconColor: "text-yellow-500",},
   // ];
   const { data: session, status } = useSession();
+  const dispatch = useDispatch();
+  const { profile } = useSelector(
+      (state) => state
+    );
+
+    useEffect(() => {
+        dispatch(fetchProfile());
+      }, []);
 
   const listdata = [
     {
@@ -90,7 +100,7 @@ const Overview = () => {
           <div className="text-xl font-semibold">
             Good morning, {``}
             <span className="font-medium">
-              {session?.user?.name || "Not updated"}
+              {profile?.firstName || "null"} {profile?.lastName || "null"}
             </span>
           </div>
           <div className="text-slate-600 text-sm">

@@ -19,6 +19,7 @@ const BlogPage = () => {
       <HeroSection />
       <SearchPage />
       {isOpenModalBlogDetail && <ModalDetail /> }
+      {/* <ModalDetail />  */}
       <JobSeek />
       <Footer />
     </div>

@@ -3,6 +3,7 @@ import { createSlice } from "@reduxjs/toolkit";
 const initialState = {
     isOpenModalFindJobDetail: false,
     isOpenModalBlogDetail: false,
+    isOpenModalEditProfile: false,
  
 };
 
@@ -27,6 +28,15 @@ const conFigSlice = createSlice({
         setCloseModalBlogDetail: (state) => {
             state.isOpenModalBlogDetail = false;
         },
+
+         /* ===== Blog ===== */
+        setOpenModalEditProfile: (state) => {
+            state.isOpenModalEditProfile = true;
+        },
+
+        setCloseModalEditProfile: (state) => {
+            state.isOpenModalEditProfile = false;
+        },
     }
 })
 
@@ -34,7 +44,9 @@ export const {
     setOpenModalFindJobDetail,
     setCloseModalFindJobDetail,
     setOpenModalBlogDetail,
-    setCloseModalBlogDetail
+    setCloseModalBlogDetail,
+    setOpenModalEditProfile,
+    setCloseModalEditProfile
 } = conFigSlice.actions;
 
 export default conFigSlice.reducer;

@@ -19,12 +19,14 @@ import { useSession, signOut } from "next-auth/react";
 import Link from "next/link";
 import Overview from "./components/Overview";
 import Application from "./components/Application";
-import MyProfile from "./components/MyProfile";
+import MyProfile from "./components/profile/MyProfile";
 import SavedJobs from "./components/savedJobs/SavedJobs";
 import Messages from "./components/Messages";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Setting from "./components/Setting";
 import HelpCenter from "./components/HelpCenter";
+import { useDispatch, useSelector } from "react-redux";
+import { fetchProfile } from "@/lib/actions/profileAction";
 
 /**
  * Profile Page - Protected Route Example
@@ -35,6 +37,14 @@ export default function ProfilePage() {
   const [selectmenu, setSelectMenu] = useState("Overview");
   const [sidebar, SetSidebar] = useState(false);
   const [isopen, setIsopen] = useState(false);
+  const dispatch = useDispatch();
+  const { profile } = useSelector(
+      (state) => state
+    );
+
+    useEffect(() => {
+        dispatch(fetchProfile());
+      }, []);
 
   const Data = [
     { id: 1, icon: LayoutDashboard, name: "Overview" },
@@ -53,7 +63,7 @@ export default function ProfilePage() {
   }
 
   return (
-    <div className="bg-gray-100 sm:h-screen min-h-screen flex">
+    <div className="bg-gray-100 sm:h-full md:h-screen min-h-full flex">
       {/* MENU MOBILE */}
 
       <button
@@ -84,7 +94,7 @@ export default function ProfilePage() {
           <div>
             <div className="flex items-center">
               <span className="font-medium">
-                {session?.user?.name || "Not updated"}
+                {profile?.firstName || "null"} {profile?.lastName || "null"}
               </span>
             </div>
             <div className="text-xs text-slate-600">Product Designer</div>
@@ -176,7 +186,7 @@ export default function ProfilePage() {
             <div>
               <div className="flex items-center">
                 <span className="font-medium">
-                  {session?.user?.name || "Not updated"}
+                  {profile?.firstName || "null"} {profile?.lastName || "null"}
                 </span>
               </div>
               <div className="text-xs text-slate-600">Product Designer</div>
