@@ -24,7 +24,17 @@ function ErrorContent() {
     const searchParams = useSearchParams();
     const error = searchParams.get("error");
 
-    const errorMessage = errorMessages[error] || errorMessages.Default;
+    // Get the actual error message from backend if available
+    const getBackendMessage = () => {
+        const message = searchParams.get("message");
+        if (message && message !== "CredentialsSignin") {
+            return decodeURIComponent(message);
+        }
+        return null;
+    };
+
+    const backendMessage = getBackendMessage();
+    const errorMessage = backendMessage || errorMessages[error] || errorMessages.Default;
 
     return (
         <div className="min-h-screen flex items-center justify-center bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">

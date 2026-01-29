@@ -1,6 +1,7 @@
 import NextAuth from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
 import axios from "axios";
+import config from "@/lib/config";
 
 /**
  * NextAuth v4 Configuration for App Router
@@ -15,49 +16,45 @@ export const authOptions = {
                 rememberMe: { label: "Remember Me", type: "checkbox" },
             },
             async authorize(credentials) {
-                // ========== MOCK MODE ==========
-                const isMockMode = process.env.NEXT_PUBLIC_MOCK_AUTH === "true";
-                console.log("🔐 [AUTH] Mock mode:", isMockMode);
-
-                if (isMockMode) {
-                    console.log("🔐 [MOCK] Login for:", credentials.email);
-                    await new Promise((r) => setTimeout(r, 500));
-
-                    return {
-                        id: "mock-user-123",
-                        email: credentials.email,
-                        name: credentials.email.split("@")[0],
-                        accessToken: "mock-token-" + Date.now(),
-                        refreshToken: "mock-refresh-" + Date.now(),
-                        expiresAt: Date.now() + 7 * 24 * 60 * 60 * 1000,
-                    };
-                }
-                // ========== END MOCK MODE ==========
 
                 try {
+                    let dataLogin = {
+                        username: credentials.username,
+                        password: credentials.password,
+                        type: credentials.type
+                    }
                     const response = await axios.post(
-                        `${process.env.PUBLIC_API_URL}/auth/login`,
+                        `${config.baseUrl}api/cs/auth/login`,
                         {
-                            email: credentials.email,
-                            password: credentials.password,
+                            ...dataLogin
                         }
                     );
 
                     const data = response.data;
-                    if (data?.access_token) {
+
+                    if (data?.success === false) {
+                        // Throw error with backend message
+                        throw new Error(data.message || "Login failed");
+                    }
+                    let mainData = data?.data
+                    if (mainData?.token) {
                         return {
-                            id: data.user?.id || data.id,
-                            email: data.user?.email || credentials.email,
-                            name: data.user?.name || null,
-                            accessToken: data.access_token,
-                            refreshToken: data.refresh_token || null,
-                            expiresAt: data.expires_at || Date.now() + 7 * 24 * 60 * 60 * 1000,
+                            id: mainData?.account?.userId,
+                            email: mainData.info?.email || credentials.email,
+                            userName: mainData?.account?.userName,
+                            name: credentials.type === 'LABOR' ? mainData.info?.firstName + ' ' + mainData.info?.lastName : mainData.info?.name || null,
+                            accessToken: mainData.token,
+                            type: credentials.type,
+                            refreshToken: mainData.refreshToken || null,
+                            expiresAt: mainData.expiresAt || Date.now() + 1 * 24 * 60 * 60 * 1000,
                         };
                     }
+
                     return null;
                 } catch (error) {
                     console.error("Login error:", error?.response?.data || error.message);
-                    return null;
+                    // Throw the error so NextAuth can handle it properly
+                    throw new Error(error?.response?.data?.message || error.message || "Login failed");
                 }
             },
         }),
@@ -72,7 +69,7 @@ export const authOptions = {
 
     pages: {
         signIn: "/login",
-        error: "/auth/error",
+        error: "/login?error=true",
     },
 
     callbacks: {
@@ -84,6 +81,8 @@ export const authOptions = {
                 token.id = user.id;
                 token.email = user.email;
                 token.name = user.name;
+                token.userName = user.userName;
+                token.type = user.type;
             }
             return token;
         },
@@ -93,8 +92,22 @@ export const authOptions = {
             session.user.id = token.id;
             session.user.email = token.email;
             session.user.name = token.name;
+            session.user.userName = token.userName;
+            session.user.type = token.type;
             session.expiresAt = token.expiresAt;
             return session;
+        },
+
+        async signIn({ user, account, profile, email, credentials }) {
+            return true;
+        },
+
+        async redirect({ url, baseUrl }) {
+            // If there's an error in the URL, preserve it with the message
+            if (url.includes('?error=true')) {
+                return url;
+            }
+            return baseUrl;
         },
     },
 

@@ -4,13 +4,14 @@ import { HeartPlus, LogOut, Menu, X } from "lucide-react";
 import { signOut, useSession } from "next-auth/react";
 import Link from "next/link";
 import { useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import { useTranslation } from "react-i18next";
+import LanguageDropdown from "./LanguageDropdown";
 
 const Header = () => {
   const [isopen, setIsopen] = useState(false);
   const { data: session, status } = useSession();
-  const  dispatch = useDispatch()
- const auth = useSelector(state=>state.auth)
+  const { t } = useTranslation('common');
+ 
   return (
     <>
       <div className="bg-white px-4 fixed z-50 w-full border-b border-gray-200">
@@ -29,39 +30,39 @@ const Header = () => {
 
             <div className="hidden lg:flex justify-center items-center gap-4 text-sm">
               <Link className="hover:text-blue-500" href="/find-dream-job">
-                Find Jobs
+                {t('common.findJobs')}
               </Link>
               <Link className="hover:text-blue-500" href="/companies">
-                Companies
+                {t('common.companies')}
               </Link>
               <Link className="hover:text-blue-500" href="/about">
-                About
+                {t('common.about')}
               </Link>
               <Link className="hover:text-blue-500" href="/how-it-work">
-                How it Work
+                {t('common.howItWork')}
               </Link>
               <Link className="hover:text-blue-500" href="/contact">
-                Contact
+                {t('common.contact')}
               </Link>
             </div>
 
             <div className="flex justify-end lg:gap-4">
               <Link href="/login" className="lg:hidden bg-gray-200 p-1 rounded">
-                Sign In
+                {t('common.signIn')}
               </Link>
 
-              <div className="hidden lg:flex gap-4">
+              <div className="hidden lg:flex gap-2 items-center">
 
-                <button className="text-blue-600 text-sm bg-blue-100 py-2 px-4 rounded-full cursor-pointer hover:text-blue-700 hover:bg-blue-200">
-                  Post a Job
+                <button className="text-white text-sm bg-blue-500 py-2 px-4 rounded-full cursor-pointer hover:text-blue-700 hover:bg-blue-200">
+                  {t('common.postAJob')}
                 </button>
                 {
                   status === "authenticated" ? (
                     <div className="flex gap-2 items-center justify-center cursor-pointer">
                       <Link
-                      href="/profile"
-                      className="text-sm">
-                        Hi, {session.user.name}
+                        href="/profile"
+                        className="text-sm">
+                        {t('common.hi')}, {session.user.name}
                       </Link>
                       <button className=" cursor-pointer text-sm hover:text-pink-500" onClick={() => signOut()}>
                         <LogOut size={16} />
@@ -69,10 +70,13 @@ const Header = () => {
                     </div>
                   ) : (
                     <Link href="/login" className="hover:bg-gray-100 py-2 px-4 rounded-full cursor-pointer text-sm">
-                      Sign In
+                      {t('common.signIn')}
                     </Link>
                   )
                 }
+
+                <LanguageDropdown />
+
               </div>
             </div>
           </div>
@@ -83,16 +87,16 @@ const Header = () => {
             absolute top-full left-0 w-fit bg-white border`}
           >
             <div className="px-4 py-4 flex flex-col gap-4">
-              <Link href="/">Find Jobs</Link>
-              <Link href="/">Companies</Link>
-              <Link href="/about">About</Link>
-              <Link href="/howitwork">How it Work</Link>
-              <Link href="/contact">Contact</Link>
+              <Link href="/">{t('common.findJobs')}</Link>
+              <Link href="/">{t('common.companies')}</Link>
+              <Link href="/about">{t('common.about')}</Link>
+              <Link href="/howitwork">{t('common.howItWork')}</Link>
+              <Link href="/contact">{t('common.contact')}</Link>
 
               <hr />
 
               <button className="text-green-600 font-bold bg-green-100 py-2 rounded">
-                Post a Job
+                {t('common.postAJob')}
               </button>
             </div>
           </div>

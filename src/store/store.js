@@ -2,6 +2,7 @@ import { configureStore } from "@reduxjs/toolkit";
 import authReducer from "./slices/authSlice";
 import configSlice from "./slices/configSlice";
 import newsCategoriesReducer from "./slices/blogSlice";
+import findJobReducer from "./slices/configSlice";
 
 /**
  * Redux Store Configuration
@@ -9,12 +10,12 @@ import newsCategoriesReducer from "./slices/blogSlice";
  */
 export const store = configureStore({
     reducer: {
-        auth: authReducer,
         // Add other slices here as needed
         config: configSlice,
         NewsCategoriesSlice: newsCategoriesReducer,
 
         
+        findJob: findJobReducer,
     },
     middleware: (getDefaultMiddleware) =>
         getDefaultMiddleware({

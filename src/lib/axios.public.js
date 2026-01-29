@@ -15,6 +15,15 @@ const axiosPublic = axios.create({
 // Request interceptor for logging (optional)
 axiosPublic.interceptors.request.use(
     (config) => {
+
+        // Get language from localStorage
+        const lang = typeof window !== 'undefined'
+            ? localStorage.getItem('lang') || 'en'
+            : 'en';
+
+
+        // Attach language header
+        config.headers.lang = lang;
         // You can add request logging here in development
         if (process.env.NODE_ENV === "development") {
             console.log(`[Public API] ${config.method?.toUpperCase()} ${config.url}`);
