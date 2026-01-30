@@ -1,25 +1,22 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { signIn, useSession } from "next-auth/react";
-import { useRouter, useSearchParams } from "next/navigation";
-import Link from "next/link";
-import { useTranslation } from "react-i18next";
+import Header from "@/components/general/Header";
 import {
-  LockKeyhole,
-  Mail,
+  BadgeCheck,
+  BandageIcon,
+  BugOff,
   Eye,
   EyeOff,
   Hamburger,
+  LockKeyhole,
+  Mail,
   User,
-  BandageIcon,
-  BugOff,
-  BadgeCheck,
 } from "lucide-react";
-import PasswordChecker from "./Regiter";
-import Header from "@/components/general/Header";
-import axios from "axios";
-import config from "@/lib/config";
+import { signIn, useSession } from "next-auth/react";
+import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 
 /**
  * Login Page Example
