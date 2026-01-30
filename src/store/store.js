@@ -3,6 +3,7 @@ import configSlice from "./slices/configSlice";
 import newsCategoriesReducer from "./slices/blogSlice";
 import findJobReducer from "./slices/configSlice";
 import profileReducer from "./slices/profileSlice";
+import addressReducer from "./slices/addressSlice";
 
 
 
@@ -17,6 +18,8 @@ export const store = configureStore({
         blog: newsCategoriesReducer,
         findJob: findJobReducer,
         profile: profileReducer,
+        address: addressReducer,
+
     },
     middleware: (getDefaultMiddleware) =>
         getDefaultMiddleware({

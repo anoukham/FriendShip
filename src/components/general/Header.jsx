@@ -3,17 +3,23 @@
 import { HeartPlus, LogOut, Menu, X } from "lucide-react";
 import { signOut, useSession } from "next-auth/react";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import LanguageDropdown from "./LanguageDropdown";
+import { useDispatch, useSelector } from "react-redux";
+import { fetchProfile } from "@/lib/actions/profileAction";
 
 const Header = () => {
   const [isopen, setIsopen] = useState(false);
   const { data: session, status } = useSession();
   const { t } = useTranslation('common');
+  const dispatch = useDispatch();
+  const { profile } = useSelector((state) => state);
 
-  console.log('session',session)
- 
+  useEffect (() => {
+    dispatch(fetchProfile())
+  }, [])
+  
   return (
     <>
       <div className="bg-white px-4 fixed z-50 w-full border-b border-gray-200">
@@ -65,7 +71,7 @@ const Header = () => {
                       onClick={() => {}}
                         href="/profile"
                         className="text-sm">
-                        {t('common.hi')}, {session.user.name}
+                        {t('common.hi')}, {profile?.firstName} {profile?.lastName}
                       </Link>
                       <button className=" cursor-pointer text-sm hover:text-pink-500" onClick={() => signOut()}>
                         <LogOut size={16} />

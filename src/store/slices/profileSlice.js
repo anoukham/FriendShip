@@ -8,7 +8,7 @@ const profileReducer = createSlice({
   reducers: {
     setDataProfile: (state, action) => {
       state = {...action.payload};
-      console.log('test', action)
+      console.log('23123', action)
       return state;
     },
 }

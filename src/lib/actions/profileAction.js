@@ -18,11 +18,13 @@ export const fetchProfile = () => async(dispatch)=>{
 
 
 export const updateProfile = (data) => async(dispatch)=>{
+  console.log('put',data)
     try {
       const res = await axiosPrivate.put(
-        `${config.baseUrl}api/cs/labor/profile`,
+        `${config.baseUrl}api/cs/labor/profile`,data
       );
       dispatch(setDataProfile(res.data.data))
+      console.log('edit',res)
       return await res.data;
       
     } catch (error) {

@@ -13,12 +13,11 @@ const MyProfile = ({ setSelectMenu }) => {
   const { data: session, status } = useSession();
   const dispatch = useDispatch();
   const { profile } = useSelector((state) => state);
-  const {isOpenModalEditProfile} = useSelector((state) => state.config);
+  const { isOpenModalEditProfile } = useSelector((state) => state.config);
 
-
-    useEffect(() => {
-        dispatch(fetchProfile());
-      }, []);
+  useEffect(() => {
+    dispatch(fetchProfile());
+  }, []);
 
   return (
     <div className="bg-gray-200 min-h-full md:h-full p-4 relative">
@@ -28,11 +27,11 @@ const MyProfile = ({ setSelectMenu }) => {
           <h1 className="text-xl font-bold text-gray-900">👤 Profile</h1>
           <div className="flex gap-4 flex-wrap text-sm sm:text-base">
             <button
-            onClick={() => signOut({ callbackUrl: "/" })}
-            className="cursor-pointer px-4 py-2 text-xs sm:text-sm bg-red-500 text-white rounded-lg hover:bg-red-600 transition"
-          >
-            Logout
-          </button>
+              onClick={() => signOut({ callbackUrl: "/" })}
+              className="cursor-pointer px-4 py-2 text-xs sm:text-sm bg-red-500 text-white rounded-lg hover:bg-red-600 transition"
+            >
+              Logout
+            </button>
           </div>
         </div>
       </div>
@@ -40,96 +39,104 @@ const MyProfile = ({ setSelectMenu }) => {
       <div className="flex flex-col gap-8">
         {/* User Info Card */}
         <div className="flex-1/2 bg-white rounded-lg shadow-md p-6 mb-6">
-        <div className="flex flex-col pb-4">
-          <div className="flex justify-between">
-          <h2 className="text-base sm:text-lg font-semibold text-gray-800 mb-4">
-            Account Information
-          </h2>
-          <div className="text-blue-500 cursor-pointer">
-            <Pen size={18} onClick={() => {dispatch(setOpenModalEditProfile())}}/>
-          </div>
-          </div>
-          <div className="flex gap-8 flex-row md:items-center">
-              <span className="w-32 text-gray-500">internalCreditScore:</span>
-              <span className="font-medium">
-                {profile?.internalCreditScore || "null"}
-              </span>
+          <div className="flex justify-between pb-4">
+            <h2 className="text-base sm:text-lg font-semibold text-gray-800 mb-4">
+              Account Information
+            </h2>
+            <div className="text-blue-500 cursor-pointer">
+              <Pen
+                size={18}
+                onClick={() => {
+                  dispatch(setOpenModalEditProfile());
+                }}
+              />
             </div>
           </div>
           <div className="sm:flex">
-          <div className="space-y-3 flex-1/2">
-            <div className="flex flex-col md:flex-row md:items-center">
-              <span className="w-32 text-gray-500">Email:</span>
-              <span className="font-medium">{profile?.email || "null"}</span>
+            <div className="space-y-3 flex-1/2">
+              <div className="flex flex-col md:flex-row md:items-center">
+                <span className="w-32 text-gray-500">Email:</span>
+                <span className="font-medium">{profile?.email || "null"}</span>
+              </div>
+              <div className="flex flex-col md:flex-row md:items-center">
+                <span className="w-32 text-gray-500">Name:</span>
+                <span className="font-medium">
+                  {profile?.firstName || "null"} {profile?.lastName || "null"}
+                </span>
+              </div>
+              <div className="flex flex-col md:flex-row md:items-center">
+                <span className="w-32 text-gray-500">Gender:</span>
+                <span className="font-medium">{profile?.gender || "null"}</span>
+              </div>
+              <div className="flex flex-col md:flex-row md:items-center">
+                <span className="w-32 text-gray-500">User ID:</span>
+                <span className="font-mono text-sm bg-gray-100 w-fit px-2 py-1 rounded">
+                  {profile?.id || "null"}
+                </span>
+              </div>
+              <div className="flex flex-col md:flex-row md:items-center">
+                <span className="w-32 text-gray-500">Phone:</span>
+                <span className="font-mono text-sm">
+                  <span>
+                    {profile?.phone?.nationCode || "null"}{" "}
+                    {profile?.phone?.phoneNumber || "null"}
+                  </span>
+                  <span>
+                    {profile?.phone2?.nationCode} {profile?.phone2?.phoneNumber}
+                  </span>
+                </span>
+              </div>
+              <div className="flex flex-col md:flex-row md:items-center">
+                <span className="w-32 text-gray-500">wallet:</span>
+                <span className="font-mono text-sm bg-gray-100 w-fit px-2 py-1 rounded">
+                  {profile?.walletBalance || "null"}
+                </span>
+              </div>
+              <div className="flex flex-col md:flex-row md:items-center">
+                <span className="w-32 text-gray-500">website:</span>
+                <span className="font-mono text-sm bg-gray-100 w-fit px-2 py-1 rounded">
+                  {profile?.website || "null"}
+                </span>
+              </div>
             </div>
-            <div className="flex flex-col md:flex-row md:items-center">
-              <span className="w-32 text-gray-500">Name:</span>
-              <span className="font-medium">
-                {profile?.firstName || "null"} {profile?.lastName || "null"}
-              </span>
+            <div className="space-y-3 flex-1/2">
+              <div className="flex flex-col md:flex-row md:items-center">
+                <span className="w-32 text-gray-500">Address:</span>
+                <span className="font-medium">
+                  {profile?.address || "null"}
+                </span>
+              </div>
+              <div className="flex flex-col md:flex-row md:items-center">
+                <span className="w-32 text-gray-500">districtName:</span>
+                <span className="font-medium">
+                  {profile?.address || "null"}
+                </span>
+              </div>
+              <div className="flex flex-col md:flex-row md:items-center">
+                <span className="w-32 text-gray-500">cityName:</span>
+                <span className="font-medium">
+                  {profile?.cityName || "null"}
+                </span>
+              </div>
+              <div className="flex flex-col md:flex-row md:items-center">
+                <span className="w-32 text-gray-500">provinceName:</span>
+                <span className="font-medium">
+                  {profile?.province || "null"}
+                </span>
+              </div>
+              <div className="flex flex-col md:flex-row md:items-center">
+                <span className="w-32 text-gray-500">desiredSalary:</span>
+                <span className="font-medium">
+                  {profile?.desiredSalary || "null"}
+                </span>
+              </div>
+              <div className="flex flex-col md:flex-row md:items-center">
+                <span className="w-32 text-gray-500">kycStatus:</span>
+                <span className="font-medium bg-gray-100 w-fit px-2 py-1 rounded">
+                  {profile?.kycStatus || "null"}
+                </span>
+              </div>
             </div>
-            <div className="flex flex-col md:flex-row md:items-center">
-              <span className="w-32 text-gray-500">Gender:</span>
-              <span className="font-medium">
-                {profile?.gender || "null"}
-              </span>
-            </div>
-            <div className="flex flex-col md:flex-row md:items-center">
-              <span className="w-32 text-gray-500">User ID:</span>
-              <span className="font-mono text-sm bg-gray-100 w-fit px-2 py-1 rounded">
-                {profile?.id || "null"}
-              </span>
-            </div>
-            <div className="flex flex-col md:flex-row md:items-center">
-              <span className="w-32 text-gray-500">Phone:</span>
-              <span className="font-mono text-sm">
-                <span>{profile?.phone?.nationCode || "null"} {profile?.phone?.phoneNumber || "null"}</span>
-                <span>{profile?.phone2?.nationCode} {profile?.phone2?.phoneNumber}</span>
-              </span>
-            </div>
-            <div className="flex flex-col md:flex-row md:items-center">
-              <span className="w-32 text-gray-500">wallet:</span>
-              <span className="font-mono text-sm bg-gray-100 w-fit px-2 py-1 rounded">
-                {profile?.walletBalance || "null"}
-              </span>
-            </div>
-          </div>
-          <div className="space-y-3 flex-1/2">
-            <div className="flex flex-col md:flex-row md:items-center">
-              <span className="w-32 text-gray-500">Address:</span>
-              <span className="font-medium">
-                {profile?.address || "null"}
-              </span>
-            </div>
-            <div className="flex flex-col md:flex-row md:items-center">
-              <span className="w-32 text-gray-500">districtName:</span>
-              <span className="font-medium">
-                {profile?.address || "null"}
-              </span>
-            </div>
-            <div className="flex flex-col md:flex-row md:items-center">
-              <span className="w-32 text-gray-500">cityName:</span>
-              <span className="font-medium">
-                {profile?.cityName || "null"}
-              </span>
-            </div>
-            <div className="flex flex-col md:flex-row md:items-center">
-              <span className="w-32 text-gray-500">provinceName:</span>
-              <span className="font-medium">
-                {profile?.province || "null"}
-              </span>
-            </div>
-            <div className="flex flex-col md:flex-row md:items-center">
-              <span className="w-32 text-gray-500">desiredSalary:</span>
-              <span className="font-medium">{profile?.desiredSalary || "null"}</span>
-            </div>
-            <div className="flex flex-col md:flex-row md:items-center">
-              <span className="w-32 text-gray-500">kycStatus:</span>
-              <span className="font-medium bg-gray-100 w-fit px-2 py-1 rounded">
-                {profile?.kycStatus || "null"}
-              </span>
-            </div>
-          </div>
           </div>
         </div>
 
@@ -170,9 +177,7 @@ const MyProfile = ({ setSelectMenu }) => {
           </div>
         </div>
       </div>
-      <div>
-        {isOpenModalEditProfile && <ModalEditProfile /> }
-      </div>
+      <div>{isOpenModalEditProfile && <ModalEditProfile />}</div>
     </div>
   );
 };

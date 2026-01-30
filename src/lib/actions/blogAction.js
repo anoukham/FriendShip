@@ -1,5 +1,4 @@
 import axiosPublic from "@/lib/axios.public";
-import { createAsyncThunk } from "@reduxjs/toolkit";
 import config from "../config";
 import { setDataCategories, setDataNews, setDataNewsDetail } from "@/store/slices/blogSlice";
 

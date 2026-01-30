@@ -3,43 +3,50 @@ import React, { useEffect, useState } from "react";
 import { setCloseModalEditProfile } from "@/store/slices/configSlice";
 import { useDispatch, useSelector } from "react-redux";
 import { updateProfile } from "@/lib/actions/profileAction";
+import { fetchProvince } from "@/lib/actions/addressAction";
 
 const ModalEditProfile = () => {
   const dispatch = useDispatch();
   const { profile } = useSelector((state) => state);
+  const { provinces } = useSelector((state) => state.address);
+
   const [firstName, setFirstName] = useState(profile.firstName || "");
   const [lastName, setLastName] = useState(profile.lastName || "");
   const [gender, setGender] = useState(profile.gender || "");
   const [nation, setNation] = useState(profile.phone.nationCode || "");
   const [phone, setPhone] = useState(profile.phone.phoneNumber || "");
   const [address, setAddress] = useState(profile.address || "");
+  const [ward, setWard] = useState(profile.ward || "")
   const [districtName, setDistrictName] = useState(profile.districtName || "");
   const [cityName, setCityName] = useState(profile.cityName || "");
   const [provinceName, setProvinceName] = useState(profile.province || "");
 
-  const handleEdit = async() => {
+  const handleEdit = async () => {
     const payload = {
-    firstName,
-    lastName,
-    gender,
-    phone: {
-        nationCode:nation,
-        phoneNumber:phone,
-    },
-    address,
-    districtName,
-    cityName,
-    provinceName
-  }
-  try {
-    await dispatch(updateProfile(payload));
-    dispatch(setCloseModalEditProfile());
-  } catch (error) {
-    alert("Fail");
-  }
+      firstName,
+      lastName,
+      gender,
+      phone: {
+        // nationCode: nation,
+        phoneNumber: phone,
+      },
+      address,
+      ward,
+      districtName,
+      cityName,
+      provinceName,
+    };
+    try {
+      await dispatch(updateProfile(payload));
+      dispatch(setCloseModalEditProfile());
+    } catch (error) {
+      alert("Fail");
+    }
+  };
 
-  }
-  
+  useEffect(() => {
+    dispatch(fetchProvince());
+  }, []);
 
   //   const [form, setForm] = useState({
   //     firstName: "",
@@ -67,7 +74,6 @@ const ModalEditProfile = () => {
   //     }
   //   }, [profile]);
 
-
   return (
     <div className="absolute z-10 inset-0 items-center justify-center bg-black/40 flex">
       <div className="bg-white w-1/2 p-4 rounded-lg flex flex-col gap-4">
@@ -80,7 +86,7 @@ const ModalEditProfile = () => {
             }}
           />
         </div>
-        <form onSubmit={handleEdit} className="flex flex-col gap-8">
+        <div className="flex flex-col gap-8">
           <div className="grid grid-cols-2 gap-8 px-4">
             <div className="flex flex-col gap-2">
               <span>firstName</span>
@@ -137,7 +143,7 @@ const ModalEditProfile = () => {
             <div className="flex flex-col gap-2">
               <span>phone</span>
               <div className="flex gap-2">
-                <input
+                {/* <input
                   value={nation}
                   onChange={(e) => {
                     setNation(e.target.value);
@@ -145,7 +151,7 @@ const ModalEditProfile = () => {
                   className="border w-1/2 rounded-sm border-slate-300 h-8 pl-2 bg-slate-100"
                   type="text"
                   placeholder="phoneNumber"
-                />
+                /> */}
                 <input
                   value={phone}
                   onChange={(e) => {
@@ -170,50 +176,75 @@ const ModalEditProfile = () => {
               />
             </div>
             <div className="flex flex-col gap-2">
-              <span>districtName</span>
+              <span>ward</span>
               <input
-                value={districtName}
+                value={ward}
                 onChange={(e) => {
-                  setDistrictName(e.target.value);
+                  setWard(e.target.value);
                 }}
                 className="border rounded-sm border-slate-300 h-8 pl-2 bg-slate-100"
                 type="text"
-                placeholder="districtName"
+                placeholder="ward"
               />
             </div>
             <div className="flex flex-col gap-2">
               <span>cityName</span>
-              <input
+              <select
                 value={cityName}
-                onChange={(e) => {
-                  setCityName(e.target.value);
-                }}
+                onChange={(e) => setCityName(e.target.value)}
                 className="border rounded-sm border-slate-300 h-8 pl-2 bg-slate-100"
-                type="text"
-                placeholder="cityName"
-              />
+              >
+                <option value="">-- Select city --</option>
+
+                {provinces?.map((item) => (
+                  <option key={item.id} value={item.code}>
+                    {item.name}
+                  </option>
+                ))}
+              </select>
             </div>
             <div className="flex flex-col gap-2">
-              <span>provinceName</span>
-              <input
-                value={provinceName}
-                onChange={(e) => {
-                  setProvinceName(e.target.value);
-                }}
+              <span>districtName</span>
+              <select
+                value={districtName}
+                onChange={(e) => setDistrictName(e.target.value)}
                 className="border rounded-sm border-slate-300 h-8 pl-2 bg-slate-100"
-                type="text"
-                placeholder="provinceName"
-              />
+              >
+                <option value="">-- Select district --</option>
+
+                {provinces?.map((item) => (
+                  <option key={item.id} value={item.code}>
+                    {item.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="flex flex-col gap-2">
+              <span>province</span>
+              <select
+                value={provinceName}
+                onChange={(e) => setProvinceName(e.target.value)}
+                className="border rounded-sm border-slate-300 h-8 pl-2 bg-slate-100"
+              >
+                <option value="">-- Select province --</option>
+
+                {provinces?.map((item) => (
+                  <option key={item.id} value={item.code}>
+                    {item.name}
+                  </option>
+                ))}
+              </select>
             </div>
           </div>
           <div className="flex justify-end">
-            <button 
-            type="submit"
-            className="cursor-pointer bg-green-500 border border-green-600 py-1 px-4 rounded-sm">
+            <button
+              onClick={() => {handleEdit()}}
+              className="cursor-pointer bg-green-500 border border-green-600 py-1 px-4 rounded-sm"
+            >
               save
             </button>
           </div>
-        </form>
+        </div>
       </div>
     </div>
   );
