@@ -29,7 +29,7 @@ function HeroSection() {
       </div>
       <div className="lg:w-1/2">
         <img
-          className="w-full h-auto rounded-b-2xl lg:rounded-r-2xl"
+          className="w-full h-auto lg:rounded-r-2xl"
           src="https://www.printique.com/wp-content/uploads/2020/03/work-on-photo-business-1.jpg"
           alt=""
         />

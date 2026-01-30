@@ -1,11 +1,12 @@
 import axios from "axios";
+import config from "./config";
 
 /**
  * Public Axios Instance
  * Used for unauthenticated requests (login, register, public data)
  */
 const axiosPublic = axios.create({
-    baseURL: process.env.PUBLIC_API_URL,
+    baseURL: config.baseUrl,
     headers: {
         "Content-Type": "application/json",
     },
@@ -46,7 +47,7 @@ axiosPublic.interceptors.response.use(
             error.message ||
             "An error occurred";
 
-        console.error("[Public API Error]", message);
+        // console.error("[Public API Error]", message);
 
         return Promise.reject(error);
     }

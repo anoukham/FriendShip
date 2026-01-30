@@ -11,6 +11,8 @@ const Header = () => {
   const [isopen, setIsopen] = useState(false);
   const { data: session, status } = useSession();
   const { t } = useTranslation('common');
+
+  console.log('session',session)
  
   return (
     <>
@@ -60,6 +62,7 @@ const Header = () => {
                   status === "authenticated" ? (
                     <div className="flex gap-2 items-center justify-center cursor-pointer">
                       <Link
+                      onClick={() => {}}
                         href="/profile"
                         className="text-sm">
                         {t('common.hi')}, {session.user.name}

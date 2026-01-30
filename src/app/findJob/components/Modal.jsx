@@ -9,8 +9,9 @@ import Link from "next/link";
 
 const Modal = () => {
   const list = listdata.find((item) => item.id === 1);
-  const {isOpenModalFindJobDetail} = useSelector((state) => state.findJob)
+  const {isOpenModalFindJobDetail} = useSelector((state) => state.config)
   const dispatch = useDispatch()
+
 
   return (
     isOpenModalFindJobDetail && (
