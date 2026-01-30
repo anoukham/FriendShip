@@ -6,7 +6,7 @@ import config from "./config";
  * Used for unauthenticated requests (login, register, public data)
  */
 const axiosPublic = axios.create({
-    baseURL: config.baseUrl,
+    baseURL: `${config.baseUrl}api`,
     headers: {
         "Content-Type": "application/json",
     },

@@ -38,8 +38,8 @@ const page = () => {
             {[
               "Basics",
               "Experience",
-              "Education",
               "Skills",
+              "Education",
               "Preferences",
               "Review",
             ].map((label, index) => (

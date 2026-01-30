@@ -7,16 +7,21 @@ import { useDispatch, useSelector } from "react-redux";
 import { fetchProfile } from "@/lib/actions/profileAction";
 import { Pen } from "lucide-react";
 import ModalEditProfile from "./ModalEditProfile";
-import { setOpenModalEditProfile } from "@/store/slices/configSlice";
+import { setOpenModalEditProfile, setOpenModalViewCV, setOpenModalCreateCV } from "@/store/slices/configSlice";
+import ModalViewCV from "./ModalViewCV";
+import { fetchCV } from "@/lib/actions/cvAction";
+import ModalCreateCV from "./ModalCreateCV";
+
 
 const MyProfile = ({ setSelectMenu }) => {
   const { data: session, status } = useSession();
   const dispatch = useDispatch();
   const { profile } = useSelector((state) => state);
-  const { isOpenModalEditProfile } = useSelector((state) => state.config);
+  const { isOpenModalEditProfile, isOpenModalViewCV, isOpenModalCreateCV } = useSelector((state) => state.config);
 
   useEffect(() => {
     dispatch(fetchProfile());
+    dispatch(fetchCV());
   }, []);
 
   return (
@@ -26,6 +31,14 @@ const MyProfile = ({ setSelectMenu }) => {
         <div className="flex items-center justify-between">
           <h1 className="text-xl font-bold text-gray-900">👤 Profile</h1>
           <div className="flex gap-4 flex-wrap text-sm sm:text-base">
+            <Link href="/cv" className="cursor-pointer px-4 py-2 text-xs sm:text-sm bg-green-500 text-white rounded-lg hover:bg-green-600 transition">
+                Create CV
+              </Link>
+            {/* <button  
+            onClick={() => dispatch(setOpenModalCreateCV())}
+            className="cursor-pointer px-4 py-2 text-xs sm:text-sm bg-green-500 text-white rounded-lg hover:bg-green-600 transition">
+                Create CV
+              </button> */}
             <button
               onClick={() => signOut({ callbackUrl: "/" })}
               className="cursor-pointer px-4 py-2 text-xs sm:text-sm bg-red-500 text-white rounded-lg hover:bg-red-600 transition"
@@ -38,7 +51,7 @@ const MyProfile = ({ setSelectMenu }) => {
 
       <div className="flex flex-col gap-8">
         {/* User Info Card */}
-        <div className="flex-1/2 bg-white rounded-lg shadow-md p-6 mb-6">
+        <div className="flex-1/2 bg-white rounded-lg shadow-md p-6">
           <div className="flex justify-between pb-4">
             <h2 className="text-base sm:text-lg font-semibold text-gray-800 mb-4">
               Account Information
@@ -109,19 +122,19 @@ const MyProfile = ({ setSelectMenu }) => {
               <div className="flex flex-col md:flex-row md:items-center">
                 <span className="w-32 text-gray-500">districtName:</span>
                 <span className="font-medium">
-                  {profile?.address || "null"}
+                  {profile?.districtName || "null"}
                 </span>
               </div>
               <div className="flex flex-col md:flex-row md:items-center">
                 <span className="w-32 text-gray-500">cityName:</span>
                 <span className="font-medium">
-                  {profile?.cityName || "null"}
+                  {profile?.cityCode || "null"}
                 </span>
               </div>
               <div className="flex flex-col md:flex-row md:items-center">
                 <span className="w-32 text-gray-500">provinceName:</span>
                 <span className="font-medium">
-                  {profile?.province || "null"}
+                  {profile?.provinceCode || "null"}
                 </span>
               </div>
               <div className="flex flex-col md:flex-row md:items-center">
@@ -151,7 +164,19 @@ const MyProfile = ({ setSelectMenu }) => {
         </div> */}
 
         {/* Navigation */}
-        <div className="flex-1/2 bg-white w-fit rounded-lg shadow-md p-6">
+        <div className="flex-1/2 flex gap-8">
+        <div className="bg-white w-fit rounded-lg shadow-md p-6">
+          <h2 className="text-base sm:text-lg font-semibold text-gray-800 mb-4">View CV</h2>
+          <button
+              onClick={() => {
+                  dispatch(setOpenModalViewCV());
+                }}
+              className="cursor-pointer px-4 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600 transition"
+            >
+              📋 CV
+            </button>
+        </div>
+        <div className="bg-white w-fit rounded-lg shadow-md p-6">
           <h2 className="text-base sm:text-lg font-semibold text-gray-800 mb-4">
             Other Protected Pages
           </h2>
@@ -175,8 +200,11 @@ const MyProfile = ({ setSelectMenu }) => {
               🏠 Home
             </Link>
           </div>
+          </div>
         </div>
       </div>
+      {/* <div>{isOpenModalCreateCV && <ModalCreateCV />}</div> */}
+      <div>{isOpenModalViewCV && <ModalViewCV />}</div>
       <div>{isOpenModalEditProfile && <ModalEditProfile />}</div>
     </div>
   );

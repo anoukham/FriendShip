@@ -5,21 +5,21 @@ import { useDispatch, useSelector } from "react-redux";
 import { updateProfile } from "@/lib/actions/profileAction";
 import { fetchProvince } from "@/lib/actions/addressAction";
 
+
 const ModalEditProfile = () => {
   const dispatch = useDispatch();
   const { profile } = useSelector((state) => state);
   const { provinces } = useSelector((state) => state.address);
 
-  const [firstName, setFirstName] = useState(profile.firstName || "");
-  const [lastName, setLastName] = useState(profile.lastName || "");
-  const [gender, setGender] = useState(profile.gender || "");
+  const [firstName, setFirstName] = useState(profile?.firstName || "");
+  const [lastName, setLastName] = useState(profile?.lastName || "");
+  const [gender, setGender] = useState(profile?.gender || "");
   const [nation, setNation] = useState(profile.phone.nationCode || "");
-  const [phone, setPhone] = useState(profile.phone.phoneNumber || "");
-  const [address, setAddress] = useState(profile.address || "");
-  const [ward, setWard] = useState(profile.ward || "")
-  const [districtName, setDistrictName] = useState(profile.districtName || "");
-  const [cityName, setCityName] = useState(profile.cityName || "");
-  const [provinceName, setProvinceName] = useState(profile.province || "");
+  const [phone, setPhone] = useState(profile?.phone.phoneNumber || "");
+  const [address, setAddress] = useState(profile?.address || "");
+  const [districtCode, setDistrictCode] = useState(profile?.districtCode || "");
+  const [cityCode, setCityCode] = useState(profile?.cityCode || "");
+  const [provinceCode, setProvinceCode] = useState(profile?.provinceCode || "");
 
   const handleEdit = async () => {
     const payload = {
@@ -27,14 +27,13 @@ const ModalEditProfile = () => {
       lastName,
       gender,
       phone: {
-        // nationCode: nation,
+        nationCode: nation,
         phoneNumber: phone,
       },
       address,
-      ward,
-      districtName,
-      cityName,
-      provinceName,
+      districtCode,
+      cityCode,
+      provinceCode,
     };
     try {
       await dispatch(updateProfile(payload));
@@ -143,7 +142,7 @@ const ModalEditProfile = () => {
             <div className="flex flex-col gap-2">
               <span>phone</span>
               <div className="flex gap-2">
-                {/* <input
+                <input
                   value={nation}
                   onChange={(e) => {
                     setNation(e.target.value);
@@ -151,7 +150,7 @@ const ModalEditProfile = () => {
                   className="border w-1/2 rounded-sm border-slate-300 h-8 pl-2 bg-slate-100"
                   type="text"
                   placeholder="phoneNumber"
-                /> */}
+                />
                 <input
                   value={phone}
                   onChange={(e) => {
@@ -175,7 +174,7 @@ const ModalEditProfile = () => {
                 placeholder="address"
               />
             </div>
-            <div className="flex flex-col gap-2">
+            {/* <div className="flex flex-col gap-2">
               <span>ward</span>
               <input
                 value={ward}
@@ -186,12 +185,12 @@ const ModalEditProfile = () => {
                 type="text"
                 placeholder="ward"
               />
-            </div>
+            </div> */}
             <div className="flex flex-col gap-2">
               <span>cityName</span>
               <select
-                value={cityName}
-                onChange={(e) => setCityName(e.target.value)}
+                value={cityCode}
+                onChange={(e) => setCityCode(e.target.value)}
                 className="border rounded-sm border-slate-300 h-8 pl-2 bg-slate-100"
               >
                 <option value="">-- Select city --</option>
@@ -206,8 +205,8 @@ const ModalEditProfile = () => {
             <div className="flex flex-col gap-2">
               <span>districtName</span>
               <select
-                value={districtName}
-                onChange={(e) => setDistrictName(e.target.value)}
+                value={districtCode}
+                onChange={(e) => setDistrictCode(e.target.value)}
                 className="border rounded-sm border-slate-300 h-8 pl-2 bg-slate-100"
               >
                 <option value="">-- Select district --</option>
@@ -222,8 +221,8 @@ const ModalEditProfile = () => {
             <div className="flex flex-col gap-2">
               <span>province</span>
               <select
-                value={provinceName}
-                onChange={(e) => setProvinceName(e.target.value)}
+                value={provinceCode}
+                onChange={(e) => setProvinceCode(e.target.value)}
                 className="border rounded-sm border-slate-300 h-8 pl-2 bg-slate-100"
               >
                 <option value="">-- Select province --</option>

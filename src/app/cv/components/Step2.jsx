@@ -1,7 +1,15 @@
 import { CirclePlus, FlameKindling } from "lucide-react";
-import React from "react";
+import React, { useState } from "react";
 
 const Step2 = () => {
+  const [jobTitle, setJobTitle] = useState();
+  const [company, setCompany] = useState();
+  const [employment, setEmployment] = useState();
+  const [startDate, setStartDate] = useState();
+  const [endDate, setEndDate] = useState();
+  const [current, setCurrent] = useState();
+  const [description, setDescription] = useState();
+
   return (
     <div className="flex flex-col gap-4 w-full">
       <div className="flex flex-col sm:gap-2">
@@ -15,16 +23,18 @@ const Step2 = () => {
       </div>
       <div className="flex justify-between bg-blue-50 px-2 sm:px-8 py-4 rounded-lg border border-blue-100 items-center mb-4 shadow-md shadow-slate-200">
         <div className="flex items-center gap-4">
-        <div className="text-blue-500">
-          <FlameKindling size={22} />
-        </div>
-        <div className="text-xs sm:text-sm">
-          <div className="font-semibold">Quick Tip: Focus on achievements</div>
-          <div className="text-slate-600">
-            Try to list specific things you accomplished rather than just your
-            daily duties.
+          <div className="text-blue-500">
+            <FlameKindling size={22} />
           </div>
-        </div>
+          <div className="text-xs sm:text-sm">
+            <div className="font-semibold">
+              Quick Tip: Focus on achievements
+            </div>
+            <div className="text-slate-600">
+              Try to list specific things you accomplished rather than just your
+              daily duties.
+            </div>
+          </div>
         </div>
         <div className="text-blue-500 whitespace-nowrap text-xs sm:text-sm">
           X Dismiss
@@ -37,6 +47,11 @@ const Step2 = () => {
         <div className="flex flex-col gap-2">
           <div>Job Title</div>
           <input
+            name="jobTitle"
+            value={jobTitle}
+            onChange={(e) => {
+              setJobTitle(e.target.value);
+            }}
             placeholder="e.g.Retail Associate"
             className="appearance-none bg-slate-100 rounded-sm block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900  focus:outline-none focus:ring-blue-500 focus:border-blue-500 text-xs sm:text-sm"
           />
@@ -45,6 +60,11 @@ const Step2 = () => {
           <div className="w-full flex flex-col gap-2">
             <div>Company / Employer</div>
             <input
+              name="company"
+              value={company}
+              onChange={(e) => {
+                setCompany(e.target.value);
+              }}
               placeholder="e.g. Starbucks"
               className="appearance-none bg-slate-100 rounded-sm block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900  focus:outline-none focus:ring-blue-500 focus:border-blue-500 text-xs sm:text-sm"
             />
