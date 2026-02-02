@@ -6,14 +6,17 @@ import Link from "next/link";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import LanguageDropdown from "./LanguageDropdown";
+import { useUserProfile } from "@/hooks/useUserProfile";
 
 const Header = () => {
   const [isopen, setIsopen] = useState(false);
   const { data: session, status } = useSession();
   const { t } = useTranslation('common');
 
-  console.log('session',session)
- 
+  const { data: profile, status: profileStatus, isLoading } = useUserProfile();
+
+  console.log('session', profile , profileStatus, isLoading)
+
   return (
     <>
       <div className="bg-white px-4 fixed z-50 w-full border-b border-gray-200">
@@ -62,7 +65,7 @@ const Header = () => {
                   status === "authenticated" ? (
                     <div className="flex gap-2 items-center justify-center cursor-pointer">
                       <Link
-                      onClick={() => {}}
+                        onClick={() => { }}
                         href="/profile"
                         className="text-sm">
                         {t('common.hi')}, {session.user.name}

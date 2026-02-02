@@ -30,6 +30,7 @@ axiosPrivate.interceptors.request.use(
 
         // Attach Bearer token if session exists
         if (session?.user?.accessToken) {
+            config.headers.Authorization = `Bearer ${session.user.accessToken}`;
             config.headers.token = session.user.accessToken;
             
         }
@@ -65,6 +66,11 @@ axiosPrivate.interceptors.response.use(
         // Handle 401 Unauthorized
         if (error.response?.status === 401 && !originalRequest._retry) {
             originalRequest._retry = true;
+
+            const session = await getSession();
+            if (!session?.user?.accessToken) {
+                return Promise.reject(error);
+            }
 
             // Log out user and redirect to login
             console.warn("[Private API] 401 Unauthorized - Signing out user");
