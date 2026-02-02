@@ -9,13 +9,10 @@ import {
 } from "lucide-react";
 import React, { useState } from "react";
 
-const Step1 = (ser) => {
-  const [firstName, setFirstName] = useState('');
-  const [lastName, setLastName] = useState('');
-  const [currentJobTitle, setCurrentJobTitle] = useState('');
-  const [phone, setPhone] = useState('');
-  const [aboutMe, setAboutMe] = useState('');
+const Step1 = ({updateCV, cvData}) => {
 
+
+  console.log('datacv', cvData)
   return (
     <div className="flex flex-col">
       <div className="bg-white sm:p-8 p-4 flex flex-col sm:gap-8 gap-4 rounded-t-lg border border-slate-200 shadow-md shadow-slate-200">
@@ -58,9 +55,9 @@ const Step1 = (ser) => {
                   />
                   <input
                     name="firstName"
-                    value={firstName}
+                    value={cvData.firstName}
                     onChange={(e) => {
-                      setFirstName(e.target.value);
+                      updateCV(e.target.name, e.target.value);
                     }}
                     placeholder="e.g. Jane"
                     className="appearance-none rounded-sm block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900  focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
@@ -71,9 +68,9 @@ const Step1 = (ser) => {
                 <div>Last Name</div>
                 <input
                 name="lastName"
-                value={lastName}
+                value={cvData.lastName}
                 onChange={(e) => {
-                  setLastName(e.target.value);
+                  updateCV(e.target.name, e.target.value);
                 }}
                   placeholder="e.g. Doe"
                   className="appearance-none rounded-sm block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900  focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
@@ -89,9 +86,9 @@ const Step1 = (ser) => {
                 />
                 <input
                 name="currentJobTitle"
-                value={currentJobTitle}
+                value={cvData.currentJobTitle}
                 onChange={(e) => {
-                  setCurrentJobTitle(e.target.value);
+                  updateCV(e.target.name, e.target.value);
                 }}
                   placeholder="e.g. Senior Product Designer"
                   className="pl-8 appearance-none rounded-sm block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900  focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
@@ -110,6 +107,11 @@ const Step1 = (ser) => {
                     size={18}
                   />
                   <input
+                  name="location"
+                value={cvData.location}
+                onChange={(e) => {
+                  updateCV(e.target.name, e.target.value);
+                }}
                     placeholder="City, Country"
                     className="pl-8 appearance-none rounded-sme block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900  focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
                   />
@@ -124,9 +126,9 @@ const Step1 = (ser) => {
                   />
                   <input
                   name="phone"
-                value={phone}
+                value={cvData.phone}
                 onChange={(e) => {
-                  setPhone(e.target.value);
+                  updateCV(e.target.name, e.target.value);
                 }}
                     placeholder="+1 (555) 000-0000"
                     className="pl-8 appearance-none rounded-sm block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900  focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
@@ -153,10 +155,10 @@ const Step1 = (ser) => {
             <div className="flex flex-col gap-2">
               <div>About Me</div>
               <textarea
-              name="firstName"
-                value={aboutMe}
+              name="aboutMe"
+                value={cvData.aboutMe}
                 onChange={(e) => {
-                  setAboutMe(e.target.value);
+                  updateCV(e.target.name, e.target.value);
                 }}
                 placeholder="Tell us a little bit about yourself..."
                 className="h-30 appearance-none bg-slate-100 rounded-sm relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900  focus:outline-none focus:ring-blue-500 focus:border-blue-500 focus:z-10 sm:text-sm"

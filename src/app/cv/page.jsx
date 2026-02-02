@@ -12,16 +12,35 @@ import Header from "@/components/general/Header";
 
 const page = () => {
   const [step, setStep] = useState(1);
-  const [datastep1, setDataStep1] = useState()
-  const [datastep2, setDataStep2] = useState()
-  const [datastep3, setDataStep3] = useState()
-  const [datastep4, setDataStep4] = useState()
-  const [datastep5, setDataStep5] = useState()
+  const [cvData, setCvData] = useState({
+ 
+  firstName: "",
+  lastName: "",
+  currentJobTitle: "",
+  phone: "",
+  location: "",
+  // linkedIn: "",
+  aboutMe: "",
+
+  experiences: [],
+
+  educations: [],
+
+  skills: [],
+
+});
 
 
-  console.log('step1data',datastep1)
+  const updateCV = (name, value) => {
+  setCvData(prev => ({
+    ...prev,
+    [name]: value
+  }));
+};
+
+  
   return (
-    <div className="bg-gray-50 h-screen w-full">
+    <div className="bg-gray-50 h-full w-full">
       <Header />
       <div className="container pt-[calc(40px+40px)] mx-auto flex flex-col sm:justify-center px-4">
           <div className="flex justify-between text-sm">
@@ -66,12 +85,12 @@ const page = () => {
           </div>
 
           <div className="w-full">
-            {step === 1 && <Step1 setDataStep1={setDataStep1}/>}
-            {step === 2 && <Step2 />}
-            {step === 3 && <Step3 />}
-            {step === 4 && <Step4 />}
-            {step === 5 && <Step5 />} 
-            {step === 6 && <Step6 />}
+            {step === 1 && <Step1 updateCV={updateCV} cvData={cvData}/>}
+            {step === 2 && <Step2 updateCV={updateCV} cvData={cvData}/>}
+            {step === 3 && <Step3 updateCV={updateCV} cvData={cvData}/>}
+            {step === 4 && <Step4 updateCV={updateCV} cvData={cvData}/>}
+            {step === 5 && <Step5 updateCV={updateCV} cvData={cvData}/>} 
+            {step === 6 && <Step6 updateCV={updateCV} cvData={cvData}/>}
           </div>
 
           <div className="flex justify-between py-8">

@@ -1,7 +1,7 @@
 import { Search, Wand } from 'lucide-react'
 import React from 'react'
 
-const Step3 = () => {
+const Step3 = ({updateCV, datacv}) => {
   return (
 
     <div className='bg-white p-8 flex flex-col gap-6 rounded-lg border border-slate-200 shadow-md shadow-slate-200'>

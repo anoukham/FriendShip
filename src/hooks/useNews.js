@@ -31,7 +31,7 @@ export function useNews(params = {}) {
  * Infinite Scroll / Load More
  * useInfiniteQuery combine all pages into 1 array
  * 
- * @param {Object} filters - { condition, search }
+ * @param {Object} filters - { condition, search, limit, page }
  * @param {number} limit - (default: 10)
  * 
  * =====================================================
@@ -62,7 +62,7 @@ export function useNewsInfinite(filters = {}, limit = 10) {
         queryFn: async ({ pageParam = 1 }) => {
             const params = {
                 page: pageParam,
-                limit,
+                limit: limit,
                 sort: { created: -1 },
                 ...filters
             };
@@ -73,13 +73,13 @@ export function useNewsInfinite(filters = {}, limit = 10) {
 
         initialPageParam: 1,
         getNextPageParam: (lastPage, allPages) => {
-            const meta = lastPage.meta;
-            if (!meta) return undefined;
+            const config = lastPage.config;
+            if (!config) return undefined;
             
-            const hasMore = meta.page < meta.totalPage;
+            const hasMore = config.page < config.totalPage;
             if (!hasMore) return undefined;
             
-            return meta.page + 1;
+            return config.page + 1;
         },
 
         staleTime: 5 * 60 * 1000,

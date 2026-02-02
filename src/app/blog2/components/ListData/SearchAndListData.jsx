@@ -5,17 +5,25 @@ import React, { useState } from "react";
 import { useDispatch } from "react-redux";
 import { useNewsInfinite, useCategories, useNewsDetail } from "@/hooks/useNews";
 import { setOpenModalBlogDetail, setSelectedNewsId } from "@/store/slices/configSlice";
+import { useDebounce } from "@/hooks/useDebounce";
 
 const SearchPage = () => {
   const dispatch = useDispatch();
   const [activeCategory, setActiveCategory] = useState(null);
+  const [searchTerm, setSearchTerm] = useState('');
+  
+  // Debounce search term (300ms delay)
+  const debouncedSearchTerm = useDebounce(searchTerm, 500);
 
   // Build filters for infinite query
-  const filters = activeCategory ? {
-    condition: {
+  const filters = {
+    condition: activeCategory ? {
       categoryCode: { equal: activeCategory }
-    }
-  } : {};
+    } : {},
+    limit: 8,
+    page: 1,
+    keyword: debouncedSearchTerm
+  };
 
   // TanStack Query infinite scroll
   const {
@@ -83,8 +91,13 @@ const SearchPage = () => {
           <input
             type="text"
             placeholder="Search articles, topics..."
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
             className="h-6 pl-6 sm:pl-8 lg:pl-10 md:h-4 lg:h-9 w-full text-[8px] sm:text-xs lg:text-sm"
           />
+          {searchTerm !== debouncedSearchTerm && (
+            <div className="absolute right-2 text-xs text-gray-400">...</div>
+          )}
         </div>
       </div>
       <div className="grid grid-cols-1 px-8 md:px-0 md:grid-cols-2 lg:grid-cols-3 gap-8">

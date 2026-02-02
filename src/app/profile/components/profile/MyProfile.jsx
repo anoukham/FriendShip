@@ -27,7 +27,6 @@ const MyProfile = ({ setSelectMenu }) => {
 
   const { data: userData, isLoading: userLoading, error: userError } = useUserProfile();
 
-  console.log('test888', userData)
   
   return (
     <div className="bg-gray-200 min-h-full md:h-full p-4 relative">
@@ -74,46 +73,46 @@ const MyProfile = ({ setSelectMenu }) => {
             <div className="space-y-3 flex-1/2">
               <div className="flex flex-col md:flex-row md:items-center">
                 <span className="w-32 text-gray-500">Email:</span>
-                <span className="font-medium">{profile?.email || "null"}</span>
+                <span className="font-medium">{userData?.data?.email || "null"}</span>
               </div>
               <div className="flex flex-col md:flex-row md:items-center">
                 <span className="w-32 text-gray-500">Name:</span>
                 <span className="font-medium">
-                  {profile?.firstName || "null"} {profile?.lastName || "null"}
+                  {userData?.data.firstName || "null"} {userData?.data?.lastName || "null"}
                 </span>
               </div>
               <div className="flex flex-col md:flex-row md:items-center">
                 <span className="w-32 text-gray-500">Gender:</span>
-                <span className="font-medium">{profile?.gender || "null"}</span>
+                <span className="font-medium">{userData?.data?.gender || "null"}</span>
               </div>
               <div className="flex flex-col md:flex-row md:items-center">
                 <span className="w-32 text-gray-500">User ID:</span>
                 <span className="font-mono text-sm bg-gray-100 w-fit px-2 py-1 rounded">
-                  {profile?.id || "null"}
+                  {userData?.data?.id || "null"}
                 </span>
               </div>
               <div className="flex flex-col md:flex-row md:items-center">
                 <span className="w-32 text-gray-500">Phone:</span>
                 <span className="font-mono text-sm">
                   <span>
-                    {profile?.phone?.nationCode || "null"}{" "}
-                    {profile?.phone?.phoneNumber || "null"}
+                    {userData?.data?.phone?.nationCode || "null"}{" "}
+                    {userData?.data?.phone?.phoneNumber || "null"}
                   </span>
                   <span>
-                    {profile?.phone2?.nationCode} {profile?.phone2?.phoneNumber}
+                    {userData?.data?.phone2?.nationCode} {userData?.data?.phone2?.phoneNumber}
                   </span>
                 </span>
               </div>
               <div className="flex flex-col md:flex-row md:items-center">
                 <span className="w-32 text-gray-500">wallet:</span>
                 <span className="font-mono text-sm bg-gray-100 w-fit px-2 py-1 rounded">
-                  {profile?.walletBalance || "null"}
+                  {userData?.data?.walletBalance || "null"}
                 </span>
               </div>
               <div className="flex flex-col md:flex-row md:items-center">
                 <span className="w-32 text-gray-500">website:</span>
                 <span className="font-mono text-sm bg-gray-100 w-fit px-2 py-1 rounded">
-                  {profile?.website || "null"}
+                  {userData?.data?.website || "null"}
                 </span>
               </div>
             </div>
@@ -121,37 +120,37 @@ const MyProfile = ({ setSelectMenu }) => {
               <div className="flex flex-col md:flex-row md:items-center">
                 <span className="w-32 text-gray-500">Address:</span>
                 <span className="font-medium">
-                  {profile?.address || "null"}
+                  {userData?.data?.address || "null"}
                 </span>
               </div>
               <div className="flex flex-col md:flex-row md:items-center">
                 <span className="w-32 text-gray-500">districtName:</span>
                 <span className="font-medium">
-                  {profile?.districtName || "null"}
+                  {userData?.data?.districtName || "null"}
                 </span>
               </div>
               <div className="flex flex-col md:flex-row md:items-center">
                 <span className="w-32 text-gray-500">cityName:</span>
                 <span className="font-medium">
-                  {profile?.cityCode || "null"}
+                  {userData?.data?.cityCode || "null"}
                 </span>
               </div>
               <div className="flex flex-col md:flex-row md:items-center">
                 <span className="w-32 text-gray-500">provinceName:</span>
                 <span className="font-medium">
-                  {profile?.provinceCode || "null"}
+                  {userData?.data?.provinceCode || "null"}
                 </span>
               </div>
               <div className="flex flex-col md:flex-row md:items-center">
                 <span className="w-32 text-gray-500">desiredSalary:</span>
                 <span className="font-medium">
-                  {profile?.desiredSalary || "null"}
+                  {userData?.data?.desiredSalary || "null"}
                 </span>
               </div>
               <div className="flex flex-col md:flex-row md:items-center">
                 <span className="w-32 text-gray-500">kycStatus:</span>
                 <span className="font-medium bg-gray-100 w-fit px-2 py-1 rounded">
-                  {profile?.kycStatus || "null"}
+                  {userData?.data?.kycStatus || "null"}
                 </span>
               </div>
             </div>

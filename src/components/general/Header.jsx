@@ -7,7 +7,6 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import LanguageDropdown from "./LanguageDropdown";
 import { useDispatch, useSelector } from "react-redux";
-import { fetchProfile } from "@/lib/actions/profileAction";
 import { useUserProfile } from "@/hooks/useUserProfile";
 
 const Header = () => {
@@ -23,8 +22,7 @@ const Header = () => {
     // dispatch(fetchProfile())
   }, [])
 
-  console.log('userdata',userData)
-  
+ 
   return (
     <>
       <div className="bg-white px-4 fixed z-50 w-full border-b border-gray-200">
@@ -73,10 +71,10 @@ const Header = () => {
                   status === "authenticated" ? (
                     <div className="flex gap-2 items-center justify-center cursor-pointer">
                       <Link
-                      onClick={() => {}}
+                        onClick={() => { }}
                         href="/profile"
                         className="text-sm">
-                        {t('common.hi')}, {profile?.firstName} {profile?.lastName}
+                        {t('common.hi')}, {userData?.data.firstName} {userData?.data.lastName}
                       </Link>
                       <button className=" cursor-pointer text-sm hover:text-pink-500" onClick={() => signOut()}>
                         <LogOut size={16} />

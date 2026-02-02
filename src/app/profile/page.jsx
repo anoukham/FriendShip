@@ -27,6 +27,7 @@ import Setting from "./components/Setting";
 import HelpCenter from "./components/HelpCenter";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchProfile } from "@/lib/actions/profileAction";
+import { useUserProfile } from "@/hooks/useUserProfile";
 
 /**
  * Profile Page - Protected Route Example
@@ -42,9 +43,9 @@ export default function ProfilePage() {
       (state) => state
     );
 
-    useEffect(() => {
-        dispatch(fetchProfile());
-      }, []);
+    // useEffect(() => {
+    //     dispatch(fetchProfile());
+    //   }, []);
 
   const Data = [
     { id: 1, icon: LayoutDashboard, name: "Overview" },
@@ -54,6 +55,9 @@ export default function ProfilePage() {
     { id: 5, icon: MessageSquareText, name: "Messages" },
   ];
 
+
+  const { data: userData, isLoading: userLoading, error: userError } = useUserProfile();
+
   if (status === "loading") {
     return (
       <div className="min-h-screen flex items-center justify-center">
@@ -61,6 +65,8 @@ export default function ProfilePage() {
       </div>
     );
   }
+
+  console.log('userDATA',userData)
 
   return (
     <div className="bg-gray-100 sm:h-full md:h-screen min-h-full flex">
@@ -94,7 +100,7 @@ export default function ProfilePage() {
           <div>
             <div className="flex items-center">
               <span className="font-medium">
-                {profile?.firstName || "null"} {profile?.lastName || "null"}
+                {userData?.data?.firstName || "null"} {userData?.data?.lastName || "null"}
               </span>
             </div>
             <div className="text-xs text-slate-600">Product Designer</div>

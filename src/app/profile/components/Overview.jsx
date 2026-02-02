@@ -12,6 +12,7 @@ import React, { useEffect } from "react";
 import { useSession, signOut } from "next-auth/react";
 import { fetchProfile } from "@/lib/actions/profileAction";
 import { useDispatch, useSelector } from "react-redux";
+import { useUserProfile } from "@/hooks/useUserProfile";
 
 const Overview = () => {
   //   const boxData = [
@@ -25,7 +26,7 @@ const Overview = () => {
   const { profile } = useSelector(
       (state) => state
     );
-
+  const { data: userData, isLoading: userLoading, error: userError } = useUserProfile();
 
   const listdata = [
     {
@@ -97,7 +98,7 @@ const Overview = () => {
           <div className="text-xl font-semibold">
             Good morning, {``}
             <span className="font-medium">
-              {profile?.firstName || "null"} {profile?.lastName || "null"}
+              {userData?.data?.firstName || "null"} {userData?.data?.lastName || "null"}
             </span>
           </div>
           <div className="text-slate-600 text-sm">

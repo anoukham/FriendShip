@@ -9,19 +9,20 @@ import axiosPrivate from "@/lib/axios.private";
  */
 export function useUserProfile() {
     const { data: session, status } = useSession();
-    console.log('useUserProfile',session,  status === "authenticated" && !!session?.user?.accessToken,)
-   
+    // console.log('session', session)
+    const accessToken = session?.user?.accessToken;
+
     return useQuery({
         // Unique key for this query
-        queryKey: ["userProfile"],
+        queryKey: ["userProfile", accessToken],
 
         // Fetch function using authenticated axios
         queryFn: async () => {
-            const response = await axiosPrivate.get("/cs/user/profile");
+            const response = await axiosPrivate.get("/cs/labor/profile");
             return response.data;
         },
-        enabled: status === "authenticated" && !!session?.user?.accessToken,
-        // placeholderData: (previousData) => previousData,
+        enabled: status === "authenticated" && !!accessToken,
+        placeholderData: (previousData) => previousData,
         staleTime: 5 * 60 * 1000,
         // retry: (failureCount, error) => {
         //     if (error?.response?.status === 401 || error?.response?.status === 403) {
