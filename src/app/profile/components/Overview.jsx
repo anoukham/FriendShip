@@ -26,9 +26,6 @@ const Overview = () => {
       (state) => state
     );
 
-    useEffect(() => {
-        dispatch(fetchProfile());
-      }, []);
 
   const listdata = [
     {

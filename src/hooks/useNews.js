@@ -10,13 +10,17 @@ import axiosPrivate from "@/lib/axios.private";
 
 /**
  * Lấy danh sách tin tức (PUBLIC - không cần login)
- * @param {Object} params - { page, limit, category, search }
+ * @param {Object} params - { page, limit, condition, search }
+ * @param {Object} params.condition - { categoryCode: { eq: "value" } }
  */
 export function useNews(params = {}) {
     return useQuery({
         queryKey: ["news", params],
         queryFn: async () => {
-            const response = await axiosPublic.get("/news", { params });
+            const response = await axiosPublic.get("cs/common/news", { params });
+            const { data, meta } = response.data
+            // meta:{page: 1, perPage: 8, totalDocuments: 16, totalPage: 2}
+            //data : array news
             return response.data;
         },
         staleTime: 5 * 60 * 1000, // 5 phút
@@ -27,7 +31,7 @@ export function useNews(params = {}) {
  * Infinite Scroll / Load More
  * useInfiniteQuery combine all pages into 1 array
  * 
- * @param {Object} filters - { category, search }
+ * @param {Object} filters - { condition, search }
  * @param {number} limit - (default: 10)
  * 
  * =====================================================
@@ -55,22 +59,27 @@ export function useNews(params = {}) {
 export function useNewsInfinite(filters = {}, limit = 10) {
     return useInfiniteQuery({
         queryKey: ["news", "infinite", filters],
-        queryFn: async ({ pageParam = 0 }) => {
-            const response = await axiosPublic.get("/news", {
-                params: {
-                    ...filters,
-                    offset: pageParam,
-                    limit,
-                },
-            });
+        queryFn: async ({ pageParam = 1 }) => {
+            const params = {
+                page: pageParam,
+                limit,
+                sort: { created: -1 },
+                ...filters
+            };
+            
+            const response = await axiosPublic.get("cs/common/news", { params });
             return response.data;
         },
 
-        initialPageParam: 0,
+        initialPageParam: 1,
         getNextPageParam: (lastPage, allPages) => {
-            const hasMore = lastPage.data?.length === limit;
+            const meta = lastPage.meta;
+            if (!meta) return undefined;
+            
+            const hasMore = meta.page < meta.totalPage;
             if (!hasMore) return undefined;
-            return allPages.length * limit;
+            
+            return meta.page + 1;
         },
 
         staleTime: 5 * 60 * 1000,
@@ -82,7 +91,7 @@ export function useNewsDetail(id) {
     return useQuery({
         queryKey: ["news", id],
         queryFn: async () => {
-            const response = await axiosPublic.get(`/news/${id}`);
+            const response = await axiosPublic.get(`cs/common/news/${id}`);
             return response.data;
         },
         enabled: !!id, //only fetch when id is available
@@ -93,7 +102,7 @@ export function useCategories(params = {}) {
     return useQuery({
         queryKey: ["categories", params],
         queryFn: async () => {
-            const response = await axiosPublic.get("/category", { params });
+            const response = await axiosPublic.get("cs/common/news-categories", { params });
             return response.data;
         },
     });

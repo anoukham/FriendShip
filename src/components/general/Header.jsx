@@ -8,6 +8,7 @@ import { useTranslation } from "react-i18next";
 import LanguageDropdown from "./LanguageDropdown";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchProfile } from "@/lib/actions/profileAction";
+import { useUserProfile } from "@/hooks/useUserProfile";
 
 const Header = () => {
   const [isopen, setIsopen] = useState(false);
@@ -16,9 +17,13 @@ const Header = () => {
   const dispatch = useDispatch();
   const { profile } = useSelector((state) => state);
 
+  const { data: userData, isLoading: userLoading, error: userError } = useUserProfile();
+
   useEffect (() => {
-    dispatch(fetchProfile())
+    // dispatch(fetchProfile())
   }, [])
+
+  console.log('userdata',userData)
   
   return (
     <>

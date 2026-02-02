@@ -12,7 +12,14 @@ import Header from "@/components/general/Header";
 
 const page = () => {
   const [step, setStep] = useState(1);
+  const [datastep1, setDataStep1] = useState()
+  const [datastep2, setDataStep2] = useState()
+  const [datastep3, setDataStep3] = useState()
+  const [datastep4, setDataStep4] = useState()
+  const [datastep5, setDataStep5] = useState()
 
+
+  console.log('step1data',datastep1)
   return (
     <div className="bg-gray-50 h-screen w-full">
       <Header />
@@ -59,7 +66,7 @@ const page = () => {
           </div>
 
           <div className="w-full">
-            {step === 1 && <Step1 />}
+            {step === 1 && <Step1 setDataStep1={setDataStep1}/>}
             {step === 2 && <Step2 />}
             {step === 3 && <Step3 />}
             {step === 4 && <Step4 />}

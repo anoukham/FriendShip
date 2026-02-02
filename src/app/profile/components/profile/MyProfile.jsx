@@ -11,6 +11,7 @@ import { setOpenModalEditProfile, setOpenModalViewCV, setOpenModalCreateCV } fro
 import ModalViewCV from "./ModalViewCV";
 import { fetchCV } from "@/lib/actions/cvAction";
 import ModalCreateCV from "./ModalCreateCV";
+import { useUserProfile } from "@/hooks/useUserProfile";
 
 
 const MyProfile = ({ setSelectMenu }) => {
@@ -20,10 +21,14 @@ const MyProfile = ({ setSelectMenu }) => {
   const { isOpenModalEditProfile, isOpenModalViewCV, isOpenModalCreateCV } = useSelector((state) => state.config);
 
   useEffect(() => {
-    dispatch(fetchProfile());
-    dispatch(fetchCV());
+    // dispatch(fetchProfile());
+    // dispatch(fetchCV());
   }, []);
 
+  const { data: userData, isLoading: userLoading, error: userError } = useUserProfile();
+
+  console.log('test888', userData)
+  
   return (
     <div className="bg-gray-200 min-h-full md:h-full p-4 relative">
       {/* Header */}

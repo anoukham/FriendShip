@@ -9,7 +9,7 @@ import {
 } from "lucide-react";
 import React, { useState } from "react";
 
-const Step1 = () => {
+const Step1 = (ser) => {
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
   const [currentJobTitle, setCurrentJobTitle] = useState('');

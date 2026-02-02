@@ -4,8 +4,6 @@ const initialState = {
     isOpenModalFindJobDetail: false,
     isOpenModalBlogDetail: false,
     isOpenModalEditProfile: false,
-    isOpenModalViewCV: false,
-    isOpenModalCreateCV: false,
  
 };
 
@@ -29,6 +27,14 @@ const conFigSlice = createSlice({
 
         setCloseModalBlogDetail: (state) => {
             state.isOpenModalBlogDetail = false;
+        },
+
+        setSelectedNewsId: (state, action) => {
+            state.selectedNewsId = action.payload;
+        },
+
+        clearSelectedNewsId: (state) => {
+            state.selectedNewsId = null;
         },
 
          /* ===== PROFILE ===== */
@@ -64,6 +70,8 @@ export const {
     setCloseModalFindJobDetail,
     setOpenModalBlogDetail,
     setCloseModalBlogDetail,
+    setSelectedNewsId,
+    clearSelectedNewsId,
     setOpenModalEditProfile,
     setCloseModalEditProfile,
     setOpenModalViewCV,
