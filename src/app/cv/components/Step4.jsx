@@ -1,14 +1,41 @@
 import { Atom, CirclePlus, Crown, GlobeLock } from "lucide-react";
 import React, { useState } from "react";
 
-const Step4 = () => {
-  const [school, setSchool] = useState('');
-  const [degree, setDegree] = useState('');
-  const [fieldOfStudy, setFieldOfStudy] = useState('');
-  const [startDate, setStartDate] = useState('');
-  const [endDate, setEndDate] = useState('');
-  const [description, setDescription] = useState('');
+const Step4 = ({ updateCV, cvData }) => {
+  const emptyEducation = {
+    school: "",
+    degree: "",
+    fieldOfStudy: "",
+    startDate: "",
+    endDate: "",
+    current: false,
+    description: "",
+  };
 
+  const [formdata, setFormData] = useState(emptyEducation);
+  const [educations, setEducations] = useState(cvData.educations || []);
+
+  const addJob = () => {
+    if (!formdata.school || !formdata.degree) return;
+
+    const newEducations = [...educations, formdata];
+
+    setEducations(newEducations);
+    updateCV("educations", newEducations);
+
+    setFormData(emptyEducation);
+  };
+
+  const handleChange = (e) => {
+    const { name, value, type, checked } = e.target;
+
+    setFormData((prev) => ({
+      ...prev,
+      [name]: type === "checkbox" ? checked : value,
+    }));
+  };
+
+  console.log("datacv", cvData);
   return (
     <div className="bg-white p-8 flex flex-col lg:flex-row gap-8 rounded-lg border border-slate-200 shadow-md shadow-slate-200">
       <div className="flex flex-col flex-2/3 gap-8">
@@ -22,7 +49,7 @@ const Step4 = () => {
             <span className="bg-slate-200">background</span> better.
           </div>
         </div>
-        <form className="flex flex-col sm:text-sm text-xs gap-4" action="">
+        <div className="flex flex-col sm:text-sm text-xs gap-4">
           <div className="flex gap-4">
             <div className="flex flex-col gap-2 w-full">
               <div>School or University</div>
@@ -33,10 +60,8 @@ const Step4 = () => {
                 />
                 <input
                   name="school"
-                  value={school}
-                  onChange={(e) => {
-                    setSchool(e.target.value);
-                  }}
+                  value={formdata.school}
+                  onChange={handleChange}
                   placeholder="e.g. Boston University"
                   className="appearance-none pl-8 bg-slate-100 rounded-sm block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900  focus:outline-none focus:ring-blue-500 focus:border-blue-500 text-xs sm:text-sm"
                 />
@@ -51,10 +76,8 @@ const Step4 = () => {
                 />
                 <input
                   name="degree"
-                  value={degree}
-                  onChange={(e) => {
-                    setDegree(e.target.value);
-                  }}
+                  value={formdata.degree}
+                  onChange={handleChange}
                   placeholder="e.g. Bachelor's"
                   className="appearance-none pl-8 bg-slate-100 rounded-sm block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900  focus:outline-none focus:ring-blue-500 focus:border-blue-500 text-xs sm:text-sm"
                 />
@@ -71,10 +94,8 @@ const Step4 = () => {
               />
               <input
                 name="fieldOfStudy"
-                value={fieldOfStudy}
-                onChange={(e) => {
-                  setFieldOfStudy(e.target.value);
-                }}
+                value={formdata.fieldOfStudy}
+                onChange={handleChange}
                 placeholder="e.g Computer Science"
                 className="appearance-none pl-8 bg-slate-100 rounded-sm block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900  focus:outline-none focus:ring-blue-500 focus:border-blue-500 text-xs sm:text-sm"
               />
@@ -86,6 +107,9 @@ const Step4 = () => {
               <div>Start Date</div>
               <input
                 type="date"
+                name="startDate"
+                value={formdata.startDate}
+                onChange={handleChange}
                 className="appearance-none bg-slate-100 rounded-sm block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900  focus:outline-none focus:ring-blue-500 focus:border-blue-500 text-xs sm:text-sm"
               />
             </div>
@@ -93,34 +117,54 @@ const Step4 = () => {
               <div>End Date (or expected)</div>
               <input
                 type="date"
+                name="endDate"
+                value={formdata.endDate}
+                onChange={handleChange}
+                disabled={formdata.current}
                 className="appearance-none bg-slate-100 rounded-sm block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900  focus:outline-none focus:ring-blue-500 focus:border-blue-500 text-xs sm:text-sm"
               />
             </div>
           </div>
           <div className="flex gap-2 items-center">
-            <input type="checkbox" className="w-4 h-4 accent-slate-400" />
-            <div className="text-slate-600">I currently work here</div>
+            <input
+              type="checkbox"
+              name="current"
+              checked={formdata.current}
+              onChange={handleChange}
+              className="w-4 h-4 accent-slate-400"
+            />
+            <div className="text-slate-600">I currently studying here</div>
           </div>
 
           <div className="flex flex-col gap-2">
             <div>Description / Achievements</div>
             <textarea
               name="description"
-              value={description}
+              value={formdata.description}
               onChange={(e) => {
-                setDescription(e.target.value);
+                if (e.target.value.length <= 500) {
+                  handleChange(e);
+                }
               }}
               placeholder="Mention relevant coursework, honors, or extracurricular activities..."
               className="h-25 appearance-none bg-slate-100 rounded-sm block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900  focus:outline-none focus:ring-blue-500 focus:border-blue-500 text-xs sm:text-sm"
             ></textarea>
+            <div className="text-slate-600 flex justify-end">
+              {formdata.description.length} / 500 characters
+            </div>
           </div>
-        </form>
-        <div className="flex gap-2 text-blue-500 items-center text-xs sm:text-sm">
-          <CirclePlus size={16} />
-          <div>Add Another Education</div>
         </div>
+        <button
+          onClick={() => {
+            addJob();
+          }}
+          className="flex justify-center text-xs sm:text-sm items-center gap-2 border py-2 border-slate-300 rounded-lg text-blue-500 bg-slate-200 cursor-pointer"
+        >
+          <CirclePlus size={16} />
+          <div>Add Education</div>
+        </button>
       </div>
-      <div className="flex flex-col flex-1/3 gap-4">
+      <div className="flex-1/3 space-y-4">
         <div className="bg-blue-50 p-6 flex flex-col gap-4 rounded-lg">
           <div className="flex gap-2 items-center text-xs sm:text-sm">
             <Atom size={16} className="text-blue-500" />
@@ -135,15 +179,28 @@ const Step4 = () => {
             Learn more about profile optimization
           </div>
         </div>
-        <div className="flex gap-2 border border-slate-200 p-4 rounded-lg items-center">
-          <div className="bg-slate-100 p-2 rounded-full text-slate-400">
+        <div className="flex flex-col gap-3">
+            {educations.map((item, index) => (
+              <div
+                key={index}
+                className="flex gap-4 border items-center border-slate-400 p-4 rounded-lg text-xs"
+              >
+                <div className=" h-fit bg-slate-100 p-2 rounded-full text-slate-400">
             <Crown size={18} />
+              </div>
+              <div>
+                <div className="flex gap-8">
+                  <div className="font-semibold">{item.school}</div>
+                <div className="text-slate-500 font-semibold">{item.degree}</div>
+                </div>
+                <div>{item.fieldOfStudy}</div>
+                <div className="text-slate-400">
+                  {item.startDate} - {item.current ? "Present" : item.endDate}
+                </div>
+              </div>
+              </div>
+            ))}
           </div>
-          <div className="text-slate-400 text-[10px] sm:text-xs">
-            <div className="font-semibold">Example High School</div>
-            <div className="">Graduated 2018</div>
-          </div>
-        </div>
       </div>
     </div>
   );

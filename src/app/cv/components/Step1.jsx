@@ -2,6 +2,7 @@ import {
   BadgeCheck,
   Link,
   Link2,
+  Mail,
   MapPin,
   Pen,
   Phone,
@@ -9,10 +10,8 @@ import {
 } from "lucide-react";
 import React, { useState } from "react";
 
-const Step1 = ({updateCV, cvData}) => {
-
-
-  console.log('datacv', cvData)
+const Step1 = ({ updateCV, cvData }) => {
+  console.log("datacv", cvData);
   return (
     <div className="flex flex-col">
       <div className="bg-white sm:p-8 p-4 flex flex-col sm:gap-8 gap-4 rounded-t-lg border border-slate-200 shadow-md shadow-slate-200">
@@ -67,11 +66,11 @@ const Step1 = ({updateCV, cvData}) => {
               <div className="w-full flex flex-col gap-2">
                 <div>Last Name</div>
                 <input
-                name="lastName"
-                value={cvData.lastName}
-                onChange={(e) => {
-                  updateCV(e.target.name, e.target.value);
-                }}
+                  name="lastName"
+                  value={cvData.lastName}
+                  onChange={(e) => {
+                    updateCV(e.target.name, e.target.value);
+                  }}
                   placeholder="e.g. Doe"
                   className="appearance-none rounded-sm block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900  focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
                 />
@@ -85,11 +84,11 @@ const Step1 = ({updateCV, cvData}) => {
                   size={18}
                 />
                 <input
-                name="currentJobTitle"
-                value={cvData.currentJobTitle}
-                onChange={(e) => {
-                  updateCV(e.target.name, e.target.value);
-                }}
+                  name="currentJobTitle"
+                  value={cvData.currentJobTitle}
+                  onChange={(e) => {
+                    updateCV(e.target.name, e.target.value);
+                  }}
                   placeholder="e.g. Senior Product Designer"
                   className="pl-8 appearance-none rounded-sm block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900  focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
                 />
@@ -107,11 +106,11 @@ const Step1 = ({updateCV, cvData}) => {
                     size={18}
                   />
                   <input
-                  name="location"
-                value={cvData.location}
-                onChange={(e) => {
-                  updateCV(e.target.name, e.target.value);
-                }}
+                    name="location"
+                    value={cvData.location}
+                    onChange={(e) => {
+                      updateCV(e.target.name, e.target.value);
+                    }}
                     placeholder="City, Country"
                     className="pl-8 appearance-none rounded-sme block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900  focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
                   />
@@ -125,11 +124,11 @@ const Step1 = ({updateCV, cvData}) => {
                     size={18}
                   />
                   <input
-                  name="phone"
-                value={cvData.phone}
-                onChange={(e) => {
-                  updateCV(e.target.name, e.target.value);
-                }}
+                    name="phone"
+                    value={cvData.phone}
+                    onChange={(e) => {
+                      updateCV(e.target.name, e.target.value);
+                    }}
                     placeholder="+1 (555) 000-0000"
                     className="pl-8 appearance-none rounded-sm block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900  focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
                   />
@@ -138,16 +137,22 @@ const Step1 = ({updateCV, cvData}) => {
             </div>
             <div className="flex flex-col gap-2">
               <div>
-                Linkedln or Portfolio URL {``}{" "}
-                <span className="text-slate-600">(Optional)</span>
+                {/* Linkedln or Portfolio URL {``}{" "}
+                <span className="text-slate-600">(Optional)</span> */}
+                email
               </div>
               <div className="relative">
-                <Link2
+                <Mail
                   className="absolute z-10 left-2 top-2 bottom-0 text-slate-400"
                   size={18}
                 />
                 <input
-                  placeholder="https://linkedin.com/in/jane-doe"
+                  name="email"
+                  value={cvData.email}
+                  onChange={(e) => {
+                    updateCV(e.target.name, e.target.value);
+                  }}
+                  placeholder="xxx@gamil.com"
                   className="pl-8 appearance-none rounded-sm block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900  focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
                 />
               </div>
@@ -155,7 +160,7 @@ const Step1 = ({updateCV, cvData}) => {
             <div className="flex flex-col gap-2">
               <div>About Me</div>
               <textarea
-              name="aboutMe"
+                name="aboutMe"
                 value={cvData.aboutMe}
                 onChange={(e) => {
                   updateCV(e.target.name, e.target.value);

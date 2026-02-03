@@ -19,7 +19,7 @@ const page = () => {
   currentJobTitle: "",
   phone: "",
   location: "",
-  // linkedIn: "",
+  email: "",
   aboutMe: "",
 
   experiences: [],
@@ -28,6 +28,12 @@ const page = () => {
 
   skills: [],
 
+  languages: [],
+
+  employment: "",
+  WorkStyle: "",
+  preferredLocation: "",
+  salary: {},
 });
 
 

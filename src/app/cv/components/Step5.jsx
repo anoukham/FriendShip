@@ -9,12 +9,41 @@ import {
   ScanSearch,
   Search,
 } from "lucide-react";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 
-const Step5 = () => {
+const Step5 = ({ updateCV, cvData }) => {
   const [employmentType, setEmploymentType] = useState("Full-time");
   const [workStyle, setWorkStyle] = useState("On-site");
+  const salary = {
+    min: "",
+    max: "",
+    period: "month",
+  };
 
+  const [salarys, setSalarys] = useState(salary);
+
+  useEffect(() => {
+    updateCV("employment", employmentType);
+  }, [employmentType]);
+
+  useEffect(() => {
+    updateCV("WorkStyle", workStyle);
+  }, [workStyle]);
+
+  useEffect(() => {
+    updateCV("salary", salarys);
+  }, [salarys]);
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+
+    setSalarys((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
+
+  console.log('cvdata', cvData)
   return (
     <div className="flex flex-col lg:flex-row gap-8">
       <div className="flex flex-1/4 gap-8 lg:hidden">
@@ -124,6 +153,11 @@ const Step5 = () => {
                 className="text-slate-400 absolute z-10 top-2.5 left-2"
               />
               <input
+                name="preferredLocation"
+                value={cvData.preferredLocation}
+                onChange={(e) => {
+                  updateCV(e.target.name, e.target.value);
+                }}
                 placeholder="City, State or Zip"
                 className="appearance-none pl-8 bg-slate-100 rounded-sm block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-blue-500 focus:border-blue-500 text-xs sm:text-sm"
               />
@@ -142,6 +176,9 @@ const Step5 = () => {
                   className="text-slate-400 absolute z-10 top-2 left-2"
                 />
                 <input
+                  name="min"
+                  value={salarys.min}
+                  onChange={handleChange}
                   placeholder="Min"
                   className="appearance-none pl-8 bg-slate-100 rounded-sm block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-blue-500 focus:border-blue-500 text-xs sm:text-sm"
                 />
@@ -153,14 +190,24 @@ const Step5 = () => {
                   className="text-slate-400 absolute z-10 top-2 left-2"
                 />
                 <input
+                  name="max"
+                  value={salarys.max}
+                  onChange={handleChange}
                   placeholder="Max"
                   className="appearance-none pl-8 bg-slate-100 rounded-sm block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-blue-500 focus:border-blue-500 text-xs sm:text-sm"
                 />
               </div>
             </div>
             <div className="flex gap-2 justify-end items-center text-slate-600">
-              <div>per year</div>
-              <ChevronDown size={16} className="text-slate-400" />
+              <select
+                name="period"
+                value={salarys.period}
+                onChange={handleChange}
+                className="text-xs border rounded px-2 py-1"
+              >
+                <option value="month">per month</option>
+                <option value="year">per year</option>
+              </select>
             </div>
           </div>
         </div>
