@@ -73,6 +73,7 @@ const ModalEditProfile = () => {
   //     }
   //   }, [profile]);
 
+
   return (
     <div className="absolute z-10 inset-0 items-center justify-center bg-black/40 flex">
       <div className="bg-white w-1/2 p-4 rounded-lg flex flex-col gap-4">

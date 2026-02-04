@@ -43,7 +43,7 @@ useEffect(() => {
   const updateskills = (name) => {
     setSkill((prev) => {
       if (prev.some((item) => item.name === name)) return prev;
-      return [...prev, { name, level: "1" }];
+      return [...prev, { name, level: 1 }];
     });    
   };
 
@@ -60,7 +60,7 @@ useEffect(() => {
   const updatelanguages = (name) => {
     setLanguage((prev) => {
       if (prev.some((item) => item.name === name)) return prev;
-      return [...prev, { name, level: "1" }];
+      return [...prev, { name, level: "Fluent" }];
     });
   };
 
@@ -123,22 +123,26 @@ useEffect(() => {
           {skill.map((item, index) => (
             <div
               key={index}
-              className="flex items-center gap-3 bg-blue-50 border-blue-200 border px-4 py-2 rounded-full"
+              className="flex items-center gap-3 border px-4 py-1 rounded-full"
             >
-              <span>{item.name}</span>
-
+              <div className="bg-blue-50 border-blue-200 border px-4 py-1 sm:py-2 rounded-full">
+                {item.name}
+                </div>
+              <div className="space-x-1">
+                <label>level</label>
               <select
                 value={item.level}
                 onChange={(e) => updateSkillLevel(item.name, e.target.value)}
                 className="text-xs border rounded px-2 py-1"
               >
-                <option value="1">1</option>
-                <option value="2">2</option>
-                <option value="3">3</option>
-                <option value="4">4</option>
-                <option value="5">5</option>
-              </select>
+                <option value={1}>1</option>
+                <option value={2}>2</option>
+                <option value={3}>3</option>
+                <option value={4}>4</option>
+                <option value={5}>5</option>
 
+              </select>
+              </div>
               <span
                 onClick={() => removeSkill(item.name)}
                 className="cursor-pointer text-red-500"
@@ -182,22 +186,22 @@ useEffect(() => {
             {language.map((item, index) => (
               <div
                 key={index}
-                className="flex items-center gap-4 bg-blue-50 border-blue-200 border px-4 py-1 sm:py-2 rounded-full"
+                className="flex items-center gap-4 border px-4 py-1 rounded-full"
               >
+                <div className="bg-blue-50 border-blue-200 border px-4 py-1 sm:py-2 rounded-full">
                 {item.name}
-
+                </div>
+                <div className="space-x-1">
+                <label>level</label>
                 <select
                 value={item.level}
                 onChange={(e) => updateLanguageLevel(item.name, e.target.value)}
                 className="text-xs border rounded px-2 py-1"
               >
-                <option value="1">1</option>
-                <option value="2">2</option>
-                <option value="3">3</option>
-                <option value="4">4</option>
-                <option value="5">5</option>
+                <option value="Fluent">Fluent</option>
+                <option value="Native">Native</option>
               </select>
-
+              </div>
                 <div
                   onClick={() => {
                     removeLanguage(item.name);

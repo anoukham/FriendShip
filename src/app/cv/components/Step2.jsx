@@ -1,11 +1,24 @@
-import { Atom, CirclePlus, Crown, FlameKindling } from "lucide-react";
+import {
+  Atom,
+  BriefcaseBusiness,
+  CirclePlus,
+  Crown,
+  FlameKindling,
+  Hotel,
+  IdCard,
+  IdCardLanyard,
+  MapPin,
+  Timer,
+} from "lucide-react";
 import React, { useState } from "react";
 
 const Step2 = ({ updateCV, cvData }) => {
   const emptyExperience = {
     jobTitle: "",
     company: "",
-    employment: "",
+    // employment: "",
+    position: '',
+    location:"",
     startDate: "",
     endDate: "",
     current: false,
@@ -17,13 +30,12 @@ const Step2 = ({ updateCV, cvData }) => {
   const [experiences, setExperiences] = useState(cvData.experiences || []);
 
   const addJob = () => {
-    if (formdata.notwork) return;
-    if (!formdata.jobTitle || !formdata.company) return;
+    if (!canAddJob) return;
 
     const newExperiences = [...experiences, formdata];
 
     setExperiences(newExperiences);
-    updateCV("experiences", newExperiences);
+    updateCV("experience", newExperiences);
 
     setFormData(emptyExperience);
   };
@@ -47,9 +59,17 @@ const Step2 = ({ updateCV, cvData }) => {
 
     if (checked) {
       setExperiences([]);
-      updateCV("experiences", null);
+      updateCV("experience", null);
     }
   };
+
+  const canAddJob =
+    !formdata.notwork &&
+    formdata.jobTitle.trim() !== "" &&
+    formdata.company.trim() !== "" &&
+    formdata.employment !== "" &&
+    formdata.startDate !== "" &&
+    (formdata.current || formdata.endDate !== "");
 
   console.log("datacv", cvData);
 
@@ -89,7 +109,8 @@ const Step2 = ({ updateCV, cvData }) => {
           border border-slate-200 rounded-lg shadow-md shadow-slate-200
           ${formdata.notwork ? "opacity-50 pointer-events-none" : ""}`}
         >
-          <div className="flex flex-col gap-2">
+          <div className="flex justify-between gap-4">
+          <div className="w-full flex flex-col gap-2">
             <div>Job Title</div>
             <input
               name="jobTitle"
@@ -99,8 +120,7 @@ const Step2 = ({ updateCV, cvData }) => {
               className="appearance-none bg-slate-100 rounded-sm block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900  focus:outline-none focus:ring-blue-500 focus:border-blue-500 text-xs sm:text-sm"
             />
           </div>
-          <div className="flex justify-between gap-4">
-            <div className="w-full flex flex-col gap-2">
+          <div className="w-full flex flex-col gap-2">
               <div>Company / Employer</div>
               <input
                 name="company"
@@ -110,8 +130,20 @@ const Step2 = ({ updateCV, cvData }) => {
                 className="appearance-none bg-slate-100 rounded-sm block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900  focus:outline-none focus:ring-blue-500 focus:border-blue-500 text-xs sm:text-sm"
               />
             </div>
+          </div>
+          <div className="flex justify-between gap-4">
             <div className="w-full flex flex-col gap-2">
-              <div>Employment Type</div>
+              <div>Position</div>
+              <input
+                name="position"
+                value={formdata.position}
+                onChange={handleChange}
+                placeholder="e.g. Senior Developer"
+                className="appearance-none bg-slate-100 rounded-sm block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900  focus:outline-none focus:ring-blue-500 focus:border-blue-500 text-xs sm:text-sm"
+              />
+            </div>
+            <div className="w-full flex flex-col gap-2">
+              {/* <div>Employment Type</div>
               <select
                 name="employment"
                 value={formdata.employment}
@@ -126,8 +158,16 @@ const Step2 = ({ updateCV, cvData }) => {
                 <option value="contract">Contract</option>
                 <option value="freelance">Freelance</option>
                 <option value="internship">Internship</option>
-              </select>
-            </div>
+              </select> */}
+              <div>Location</div>
+              <input
+                name="location"
+                value={formdata.location}
+                onChange={handleChange}
+                placeholder="e.g. Vientiane"
+                className="appearance-none bg-slate-100 rounded-sm block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900  focus:outline-none focus:ring-blue-500 focus:border-blue-500 text-xs sm:text-sm"
+              />
+            </div> 
           </div>
           <div className="flex justify-between gap-4">
             <div className="w-full flex flex-col gap-2">
@@ -179,27 +219,63 @@ const Step2 = ({ updateCV, cvData }) => {
               {formdata.description.length} / 500 characters
             </div>
           </div>
+          {!canAddJob && !formdata.notwork && (
+            <p className="text-xs text-amber-400 text-center mt-1">
+              Please complete all required fields to add a job
+            </p>
+          )}
           <button
-            onClick={() => {
-              addJob();
-            }}
-            className="flex justify-center text-xs sm:text-sm items-center gap-2 border py-2 border-slate-300 rounded-lg text-blue-500 bg-slate-200 cursor-pointer"
+            disabled={!canAddJob}
+            onClick={addJob}
+            className={`flex justify-center text-xs sm:text-sm items-center gap-2 border py-2 rounded-lg
+            ${
+              canAddJob
+                ? "border-slate-300 text-blue-500 bg-slate-200 cursor-pointer"
+                : "border-slate-200 text-slate-400 bg-slate-100 cursor-not-allowed"
+            }
+              `}
           >
             <CirclePlus size={18} />
             <div>Add Job</div>
           </button>
         </div>
-        <div className="flex flex-col flex-1/3 gap-4 bg-white p-8 border border-slate-200 rounded-lg shadow-md shadow-slate-200">
+        <div className="flex flex-col h-fit flex-1/3 gap-4 bg-white p-8 border border-slate-200 rounded-lg shadow-md shadow-slate-200">
           <div className="flex flex-col gap-3">
             {experiences.map((item, index) => (
               <div
                 key={index}
-                className="border border-slate-200 p-4 rounded-lg text-xs"
+                className="border border-slate-300 p-4 rounded-lg text-xs flex gap-4 items-center"
               >
-                <div className="font-semibold">{item.jobTitle}</div>
-                <div className="text-slate-500">{item.company}</div>
-                <div className="text-slate-400">
-                  {item.startDate} - {item.current ? "Present" : item.endDate}
+                <div className="bg-slate-300 p-2 rounded-full">
+                  <BriefcaseBusiness />
+                </div>
+                <div className="space-y-1">
+                  <div className="font-semibold flex gap-2 items-center">
+                    {item.jobTitle}
+                    <div>
+                      <IdCard size={16} />
+                    </div>
+                  </div>
+                  <div className="flex gap-4">
+                    <div className="flex gap-2 items-center">
+                    {item.company}
+                    <div>
+                      <Hotel size={16} />
+                    </div>
+                    </div>
+                    <div className="flex gap-2 items-center">
+                    {item.location}
+                    <div>
+                      <MapPin size={16} />
+                    </div>
+                    </div>
+                  </div>
+                  <div className="flex gap-2 items-center">
+                    {item.position}
+                  </div>
+                  <div className="text-slate-600">
+                    {item.startDate} - {item.current ? "Present" : item.endDate}
+                  </div>
                 </div>
               </div>
             ))}

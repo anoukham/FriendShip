@@ -10,17 +10,13 @@ import {
   Search,
 } from "lucide-react";
 import React, { useEffect, useState } from "react";
+import { number } from "react-i18next/icu.macro";
 
 const Step5 = ({ updateCV, cvData }) => {
-  const [employmentType, setEmploymentType] = useState("Full-time");
-  const [workStyle, setWorkStyle] = useState("On-site");
-  const salary = {
-    min: "",
-    max: "",
-    period: "month",
-  };
+  const [employmentType, setEmploymentType] = useState(cvData.employment || "Full-time");
+  const [workStyle, setWorkStyle] = useState(cvData.WorkStyle || "On-site");
+  const [salarys, setSalarys] = useState(cvData.salary || { min: 0, max: 0, period: "month" });
 
-  const [salarys, setSalarys] = useState(salary);
 
   useEffect(() => {
     updateCV("employment", employmentType);
@@ -35,7 +31,10 @@ const Step5 = ({ updateCV, cvData }) => {
   }, [salarys]);
 
   const handleChange = (e) => {
-    const { name, value } = e.target;
+    let { name, value } = e.target;
+    if(name === "min" || name === "max") {
+      value = Number(value)
+    }
 
     setSalarys((prev) => ({
       ...prev,
@@ -145,7 +144,7 @@ const Step5 = ({ updateCV, cvData }) => {
           </div>
         </div>
         <div className="flex gap-4 lg:gap-8 flex-col md:flex-row text-sm">
-          <div className="flex-3/5 flex flex-col gap-2">
+          {/* <div className="flex-3/5 flex flex-col gap-2">
             <div>Preferred Location</div>
             <div className="relative">
               <MapPin
@@ -154,7 +153,7 @@ const Step5 = ({ updateCV, cvData }) => {
               />
               <input
                 name="preferredLocation"
-                value={cvData.preferredLocation}
+                value={cvData.preferredLocation || ""}
                 onChange={(e) => {
                   updateCV(e.target.name, e.target.value);
                 }}
@@ -166,7 +165,7 @@ const Step5 = ({ updateCV, cvData }) => {
               <input type="checkbox" className="bg-slate-100 w-4 h-4" />
               <div>I am open to relocation</div>
             </div>
-          </div>
+          </div> */}
           <div className="flex-2/5 flex flex-col gap-2">
             <div className="">Salary Expectations</div>
             <div className="flex items-center gap-2 lg:gap-4">
@@ -176,8 +175,9 @@ const Step5 = ({ updateCV, cvData }) => {
                   className="text-slate-400 absolute z-10 top-2 left-2"
                 />
                 <input
+                type="number"
                   name="min"
-                  value={salarys.min}
+                  value={salarys.min || 0}
                   onChange={handleChange}
                   placeholder="Min"
                   className="appearance-none pl-8 bg-slate-100 rounded-sm block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-blue-500 focus:border-blue-500 text-xs sm:text-sm"
@@ -190,15 +190,16 @@ const Step5 = ({ updateCV, cvData }) => {
                   className="text-slate-400 absolute z-10 top-2 left-2"
                 />
                 <input
+                type="number"
                   name="max"
-                  value={salarys.max}
+                  value={salarys.max || 0}
                   onChange={handleChange}
                   placeholder="Max"
                   className="appearance-none pl-8 bg-slate-100 rounded-sm block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-blue-500 focus:border-blue-500 text-xs sm:text-sm"
                 />
               </div>
             </div>
-            <div className="flex gap-2 justify-end items-center text-slate-600">
+            <div className="flex gap-2 items-center text-slate-600">
               <select
                 name="period"
                 value={salarys.period}

@@ -6,6 +6,7 @@ import {
   Circle,
   CircleHelp,
   CircleUser,
+  FileText,
   Handshake,
   LayoutDashboard,
   LogOut,
@@ -28,6 +29,8 @@ import HelpCenter from "./components/HelpCenter";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchProfile } from "@/lib/actions/profileAction";
 import { useUserProfile } from "@/hooks/useUserProfile";
+import MyCV from "./components/mycv/MyCV";
+
 
 /**
  * Profile Page - Protected Route Example
@@ -39,34 +42,36 @@ export default function ProfilePage() {
   const [sidebar, SetSidebar] = useState(false);
   const [isopen, setIsopen] = useState(false);
   const dispatch = useDispatch();
-  const { profile } = useSelector(
-      (state) => state
-    );
+  const { profile } = useSelector((state) => state);
 
-    // useEffect(() => {
-    //     dispatch(fetchProfile());
-    //   }, []);
+  // useEffect(() => {
+  //     dispatch(fetchProfile());
+  //   }, []);
 
   const Data = [
     { id: 1, icon: LayoutDashboard, name: "Overview" },
     { id: 2, icon: CircleUser, name: "My Profile" },
-    { id: 3, icon: Bookmark, name: "Saved Jobs" },
-    { id: 4, icon: BriefcaseBusinessIcon, name: "Requests" },
-    { id: 5, icon: MessageSquareText, name: "Messages" },
+    { id: 3, icon: FileText, name: "My CV" },
+    { id: 4, icon: Bookmark, name: "Saved Jobs" },
+    { id: 5, icon: BriefcaseBusinessIcon, name: "Requests" },
+    { id: 6, icon: MessageSquareText, name: "Messages" },
   ];
 
+  const {
+    data: userData,
+    isLoading: userLoading,
+    error: userError,
+  } = useUserProfile();
 
-  const { data: userData, isLoading: userLoading, error: userError } = useUserProfile();
-
-  if (status === "loading") {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
-      </div>
-    );
+  if (userLoading) {
+    return <div>Loading profile...</div>;
   }
 
-  console.log('userDATA',userData)
+  if (userError) {
+    return <div>Error loading profile</div>;
+  }
+
+  console.log("userDATA", userData);
 
   return (
     <div className="bg-gray-100 sm:h-full md:h-screen min-h-full flex">
@@ -88,9 +93,9 @@ export default function ProfilePage() {
           <div className="bg-blue-500 p-2 rounded-lg text-white">
             <Handshake />
           </div>
-          <Link 
-          href="/"
-          className="font-semibold cursor-pointer">FriendShip</Link>
+          <Link href="/" className="font-semibold cursor-pointer">
+            FriendShip
+          </Link>
         </div>
 
         <div className="flex flex-col gap-4 items-center bg-slate-100 p-4 rounded-lg my-4">
@@ -100,7 +105,7 @@ export default function ProfilePage() {
           <div>
             <div className="flex items-center">
               <span className="font-medium">
-                {userData?.data?.firstName || "null"} {userData?.data?.lastName || "null"}
+               {userData?.data?.firstName || "null"} {userData?.data?.lastName || "null"}
               </span>
             </div>
             <div className="text-xs text-slate-600">Product Designer</div>
@@ -139,15 +144,21 @@ export default function ProfilePage() {
 
           <div className="text-blue-800 text-sm px-4 pt-2">SUPPORT</div>
           <div className="flex flex-col text-sm ">
-            <button 
-            onClick={() => {setSelectMenu(Setting)}}
-            className="flex gap-2 cursor-pointer hover:bg-slate-100 hover:rounded-lg px-4 py-2">
+            <button
+              onClick={() => {
+                setSelectMenu(Setting);
+              }}
+              className="flex gap-2 cursor-pointer hover:bg-slate-100 hover:rounded-lg px-4 py-2"
+            >
               <Settings size={24} />
               {!sidebar && <span>Settings</span>}
             </button>
-            <button 
-            onClick={() => {setSelectMenu("HelpCenter")}}
-            className="flex gap-2 cursor-pointer hover:bg-slate-100 hover:rounded-lg px-4 py-2">
+            <button
+              onClick={() => {
+                setSelectMenu("HelpCenter");
+              }}
+              className="flex gap-2 cursor-pointer hover:bg-slate-100 hover:rounded-lg px-4 py-2"
+            >
               <CircleHelp size={24} />
               {!sidebar && <span>Help Center</span>}
             </button>
@@ -180,9 +191,11 @@ export default function ProfilePage() {
           <div className="bg-blue-500 p-2 rounded-lg text-white">
             <Handshake />
           </div>
-          {!sidebar && <Link
-          href="/"
-          className="text-lg font-semibold cursor-pointer">FriendShip</Link>}
+          {!sidebar && (
+            <Link href="/" className="text-lg font-semibold cursor-pointer">
+              FriendShip
+            </Link>
+          )}
         </div>
         {!sidebar && (
           <div className="flex gap-4 items-center bg-slate-100 p-4 rounded-lg my-8">
@@ -192,7 +205,7 @@ export default function ProfilePage() {
             <div>
               <div className="flex items-center">
                 <span className="font-medium">
-                  {profile?.firstName || "null"} {profile?.lastName || "null"}
+                  {userData?.data?.firstName || "null"} {userData?.data?.lastName || "null"}
                 </span>
               </div>
               <div className="text-xs text-slate-600">Product Designer</div>
@@ -233,30 +246,40 @@ export default function ProfilePage() {
         <div className="flex flex-col gap-4">
           {!sidebar && <div className="text-blue-800 text-sm">SUPPORT</div>}
           <div className="flex flex-col text-sm ">
-            <button 
-            onClick={() => {setSelectMenu("Setting")}}
-            className="flex gap-2 cursor-pointer hover:bg-slate-100 hover:rounded-lg px-4 py-2">
+            <button
+              onClick={() => {
+                setSelectMenu("Setting");
+              }}
+              className="flex gap-2 cursor-pointer hover:bg-slate-100 hover:rounded-lg px-4 py-2"
+            >
               <Settings size={24} />
               {!sidebar && <span>Settings</span>}
             </button>
-            <button 
-            onClick={() => {setSelectMenu("HelpCenter")}}
-            className="flex gap-2 cursor-pointer hover:bg-slate-100 hover:rounded-lg px-4 py-2">
+            <button
+              onClick={() => {
+                setSelectMenu("HelpCenter");
+              }}
+              className="flex gap-2 cursor-pointer hover:bg-slate-100 hover:rounded-lg px-4 py-2"
+            >
               <CircleHelp size={24} />
               {!sidebar && <span>Help Center</span>}
             </button>
           </div>
         </div>
-        <button 
-        onClick={() => signOut({ callbackUrl: "/" })}
-        className="mt-auto text-red-500 hover:text-red-700 flex gap-2 text-sm cursor-pointer items-center justify-center hover:bg-slate-200 bg-slate-100 py-2">
+        <button
+          onClick={() => signOut({ callbackUrl: "/" })}
+          className="mt-auto text-red-500 hover:text-red-700 flex gap-2 text-sm cursor-pointer items-center justify-center hover:bg-slate-200 bg-slate-100 py-2"
+        >
           <LogOut size={24} />
           {!sidebar && <span>Logout</span>}
         </button>
       </div>
       <div className="sm:p-8 p-4 w-full">
         {selectmenu === "Overview" && <Overview />}
-        {selectmenu === "My Profile" && <MyProfile setSelectMenu={setSelectMenu} />}
+        {selectmenu === "My Profile" && (
+          <MyProfile setSelectMenu={setSelectMenu} />
+        )}
+        {selectmenu === "My CV" && <MyCV />}
         {selectmenu === "Saved Jobs" && <SavedJobs />}
         {selectmenu === "Requests" && <Application />}
         {selectmenu === "Messages" && <Messages />}

@@ -8,9 +8,8 @@ import { fetchProfile } from "@/lib/actions/profileAction";
 import { Pen } from "lucide-react";
 import ModalEditProfile from "./ModalEditProfile";
 import { setOpenModalEditProfile, setOpenModalViewCV, setOpenModalCreateCV } from "@/store/slices/configSlice";
-import ModalViewCV from "./ModalViewCV";
+import ModalViewCV from "../mycv/ModalViewCV";
 import { fetchCV } from "@/lib/actions/cvAction";
-import ModalCreateCV from "./ModalCreateCV";
 import { useUserProfile } from "@/hooks/useUserProfile";
 
 
@@ -35,9 +34,9 @@ const MyProfile = ({ setSelectMenu }) => {
         <div className="flex items-center justify-between">
           <h1 className="text-xl font-bold text-gray-900">👤 Profile</h1>
           <div className="flex gap-4 flex-wrap text-sm sm:text-base">
-            <Link href="/cv" className="cursor-pointer px-4 py-2 text-xs sm:text-sm bg-green-500 text-white rounded-lg hover:bg-green-600 transition">
+            {/* <Link href="/cv" className="cursor-pointer px-4 py-2 text-xs sm:text-sm bg-green-500 text-white rounded-lg hover:bg-green-600 transition">
                 Create CV
-              </Link>
+              </Link> */}
             {/* <button  
             onClick={() => dispatch(setOpenModalCreateCV())}
             className="cursor-pointer px-4 py-2 text-xs sm:text-sm bg-green-500 text-white rounded-lg hover:bg-green-600 transition">
@@ -169,7 +168,7 @@ const MyProfile = ({ setSelectMenu }) => {
 
         {/* Navigation */}
         <div className="flex-1/2 flex gap-8">
-        <div className="bg-white w-fit rounded-lg shadow-md p-6">
+        {/* <div className="bg-white w-fit rounded-lg shadow-md p-6">
           <h2 className="text-base sm:text-lg font-semibold text-gray-800 mb-4">View CV</h2>
           <button
               onClick={() => {
@@ -179,7 +178,7 @@ const MyProfile = ({ setSelectMenu }) => {
             >
               📋 CV
             </button>
-        </div>
+        </div> */}
         <div className="bg-white w-fit rounded-lg shadow-md p-6">
           <h2 className="text-base sm:text-lg font-semibold text-gray-800 mb-4">
             Other Protected Pages
@@ -207,8 +206,6 @@ const MyProfile = ({ setSelectMenu }) => {
           </div>
         </div>
       </div>
-      {/* <div>{isOpenModalCreateCV && <ModalCreateCV />}</div> */}
-      <div>{isOpenModalViewCV && <ModalViewCV />}</div>
       <div>{isOpenModalEditProfile && <ModalEditProfile />}</div>
     </div>
   );

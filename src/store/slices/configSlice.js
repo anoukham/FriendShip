@@ -4,6 +4,8 @@ const initialState = {
     isOpenModalFindJobDetail: false,
     isOpenModalBlogDetail: false,
     isOpenModalEditProfile: false,
+    isOpenModalViewCV: false,
+    isOpenModalEditCV: false,
  
 };
 
@@ -55,12 +57,12 @@ const conFigSlice = createSlice({
             state.isOpenModalViewCV = false;
         },
 
-        setOpenModalCreateCV: (state) => {
-            state.isOpenModalCreateCV = true;
+        setOpenModalEditCV: (state) => {
+            state.isOpenModalEditCV = true;
         },
 
-        setCloseModalCreateCV: (state) => {
-            state.isOpenModalCreateCV = false;
+        setCloseModalEditCV: (state) => {
+            state.isOpenModalEditCV = false;
         },
     }
 })
@@ -77,7 +79,9 @@ export const {
     setOpenModalViewCV,
     setCloseModalViewCV,
     setOpenModalCreateCV,
-    setCloseModalCreateCV
+    setCloseModalCreateCV,
+    setOpenModalEditCV,
+    setCloseModalEditCV
 } = conFigSlice.actions;
 
 export default conFigSlice.reducer;

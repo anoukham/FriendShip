@@ -1,4 +1,11 @@
-import { Atom, CirclePlus, Crown, GlobeLock } from "lucide-react";
+import {
+  Atom,
+  CirclePlus,
+  Crown,
+  FileSpreadsheet,
+  GlobeLock,
+  Hotel,
+} from "lucide-react";
 import React, { useState } from "react";
 
 const Step4 = ({ updateCV, cvData }) => {
@@ -16,12 +23,12 @@ const Step4 = ({ updateCV, cvData }) => {
   const [educations, setEducations] = useState(cvData.educations || []);
 
   const addJob = () => {
-    if (!formdata.school || !formdata.degree) return;
+    if (!canAddEducation) return;
 
     const newEducations = [...educations, formdata];
 
     setEducations(newEducations);
-    updateCV("educations", newEducations);
+    updateCV("education", newEducations);
 
     setFormData(emptyEducation);
   };
@@ -34,6 +41,14 @@ const Step4 = ({ updateCV, cvData }) => {
       [name]: type === "checkbox" ? checked : value,
     }));
   };
+
+  const canAddEducation =
+    formdata.school.trim() !== "" &&
+    formdata.degree.trim() !== "" &&
+    formdata.fieldOfStudy.trim() !== "" &&
+    formdata.startDate !== "" &&
+    (formdata.current || formdata.endDate !== "") &&
+    formdata.description !== "";
 
   console.log("datacv", cvData);
   return (
@@ -154,13 +169,23 @@ const Step4 = ({ updateCV, cvData }) => {
             </div>
           </div>
         </div>
+        {!canAddEducation && (
+            <p className="text-xs text-amber-400 text-center mt-1">
+              Please complete all required fields to add a job
+            </p>
+          )}
         <button
-          onClick={() => {
-            addJob();
-          }}
-          className="flex justify-center text-xs sm:text-sm items-center gap-2 border py-2 border-slate-300 rounded-lg text-blue-500 bg-slate-200 cursor-pointer"
+          disabled={!canAddEducation}
+          onClick={addJob}
+          className={`flex justify-center text-xs sm:text-sm items-center gap-2 border py-2 rounded-lg
+            ${
+              canAddEducation
+                ? "border-slate-300 text-blue-500 bg-slate-200 cursor-pointer"
+                : "border-slate-200 text-slate-400 bg-slate-100 cursor-not-allowed"
+            }
+              `}
         >
-          <CirclePlus size={16} />
+          <CirclePlus size={18} />
           <div>Add Education</div>
         </button>
       </div>
@@ -180,27 +205,36 @@ const Step4 = ({ updateCV, cvData }) => {
           </div>
         </div>
         <div className="flex flex-col gap-3">
-            {educations.map((item, index) => (
-              <div
-                key={index}
-                className="flex gap-4 border items-center border-slate-400 p-4 rounded-lg text-xs"
-              >
-                <div className=" h-fit bg-slate-100 p-2 rounded-full text-slate-400">
-            <Crown size={18} />
+          {educations.map((item, index) => (
+            <div
+              key={index}
+              className="flex gap-4 border items-center border-slate-400 p-4 rounded-lg text-xs"
+            >
+              <div className=" h-fit bg-slate-200 p-2 rounded-full text-slate-600">
+                <Crown size={18} />
               </div>
-              <div>
-                <div className="flex gap-8">
-                  <div className="font-semibold">{item.school}</div>
-                <div className="text-slate-500 font-semibold">{item.degree}</div>
+              <div className="space-y-1">
+                <div className="font-semibold flex gap-2">
+                  {item.school}
+                  <div>
+                    <Hotel size={16} />
+                  </div>
                 </div>
+                <div className="text-slate-600 font-semibold flex gap-2 items-center">
+                  {item.degree}
+                  <div>
+                    <FileSpreadsheet size={16} />
+                  </div>
+                </div>
+
                 <div>{item.fieldOfStudy}</div>
                 <div className="text-slate-400">
                   {item.startDate} - {item.current ? "Present" : item.endDate}
                 </div>
               </div>
-              </div>
-            ))}
-          </div>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );
