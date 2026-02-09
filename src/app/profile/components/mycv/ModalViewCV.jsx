@@ -20,6 +20,15 @@ const ModalViewCV = ({ id }) => {
     error: usercvError,
   } = useGetIDCV(id);
 
+
+  const formatDate = (date) => {
+    if (!date) return "";
+    return new Date(date).toLocaleDateString("en-US", {
+      month: "short",
+      year: "numeric",
+    });
+  };
+
   console.log("datacv123", usercvData);
   return (
     <div className="absolute py-2 z-10 inset-0 items-center justify-center bg-black/40 flex">
@@ -33,7 +42,7 @@ const ModalViewCV = ({ id }) => {
             }}
           />
         </div>
-        <div>
+        <div className="overflow-y-auto">
           <div className="bg-blue-100 p-4 rounded-t-lg flex gap-4">
             <div className="bg-slate-400 w-fit p-4 rounded-full">
               <User />
@@ -44,31 +53,36 @@ const ModalViewCV = ({ id }) => {
               <div>{usercvData?.data?.address}</div>
             </div>
           </div>
-          <div>
-            <div>About Me</div>
-            <div className="flex">
+          <div className="p-4 space-y-2">
+            <div className="font-semibold">About Me</div>
+            <div className="flex gap-4">
               <div className="flex-1/2">
-                <div>Email Address</div>
+                <div className="text-slate-400 text-sm">Email Address</div>
                 <span>{usercvData?.data?.email}</span>
               </div>
               <div className="flex-1/2">
-                <div>Phone</div>
+                <div className="text-slate-400 text-sm">Phone</div>
                 <span>{usercvData?.data?.phone}</span>
               </div>
             </div>
             <div>
-              <div>Professional Summary</div>
+              <div className="text-slate-400 text-sm">Professional Summary</div>
               <span>{usercvData?.data?.summary}</span>
             </div>
           </div>
-          <hr />
-          <div>
+          
+          <div className="text-slate-400">
+            <hr />
+          </div>
+
+
+          <div className="p-4 space-y-2">
             <div>Work Experience</div>
             <div className="flex flex-wrap gap-4">
               {usercvData?.data?.experience?.map((item, index) => (
                 <div
                   key={index}
-                  className="flex items-center gap-4 border px-4 py-2 rounded-lg border-slate-200 w-1/4"
+                  className="flex items-center w-full gap-4 border px-4 py-2 rounded-lg border-slate-200"
                 >
                   <div className="bg-slate-100 p-3 rounded-lg">
                     <Building />
@@ -79,8 +93,8 @@ const ModalViewCV = ({ id }) => {
                       {item.company} • {item.employment}
                     </div>
                     <div className="text-slate-600 text-xs">
-                      {item.startDate} -{" "}
-                      {item.current ? "Present" : item.endDate}
+                      {formatDate(item.startDate)} -{" "}
+                      {item.current ? "Present" : formatDate(item.endDate)}
                     </div>
                   </div>
                 </div>
@@ -88,11 +102,13 @@ const ModalViewCV = ({ id }) => {
             </div>
           </div>
 
-          <hr />
+          <div className="text-slate-400">
+            <hr />
+          </div>
 
-          <div className="flex">
+          <div className="flex p-4">
             <div className="flex-1/2 space-y-2">
-              <div>
+              <div className="space-y-2">
                 <div>Skills</div>
                 <div className="text-[10px] sm:text-xs flex flex-wrap gap-2">
                   {usercvData?.data?.skills?.map((item, index) => (
@@ -118,28 +134,28 @@ const ModalViewCV = ({ id }) => {
                 ))}
               </div>
             </div>
-            <div className="flex-1/2">
+            <div className="flex-1/2 space-y-2">
               <div>Education</div>
               <div>
                 {usercvData?.data?.education?.map((item, index) => (
                   <div
                     key={index}
-                    className="flex flex-col lg:flex-row gap-4 items-center border px-4 py-2 rounded-lg border-slate-200"
+                    className="flex flex-col mb-2 lg:flex-row gap-4 items-center border px-4 py-2 rounded-lg border-slate-200"
                   >
                     <div className="bg-slate-100 p-3 rounded-lg">
                       <ChessQueen />
                     </div>
                     <div>
                       <div>{item.school}</div>
-                      <div className="text-slate-600 text-sm">
+                      <div className="text-slate-600 text-xs">
                         {item.degree}
                       </div>
-                      <div className="text-slate-600 text-sm">
+                      <div className="text-slate-600 text-xs">
                         {item.fieldOfStudy}
                       </div>
-                      <div className="text-slate-600 text-sm">
-                        {item.startDate} -{" "}
-                        {item.current ? "Present" : item.endDate}
+                      <div className="text-slate-600 text-xs">
+                        {formatDate(item.startDate)} -{" "}
+                        {item.current ? "Present" : formatDate(item.endDate)}
                       </div>
                     </div>
                   </div>
@@ -148,7 +164,9 @@ const ModalViewCV = ({ id }) => {
             </div>
           </div>
 
-           <hr />     
+           <div className="text-slate-400">
+            <hr />
+          </div>    
               
           <div className="flex flex-col bg-blue-50/40 p-8 gap-4 border-b-1 border-x-1 border-slate-200 rounded-b-lg">
                   <div className="flex justify-between">
@@ -161,17 +179,17 @@ const ModalViewCV = ({ id }) => {
                       </div>
                       <div className="text-slate-600">
                         Desired Salary: {``}{" "}
-                        <span className="text-black">${usercvData?.data?.salary?.min} - ${usercvData?.data?.salary?.max} / {usercvData?.data?.salary?.period}</span>
+                        <span className="text-black">${usercvData?.data?.salaryExpectation?.min} - ${usercvData?.data?.salaryExpectation?.max} / {usercvData?.data?.salaryExpectation?.period}</span>
                       </div>
                     </div>
                     <div className="flex gap-2 items-center">
                       <div className="text-slate-600">
                         <CircleDollarSign size={18} />
                       </div>
-                      <div className="text-slate-600">
+                      {/* <div className="text-slate-600">
                         Work Type: {``}{" "}
                         <span className="text-black">{usercvData?.data?.employment} or {usercvData?.data?.WorkStyle}</span>
-                      </div>
+                      </div> */}
                     </div>
                     <div className="flex gap-2 items-center">
                       <div className="text-slate-600">

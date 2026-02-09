@@ -8,10 +8,10 @@ export function useSaveCV() {
 
   return useMutation({
     mutationFn: async (data) => {
-      console.log('test2234133')
-      console.log('Sending CV data', data);
+      console.log("test2234133");
+      console.log("Sending CV data", data);
       const response = await axiosPrivate.post("/cs/labor/cv", data);
-      console.log('post',response)
+      console.log("post", response);
       return response.data;
     },
     onSuccess: () => {
@@ -21,23 +21,23 @@ export function useSaveCV() {
 }
 
 export function useGetAllCV() {
-    return useQuery({
-        queryKey: ["getAllcv"],
-        queryFn: async () => {
-            const response = await axiosPrivate.get(`/cs/labor/cv`);
-            return response.data;
-        },
-    });
+  return useQuery({
+    queryKey: ["getAllcv"],
+    queryFn: async () => {
+      const response = await axiosPrivate.get(`/cs/labor/cv`);
+      return response.data;
+    },
+  });
 }
 
 export function useGetIDCV(id) {
-    return useQuery({
-        queryKey: ["getIDcv", id],
-        queryFn: async () => {
-            const response = await axiosPrivate.get(`/cs/labor/cv/${id}`);
-            return response.data;
-        },
-    });
+  return useQuery({
+    queryKey: ["getIDcv", id],
+    queryFn: async () => {
+      const response = await axiosPrivate.get(`/cs/labor/cv/${id}`);
+      return response.data;
+    },
+  });
 }
 
 export function useDeleteIDCV() {
@@ -54,23 +54,35 @@ export function useDeleteIDCV() {
   });
 }
 
-
 export function useUpdateIDCV() {
   const queryClient = useQueryClient();
 
   return useMutation({
     mutationFn: async ({ id, data }) => {
-      const response = await axiosPrivate.put(
-        `/cs/labor/cv/${id}`,
-        data
-      );
-      return response.data;
+      console.log("🟡 PUT ID:", id);
+      console.log("🟡 PUT DATA:", data);
+
+      try {
+        const response = await axiosPrivate.put(`/cs/labor/cv/${id}`, data);
+
+        console.log("🟢 PUT RESPONSE:", response.data);
+        return response.data;
+      } catch (error) {
+        console.log("🔴 PUT ERROR FULL:", error);
+        console.log("🔴 STATUS:", error?.response?.status);
+        console.log("🔴 ERROR DATA:", error?.response?.data);
+        console.log("🔴 ERROR MESSAGE:", error?.message);
+
+        throw error; // ต้อง throw ไม่งั้น react-query จะคิดว่าสำเร็จ
+      }
     },
+
     onSuccess: () => {
       queryClient.invalidateQueries(["getAllcv"]);
     },
+
+    onError: (error) => {
+      console.log("❌ onError:", error?.response?.data);
+    },
   });
 }
-
-
-

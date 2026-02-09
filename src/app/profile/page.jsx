@@ -71,7 +71,7 @@ export default function ProfilePage() {
     return <div>Error loading profile</div>;
   }
 
-  console.log("userDATA", userData);
+  // console.log("userDATA", userData);
 
   return (
     <div className="bg-gray-100 sm:h-full md:h-screen min-h-full flex">

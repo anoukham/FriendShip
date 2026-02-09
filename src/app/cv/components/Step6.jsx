@@ -194,7 +194,7 @@ const Step6 = ({ updateCV, cvData, setStep }) => {
             </div>
             <div className="text-slate-600">
               Desired Salary: {``}{" "}
-              <span className="text-black">${cvData.salary?.min} - ${cvData.salary?.max} / {cvData.salary?.period}</span>
+              <span className="text-black">${cvData.salaryExpectation?.min} - ${cvData.salaryExpectation?.max} / {cvData.salary?.period}</span>
             </div>
           </div>
           <div className="flex gap-2 items-center">

@@ -6,6 +6,9 @@ const initialState = {
     isOpenModalEditProfile: false,
     isOpenModalViewCV: false,
     isOpenModalEditCV: false,
+    isOpenModalEditCVEducation: false,
+    isOpenModalEditCVSkill: false,
+    isOpenModalEditCVExperience: false,
  
 };
 
@@ -64,6 +67,30 @@ const conFigSlice = createSlice({
         setCloseModalEditCV: (state) => {
             state.isOpenModalEditCV = false;
         },
+
+        setOpenModalEditCVEducation: (state) => {
+            state.isOpenModalEditCVEducation = true;
+        },
+
+        setCloseModalEditCVEducation: (state) => {
+            state.isOpenModalEditCVEducation = false;
+        },
+
+        setOpenModalEditCVSkill: (state) => {
+            state.isOpenModalEditCVSkill = true;
+        },
+
+        setCloseModalEditCVSkill: (state) => {
+            state.isOpenModalEditCVSkill = false;
+        },
+
+        setOpenModalEditCVExperience: (state) => {
+            state.isOpenModalEditCVExperience = true;
+        },
+
+        setCloseModalEditCVExperience: (state) => {
+            state.isOpenModalEditCVExperience = false;
+        },
     }
 })
 
@@ -81,7 +108,13 @@ export const {
     setOpenModalCreateCV,
     setCloseModalCreateCV,
     setOpenModalEditCV,
-    setCloseModalEditCV
+    setCloseModalEditCV,
+    setOpenModalEditCVEducation,
+    setCloseModalEditCVEducation,
+    setOpenModalEditCVSkill,
+    setCloseModalEditCVSkill,
+    setOpenModalEditCVExperience,
+    setCloseModalEditCVExperience
 } = conFigSlice.actions;
 
 export default conFigSlice.reducer;

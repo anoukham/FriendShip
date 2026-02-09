@@ -15,7 +15,7 @@ import { number } from "react-i18next/icu.macro";
 const Step5 = ({ updateCV, cvData }) => {
   const [employmentType, setEmploymentType] = useState(cvData.employment || "Full-time");
   const [workStyle, setWorkStyle] = useState(cvData.WorkStyle || "On-site");
-  const [salarys, setSalarys] = useState(cvData.salary || { min: 0, max: 0, period: "month" });
+  const [salarys, setSalarys] = useState(cvData.salaryExpectation || { min: 0, max: 0, period: "month" });
 
 
   useEffect(() => {
@@ -27,7 +27,7 @@ const Step5 = ({ updateCV, cvData }) => {
   }, [workStyle]);
 
   useEffect(() => {
-    updateCV("salary", salarys);
+    updateCV("salaryExpectation", salarys);
   }, [salarys]);
 
   const handleChange = (e) => {

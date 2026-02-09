@@ -32,12 +32,12 @@ const page = () => {
   } = useSaveCV();
 
   const [cvData, setCvData] = useState({
-     firstName: userData?.data?.firstName,
-     lastName: userData?.data?.lastName,
+     firstName: "",
+     lastName: "",
     title: "",
-     phone: `${userData?.data?.phone?.nationCode || ""} ${userData?.data?.phone?.phoneNumber || ""}`,
+     phone: "",
     // // location: "",
-     email: userData?.data?.email,
+     email: "",
     address: "",
     summary: "",
 
@@ -113,8 +113,8 @@ const page = () => {
       return (
           // cvData.employment &&
           // cvData.WorkStyle &&
-          cvData.salary?.min &&
-          cvData.salary?.max
+          cvData.salaryExpectation?.min &&
+          cvData.salaryExpectation?.max
         );
 
       default:

@@ -1,6 +1,11 @@
 import { useGetIDCV } from "@/hooks/useUserCV";
 import { useUserProfile } from "@/hooks/useUserProfile";
-import { setCloseModalEditCV } from "@/store/slices/configSlice";
+import {
+  setCloseModalEditCV,
+  setOpenModalEditCVEducation,
+  setOpenModalEditCVSkill,
+  setOpenModalEditCVExperience,
+} from "@/store/slices/configSlice";
 import {
   Building,
   ChessQueen,
@@ -9,11 +14,19 @@ import {
   User,
   X,
 } from "lucide-react";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { useUpdateIDCV } from "@/hooks/useUserCV";
 import React, { useEffect, useState } from "react";
+import ModalEducation from "./ModalEducation";
+import ModalSkill from "./ModalSkill";
+import ModalWorkExperience from "./ModalWorkExperience";
 
 const ModalEditCV = ({ id }) => {
+  const {
+    isOpenModalEditCVEducation,
+    isOpenModalEditCVSkill,
+    isOpenModalEditCVExperience,
+  } = useSelector((state) => state.config);
   const dispatch = useDispatch();
   const {
     data: usercvData,
@@ -23,24 +36,57 @@ const ModalEditCV = ({ id }) => {
 
   const updateCV = useUpdateIDCV();
 
-  const {
-    data: userData,
-    isLoading: userLoading,
-    error: userError,
-  } = useUserProfile();
+  // const {
+  //   data: userData,
+  //   isLoading: userLoading,
+  //   error: userError,
+  // } = useUserProfile();
   const [form, setForm] = useState({
-    email: "",
+    title: "",
     phone: "",
+    email: "",
+    address: "",
+    summary: "",
+
+    experience: [],
+
+    education: [],
+
+    skills: [],
+
+    languages: [],
+
+    salaryExpectation: {},
   });
 
   useEffect(() => {
     if (usercvData?.data) {
       setForm({
-        email: usercvData.data.email || "",
-        phone: usercvData.data.phone || "",
+        title: usercvData?.data?.title || "",
+        email: usercvData?.data?.email || "",
+        phone: usercvData?.data?.phone || "",
+        address: usercvData?.data?.address || "",
+        summary: usercvData?.data?.summary || "",
+        education: usercvData?.data?.education || [],
+        experience: usercvData?.data?.experience || [],
+        skills: usercvData?.data?.skills || [],
+        languages: usercvData?.data?.languages || [],
+        salaryExpectation: usercvData?.data?.salaryExpectation || {},
       });
     }
   }, [usercvData]);
+
+  if (usercvLoading) {
+    return <div>Loading...</div>;
+  }
+
+  if (usercvError) {
+    return <div>Error loading CV</div>;
+  }
+
+  if (!usercvData?.data) {
+    return null;
+  }
 
   const formatDate = (date) => {
     if (!date) return "";
@@ -50,32 +96,50 @@ const ModalEditCV = ({ id }) => {
     });
   };
 
-  const handleConfirm = () => {
-  updateCV.mutate(
-    {
-      id,
-      data: {
-        email: form.email,
-        phone: form.phone,
+  const handleSalaryChange = (field, value) => {
+    setForm((prev) => ({
+      ...prev,
+      salaryExpectation: {
+        ...prev.salaryExpectation,
+        [field]: value,
       },
-    },
-    {
-      onSuccess: () => {
-        alert("แก้ไข Email / Phone สำเร็จ");
-        dispatch(setCloseModalEditCV());
-      },
-      onError: () => {
-        alert("แก้ไขไม่สำเร็จ");
-      },
-    }
-  );
-};
+    }));
+  };
 
+  const handleConfirm = () => {
+    updateCV.mutate(
+      {
+        id,
+        data: {
+          title: form.title,
+          email: form.email,
+          phone: form.phone,
+          address: form.address,
+          summary: form.summary,
+          experience: form.experience,
+          education: form.education,
+          skills: form.skills,
+          languages: form.languages,
+          salaryExpectation: form.salaryExpectation,
+        },
+      },
+      {
+        onSuccess: () => {
+          alert("แก้ไข CV สำเร็จ");
+          dispatch(setCloseModalEditCV());
+        },
+        onError: (err) => {
+          console.log("❌ BACKEND ERROR:", err.response.data);
+          alert("ข้อมูลไม่ครบหรือรูปแบบไม่ถูกต้อง");
+        },
+      },
+    );
+  };
 
   console.log("cvder", usercvData);
   return (
     <div className="absolute py-2 z-10 inset-0 items-center justify-center bg-black/40 flex">
-      <div className="bg-white h-full w-1/2 p-4 rounded-lg flex flex-col gap-4">
+      <div className="bg-white h-full w-1/2 p-4 rounded-lg flex flex-col">
         <div className="flex justify-between items-center">
           <h1 className="text-xl font-semibold">Edit CV</h1>
           <X
@@ -85,30 +149,26 @@ const ModalEditCV = ({ id }) => {
             }}
           />
         </div>
-        <div className="overflow-y-auto">
+        <div className="flex-1 overflow-y-auto py-4">
           <div className="bg-blue-50 p-4 rounded-t-lg flex gap-4 items-center">
             <div className="bg-slate-400 w-fit p-4 rounded-full">
               <User />
             </div>
             <div className="flex flex-col gap-2">
-              <div>
+              {/* <div>
                 {userData?.data?.firstName} {userData?.data?.lastName}
-              </div>
+              </div> */}
               <input
                 //   name="title"
-                value={usercvData?.data?.title}
-                //   onChange={(e) => {
-                //     updateCV(e.target.name, e.target.value);
-                //   }}
+                value={form.title}
+                onChange={(e) => setForm({ ...form, title: e.target.value })}
                 placeholder="e.g. naem"
                 className="appearance-none rounded-sm h-8 w-full px-3 py-2 border border-gray-600 placeholder-gray-500 text-gray-900  focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
               />
               <input
                 //   name="title"
-                value={usercvData?.data?.address}
-                //   onChange={(e) => {
-                //     updateCV(e.target.name, e.target.value);
-                //   }}
+                value={form.address}
+                onChange={(e) => setForm({ ...form, address: e.target.value })}
                 placeholder="e.g. Senior Product Designer"
                 className="appearance-none rounded-sm h-8 w-full px-3 py-2 border border-gray-600 placeholder-gray-500 text-gray-900  focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
               />
@@ -148,10 +208,8 @@ const ModalEditCV = ({ id }) => {
               </div>
               <textarea
                 // name="summary"
-                value={usercvData?.data?.summary}
-                // onChange={(e) => {
-                //   updateCV(e.target.name, e.target.value);
-                // }}
+                value={form.summary}
+                onChange={(e) => setForm({ ...form, summary: e.target.value })}
                 placeholder="Tell us a little bit about yourself..."
                 className="h-20 appearance-none bg-slate-100 rounded-sm relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900  focus:outline-none focus:ring-blue-500 focus:border-blue-500 focus:z-10 sm:text-sm"
               ></textarea>
@@ -165,10 +223,16 @@ const ModalEditCV = ({ id }) => {
           <div className="p-4">
             <div className="flex justify-between pb-4">
               <div className="text-sm font-semibold">Work Experience</div>
-              <Pen size={14} className="text-blue-500 cursor-pointer" />
+              <Pen
+                size={14}
+                onClick={() => {
+                  dispatch(setOpenModalEditCVExperience());
+                }}
+                className="text-blue-500 cursor-pointer"
+              />
             </div>
             <div className="flex flex-wrap gap-4">
-              {usercvData?.data?.experience?.map((item, index) => (
+              {form.experience?.map((item, index) => (
                 <div
                   key={index}
                   className="flex items-center gap-4 border px-4 py-2 rounded-lg border-slate-200 w-full"
@@ -200,10 +264,16 @@ const ModalEditCV = ({ id }) => {
               <div>
                 <div className="flex justify-between pb-4">
                   <div className="text-sm font-semibold">Skills</div>
-                  <Pen size={14} className="text-blue-500 cursor-pointer" />
+                  <Pen
+                    size={14}
+                    onClick={() => {
+                      dispatch(setOpenModalEditCVSkill());
+                    }}
+                    className="text-blue-500 cursor-pointer"
+                  />
                 </div>
                 <div className="text-[10px] sm:text-xs flex flex-wrap gap-2">
-                  {usercvData?.data?.skills?.map((item, index) => (
+                  {form.skills?.map((item, index) => (
                     <div
                       key={index}
                       className="text-blue-500 bg-blue-50 px-3 py-1 rounded-full border border-blue-100"
@@ -215,7 +285,7 @@ const ModalEditCV = ({ id }) => {
                 </div>
               </div>
               <div className="text-[10px] sm:text-xs flex flex-wrap gap-2">
-                {usercvData?.data?.languages?.map((item, index) => (
+                {form.languages?.map((item, index) => (
                   <div
                     key={index}
                     className="text-blue-500 bg-blue-50 px-3 py-1 rounded-full border border-blue-100"
@@ -229,10 +299,16 @@ const ModalEditCV = ({ id }) => {
             <div className="flex-1/2">
               <div className="flex justify-between pb-4">
                 <div className="text-sm font-semibold">Education</div>
-                <Pen size={14} className="text-blue-500 cursor-pointer" />
+                <Pen
+                  size={14}
+                  onClick={() => {
+                    dispatch(setOpenModalEditCVEducation());
+                  }}
+                  className="text-blue-500 cursor-pointer"
+                />
               </div>
               <div>
-                {usercvData?.data?.education?.map((item, index) => (
+                {form.education?.map((item, index) => (
                   <div
                     key={index}
                     className="flex flex-col lg:flex-row gap-4 mb-4 items-center border px-4 py-2 rounded-lg border-slate-200 text-sm"
@@ -275,22 +351,25 @@ const ModalEditCV = ({ id }) => {
                 <div className="text-slate-600 flex items-center">
                   Desired Salary: {``}
                   <input
-                    value={usercvData?.data?.salaryExpectation?.min}
+                    value={form.salaryExpectation?.min || ""}
                     placeholder="e.g. 2000"
+                    onChange={(e) => handleSalaryChange("min", e.target.value)}
                     className="appearance-none w-1/5 rounded-sm h-8 px-3 py-2 border border-gray-400 placeholder-gray-500 text-gray-900  focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
                   />
                   {``} <div className="px-2"> - </div> {``}
                   <input
-                    value={usercvData?.data?.salaryExpectation?.max}
+                    value={form.salaryExpectation?.max || ""}
                     placeholder="e.g. 3000"
+                    onChange={(e) => handleSalaryChange("max", e.target.value)}
                     className="appearance-none w-1/5 rounded-sm h-8 px-3 py-2 border border-gray-400 placeholder-gray-500 text-gray-900  focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
                   />
                   {``} <div className="px-2"> / </div> {``}
                   <div className="flex gap-2 items-center text-slate-600">
                     <select
-                      // name="period"
-                      value={usercvData?.data?.salaryExpectation?.period}
-                      // onChange={handleChange}
+                      value={form.salaryExpectation?.period || "month"}
+                      onChange={(e) =>
+                        handleSalaryChange("period", e.target.value)
+                      }
                       className="text-xs border rounded px-2 py-1"
                     >
                       <option value="month">per month</option>
@@ -325,11 +404,27 @@ const ModalEditCV = ({ id }) => {
           </div>
         </div>
         <div className="text-end">
-          <button 
-          onClick={handleConfirm}
-          className="bg-green-300 px-4 py-1 rounded-lg cursor-pointer">
+          <button
+            onClick={handleConfirm}
+            className="bg-green-300 px-4 py-1 rounded-lg cursor-pointer"
+          >
             Comfirm
           </button>
+        </div>
+        <div>
+          {isOpenModalEditCVEducation && (
+            <ModalEducation form={form} setForm={setForm} />
+          )}
+        </div>
+        <div>
+          {isOpenModalEditCVSkill && (
+            <ModalSkill form={form} setForm={setForm} />
+          )}
+        </div>
+        <div>
+          {isOpenModalEditCVExperience && (
+            <ModalWorkExperience form={form} setForm={setForm} />
+          )}
         </div>
       </div>
     </div>

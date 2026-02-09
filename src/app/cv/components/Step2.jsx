@@ -16,7 +16,6 @@ const Step2 = ({ updateCV, cvData }) => {
   const emptyExperience = {
     jobTitle: "",
     company: "",
-    // employment: "",
     position: '',
     location:"",
     startDate: "",
