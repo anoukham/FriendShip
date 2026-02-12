@@ -1,6 +1,6 @@
 "use client";
 
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import axiosPrivate from "@/lib/axios.private";
 
 export function useSaveCV() {
@@ -29,6 +29,53 @@ export function useGetAllCV() {
     },
   });
 }
+
+
+export function useCVInfinite(filters = {}) {
+    return useInfiniteQuery({
+        queryKey: ["infinite"],
+        queryFn: async ({ pageParam = 1 }) => {
+            const params = {
+                page: pageParam,
+                limit: 3,
+                // ...filters //{[page:2]}
+            };
+            
+            const response = await axiosPrivate.get(`/cs/labor/cv`, { params });
+            // console.log('data321', response)
+            return response.data;
+        },
+
+        initialPageParam: 1,
+        getNextPageParam: (data, allPages) => {
+            // console.log('config2134', data)
+            const config = data.meta;
+            if (!config) return undefined;
+            
+            const hasMore = config.page < config.totalPage;
+            if (!hasMore) return undefined;
+            return config.page + 1;
+        },
+
+        staleTime: 5 * 60 * 1000,
+    });
+}
+
+
+export function useGetDefaultCV() {
+  return useQuery({
+    queryKey: ["defaultCV"],
+    queryFn: async () => {
+      const response = await axiosPrivate.get(`/cs/labor/cv`, {
+        params: { isDefault: true },
+      });
+      return response.data;
+    },
+    refetchOnMount: true
+  });
+}
+
+
 
 export function useGetIDCV(id) {
   return useQuery({
@@ -73,7 +120,7 @@ export function useUpdateIDCV() {
         console.log("🔴 ERROR DATA:", error?.response?.data);
         console.log("🔴 ERROR MESSAGE:", error?.message);
 
-        throw error; // ต้อง throw ไม่งั้น react-query จะคิดว่าสำเร็จ
+        throw error; 
       }
     },
 
@@ -83,6 +130,27 @@ export function useUpdateIDCV() {
 
     onError: (error) => {
       console.log("❌ onError:", error?.response?.data);
+    },
+  });
+}
+
+
+
+export function useSetDefaultCV() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async (id) => {
+      const response = await axiosPrivate.put(
+        `/cs/labor/cv/${id}/set-default`
+      );
+      return response.data;
+    },
+
+    onSuccess: () => {
+      // refresh list
+      queryClient.invalidateQueries(["infinite"]);
+      queryClient.invalidateQueries(["defaultCV"]);
     },
   });
 }

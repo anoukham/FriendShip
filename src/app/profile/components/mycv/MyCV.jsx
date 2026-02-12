@@ -1,14 +1,15 @@
-import { useDeleteIDCV, useGetAllCV } from "@/hooks/useUserCV";
+import { useCVInfinite, useDeleteIDCV, useGetAllCV, useSetDefaultCV } from "@/hooks/useUserCV";
 import {
   setOpenModalViewCV,
   setOpenModalEditCV,
 } from "@/store/slices/configSlice";
 import { Eye, IdCard, Mail, Pen, Phone, User, X } from "lucide-react";
 import Link from "next/link";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import ModalViewCV from "./ModalViewCV";
 import ModalEditCV from "./edit/ModalEditCV";
+import axiosPrivate from "@/lib/axios.private";
 
 const MyCV = () => {
   const dispatch = useDispatch();
@@ -21,13 +22,26 @@ const MyCV = () => {
     isLoading: usercvLoading,
     error: usercvError,
   } = useGetAllCV();
+
   const deleteCV = useDeleteIDCV();
 
-  if (usercvLoading) {
+  const { mutate: setDefaultCV, isPending } = useSetDefaultCV();
+
+  const {
+    data,
+    fetchNextPage,
+    hasNextPage,
+    isFetchingNextPage,
+    refetch,
+    isLoading,
+    error,
+  } = useCVInfinite();
+
+  if (isLoading) {
     return <div>Loading cv...</div>;
   }
 
-  if (usercvError) {
+  if (error) {
     return <div>Error loading cv</div>;
   }
 
@@ -45,7 +59,9 @@ const MyCV = () => {
     });
   };
 
-  console.log("cv", usercvData);
+  const allCV = data?.pages.flatMap((page) => page.data) || [];
+
+  // console.log('datatesdt' , data)
   return (
     // <div className="bg-gray-50 h-full p-8 flex flex-col gap-8 relative">
     //   <div className="flex flex-col gap-4">
@@ -114,7 +130,7 @@ const MyCV = () => {
         <div className="text-xl font-bold">My CV</div>
       </div>
       <div className="bg-gray-100 flex-1 flex flex-col gap-4 rounded-lg p-4 overflow-y-auto">
-        {usercvData?.data?.map((item) => (
+        {allCV?.map((item) => (
           <div
             key={item.id}
             onClick={() => {}}
@@ -141,6 +157,16 @@ const MyCV = () => {
             </div>
             <div className="flex gap-4 items-center">
               <button
+                onClick={() => setDefaultCV(item.id)}
+                disabled={isPending}
+                className={`px-4 py-2 rounded-lg cursor-pointer 
+                 ${item.isDefault ? "bg-green-500 text-white" : "bg-blue-100"}
+                `}
+              >
+                {item.isDefault ? "Default" : "Set Default"}
+              </button>
+
+              <button
                 onClick={() => {
                   (dispatch(setOpenModalViewCV()), setId(item.id));
                 }}
@@ -166,8 +192,9 @@ const MyCV = () => {
           </div>
         ))}
       </div>
-      <div>{isOpenModalViewCV && <ModalViewCV id = {id}/>}</div>
-      <div>{isOpenModalEditCV && <ModalEditCV id = {id}/>}</div>
+
+      <div>{isOpenModalViewCV && <ModalViewCV id={id} />}</div>
+      <div>{isOpenModalEditCV && <ModalEditCV id={id} />}</div>
     </div>
   );
 };

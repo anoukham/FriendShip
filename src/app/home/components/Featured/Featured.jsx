@@ -42,7 +42,7 @@ const Featured = () => {
             <hr className="text-gray-200" />
             <div className="flex flex-row justify-between items-center">
               <div className="text-xs text-gray-400">{item.postime}</div>
-              <button className="text-blue-500 font-bold text-sm hover:text-blue-700 hover:scale-103">
+              <button className="text-blue-500 font-bold text-sm hover:text-blue-700 hover:scale-103 cursor-pointer">
                 Apply Now
               </button>
             </div>

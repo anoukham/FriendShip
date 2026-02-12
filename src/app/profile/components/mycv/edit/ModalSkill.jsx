@@ -4,8 +4,8 @@ import { setCloseModalEditCVSkill } from "@/store/slices/configSlice";
 import { useDispatch } from "react-redux";
 
 
-const ModalSkill = ({ setForm, form }) => {
-    const dispatch = useDispatch();
+const ModalSkill = ({ setForm, form, checkDirty }) => {
+  const dispatch = useDispatch();
   const [skill, setSkill] = useState([]);
   const [language, setLanguage] = useState([]);
 
@@ -73,11 +73,15 @@ const ModalSkill = ({ setForm, form }) => {
   };
 
   const handleSave = () => {
-  setForm((prev) => ({
-    ...prev,
-    skills: skill,
+    const newData = {
+      ...form,
+      skills: skill,
     languages: language,
-  }));
+    };
+
+    setForm(newData);
+    checkDirty(newData); 
+
   dispatch(setCloseModalEditCVSkill());
 };
 

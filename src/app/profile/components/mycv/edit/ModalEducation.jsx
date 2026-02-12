@@ -11,7 +11,7 @@ import React, { useEffect, useState } from "react";
 import { setCloseModalEditCVEducation } from "@/store/slices/configSlice";
 import { useDispatch } from "react-redux";
 
-const ModalEducation = ({ setForm, form }) => {
+const ModalEducation = ({ setForm, form, checkDirty }) => {
   const emptyEducation = {
     school: "",
     degree: "",
@@ -24,14 +24,9 @@ const ModalEducation = ({ setForm, form }) => {
 
   const dispatch = useDispatch();
   const [formdata, setFormData] = useState(emptyEducation);
-  const [educations, setEducations] = useState([]);
   const [editIndex, setEditIndex] = useState(null);
 
-  useEffect(() => {
-    if (form?.education) {
-      setEducations(form.education);
-    }
-  }, [form?.education]);
+  const educations = form.education || [];
 
   //   const addJob = () => {
   //     if (!canAddEducation) return;
@@ -65,12 +60,13 @@ const ModalEducation = ({ setForm, form }) => {
     if (!confirm("confirm?")) return;
 
     const updated = educations.filter((_, i) => i !== index);
-    setEducations(updated);
-
-    setForm((prev) => ({
-      ...prev,
+    const newData = {
+      ...form,
       education: updated,
-    }));
+    };
+
+    setForm(newData);
+    checkDirty(newData);
 
     if (editIndex === index) {
       setFormData(emptyEducation);
@@ -80,6 +76,7 @@ const ModalEducation = ({ setForm, form }) => {
 
   const handleSave = () => {
     let updated;
+    if (!canAddEducation) return;
 
     if (editIndex === null) {
       // ➕ ADD
@@ -91,9 +88,13 @@ const ModalEducation = ({ setForm, form }) => {
       );
     }
 
-    setEducations(updated);
-    setForm((prev) => ({ ...prev, education: updated }));
+    const newData = {
+      ...form,
+      education: updated,
+    };
 
+    setForm(newData);
+    checkDirty(newData);
     setFormData(emptyEducation);
     setEditIndex(null);
   };
@@ -107,13 +108,13 @@ const ModalEducation = ({ setForm, form }) => {
     }));
   };
 
-  //   const canAddEducation =
-  //     formdata.school.trim() !== "" &&
-  //     formdata.degree.trim() !== "" &&
-  //     formdata.fieldOfStudy.trim() !== "" &&
-  //     formdata.startDate !== "" &&
-  //     (formdata.current || formdata.endDate !== "") &&
-  //     formdata.description !== "";
+  const canAddEducation =
+    formdata.school.trim() !== "" &&
+    formdata.degree.trim() !== "" &&
+    formdata.fieldOfStudy.trim() !== "" &&
+    formdata.startDate !== "" &&
+    (formdata.current || formdata.endDate !== "") &&
+    formdata.description !== "";
 
   const formatDate = (date) => {
     if (!date) return "";
@@ -297,7 +298,14 @@ const ModalEducation = ({ setForm, form }) => {
         <div className="flex justify-end">
           <button
             onClick={handleSave}
-            className="bg-blue-500 text-white px-4 py-2 rounded cursor-pointer"
+            disabled={!canAddEducation}
+            className={`px-4 py-2 rounded text-white
+            ${
+              canAddEducation
+              ? "bg-blue-500 cursor-pointer"
+              : "bg-slate-300 cursor-not-allowed"
+            }
+          `}
           >
             {editIndex === null ? "Add Education" : "Save Changes"}
           </button>

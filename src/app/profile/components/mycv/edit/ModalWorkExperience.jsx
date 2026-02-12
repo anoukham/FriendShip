@@ -10,8 +10,8 @@ import React, { useEffect, useState } from "react";
 import { setCloseModalEditCVExperience } from "@/store/slices/configSlice";
 import { useDispatch } from "react-redux";
 
-const ModalWorkExperience = ({ setForm, form }) => {
-    const dispatch = useDispatch();
+const ModalWorkExperience = ({ setForm, form, checkDirty }) => {
+  const dispatch = useDispatch();
   const emptyExperience = {
     jobTitle: "",
     company: "",
@@ -24,14 +24,9 @@ const ModalWorkExperience = ({ setForm, form }) => {
   };
 
   const [formdata, setFormData] = useState(emptyExperience);
-  const [experiences, setExperiences] = useState([]);
   const [editIndex, setEditIndex] = useState(null);
 
-  useEffect(() => {
-    if (form?.experience) {
-      setExperiences(form.experience);
-    }
-  }, [form?.experience]);
+  const experiences = form.experience || [];
 
   const toDateInputValue = (date) => {
     if (!date) return "";
@@ -52,8 +47,14 @@ const ModalWorkExperience = ({ setForm, form }) => {
     if (!confirm("Delete this job?")) return;
 
     const updated = experiences.filter((_, i) => i !== index);
-    setExperiences(updated);
-    setForm((prev) => ({ ...prev, experience: updated }));
+
+    const newData = {
+      ...form,
+      experience: updated,
+    };
+
+    setForm(newData);
+    checkDirty(newData);
 
     if (editIndex === index) {
       setFormData(emptyExperience);
@@ -63,6 +64,7 @@ const ModalWorkExperience = ({ setForm, form }) => {
 
   const handleSave = () => {
     let updated;
+    if (!canAddJob) return;
 
     if (editIndex === null) {
       updated = [...experiences, formdata];
@@ -72,8 +74,14 @@ const ModalWorkExperience = ({ setForm, form }) => {
       );
     }
 
-    setExperiences(updated);
-    setForm((prev) => ({ ...prev, experience: updated }));
+    const newData = {
+      ...form,
+      experience: updated,
+    };
+
+    setForm(newData);
+    checkDirty(newData); 
+
     setFormData(emptyExperience);
     setEditIndex(null);
   };
@@ -93,6 +101,14 @@ const ModalWorkExperience = ({ setForm, form }) => {
       year: "numeric",
     });
   };
+
+  const canAddJob =
+    formdata.jobTitle.trim() !== "" &&
+    formdata.company.trim() !== "" &&
+    formdata.employment !== "" &&
+    formdata.startDate !== "" &&
+    (formdata.current || formdata.endDate !== "");
+
 
   return (
     <div className="absolute inset-0 py-2 bg-black/40 flex justify-center items-center z-10">
@@ -253,7 +269,14 @@ const ModalWorkExperience = ({ setForm, form }) => {
         <div className="flex justify-end">
           <button
             onClick={handleSave}
-            className="bg-blue-500 text-white py-2 rounded px-2"
+            disabled={!canAddJob}
+            className={`px-4 py-2 rounded text-white
+            ${
+              canAddJob
+              ? "bg-blue-500 cursor-pointer"
+              : "bg-slate-300 cursor-not-allowed"
+            }
+          `}
           >
             {editIndex === null ? "Add Experience" : "Save Changes"}
           </button>

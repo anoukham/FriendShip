@@ -56,29 +56,28 @@ export function useNews(params = {}) {
  * // Load more button:
  * <button onClick={() => fetchNextPage()} disabled={!hasNextPage}>Load More</button>
  */
-export function useNewsInfinite(filters = {}, limit = 10) {
+export function useNewsInfinite(filters = {}) {
     return useInfiniteQuery({
-        queryKey: ["news", "infinite", filters],
+        queryKey: ["news", "infinite"],
         queryFn: async ({ pageParam = 1 }) => {
             const params = {
                 page: pageParam,
-                limit: limit,
-                sort: { created: -1 },
-                ...filters
+                ...filters //{[page:2]}
             };
             
             const response = await axiosPublic.get("cs/common/news", { params });
+            console.log('data', response.data)
             return response.data;
         },
 
         initialPageParam: 1,
-        getNextPageParam: (lastPage, allPages) => {
-            const config = lastPage.config;
+        getNextPageParam: (data, allPages) => {
+            console.log('config', data)
+            const config = data.meta;
             if (!config) return undefined;
             
             const hasMore = config.page < config.totalPage;
             if (!hasMore) return undefined;
-            
             return config.page + 1;
         },
 

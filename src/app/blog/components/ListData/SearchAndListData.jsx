@@ -32,6 +32,7 @@ const SearchPage = () => {
     dispatch(fetchNews(cond)).then(res=>{
       setMeta(res?.meta)
       setCurrPage(res?.meta?.page)
+
     });
   }
 

@@ -84,7 +84,7 @@ const Step6 = ({ updateCV, cvData, setStep }) => {
             <div>Work Experience</div>
 
             <Pen 
-            onClick={() => {setStep(2)}}
+            onClick={() => {setStep(3)}}
             className="cursor-pointer text-blue-500" size={16} />
           </div>
           <div className="flex flex-wrap gap-4">
@@ -127,7 +127,7 @@ const Step6 = ({ updateCV, cvData, setStep }) => {
           <div className="flex justify-between">
             <div>Skills</div>
             <Pen 
-            onClick={() => {setStep(3)}}
+            onClick={() => {setStep(4)}}
             className="cursor-pointer text-blue-500" size={16} />
           </div>
           <div className="text-[10px] sm:text-xs flex flex-wrap gap-2">
@@ -156,7 +156,7 @@ const Step6 = ({ updateCV, cvData, setStep }) => {
           <div className="flex justify-between">
             <div>Education</div>
             <Pen 
-            onClick={() => {setStep(4)}}
+            onClick={() => {setStep(2)}}
             className="cursor-pointer text-blue-500" size={16} />
           </div>
           <div >

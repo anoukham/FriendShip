@@ -58,10 +58,12 @@ const ModalEditCV = ({ id }) => {
 
     salaryExpectation: {},
   });
+  const [originalForm, setOriginalForm] = useState(null);
+  const [isDirty, setIsDirty] = useState(false);
 
   useEffect(() => {
     if (usercvData?.data) {
-      setForm({
+      const data = {
         title: usercvData?.data?.title || "",
         email: usercvData?.data?.email || "",
         phone: usercvData?.data?.phone || "",
@@ -72,7 +74,11 @@ const ModalEditCV = ({ id }) => {
         skills: usercvData?.data?.skills || [],
         languages: usercvData?.data?.languages || [],
         salaryExpectation: usercvData?.data?.salaryExpectation || {},
-      });
+      };
+
+      setForm(data);
+      setOriginalForm(data);
+      setIsDirty(false);
     }
   }, [usercvData]);
 
@@ -97,13 +103,16 @@ const ModalEditCV = ({ id }) => {
   };
 
   const handleSalaryChange = (field, value) => {
-    setForm((prev) => ({
-      ...prev,
+    const newData = {
+      ...form,
       salaryExpectation: {
-        ...prev.salaryExpectation,
+        ...form.salaryExpectation,
         [field]: value,
       },
-    }));
+    };
+
+    setForm(newData);
+    checkDirty(newData);
   };
 
   const handleConfirm = () => {
@@ -125,15 +134,22 @@ const ModalEditCV = ({ id }) => {
       },
       {
         onSuccess: () => {
-          alert("แก้ไข CV สำเร็จ");
+          alert("success");
+          setOriginalForm(form); 
+          setIsDirty(false);
           dispatch(setCloseModalEditCV());
         },
+
         onError: (err) => {
           console.log("❌ BACKEND ERROR:", err.response.data);
-          alert("ข้อมูลไม่ครบหรือรูปแบบไม่ถูกต้อง");
+          alert("fail");
         },
       },
     );
+  };
+
+  const checkDirty = (newData) => {
+    setIsDirty(JSON.stringify(newData) !== JSON.stringify(originalForm));
   };
 
   console.log("cvder", usercvData);
@@ -155,23 +171,39 @@ const ModalEditCV = ({ id }) => {
               <User />
             </div>
             <div className="flex flex-col gap-2">
-              {/* <div>
-                {userData?.data?.firstName} {userData?.data?.lastName}
-              </div> */}
-              <input
+              <div>
+                <div className="text-slate-600 text-sm">
+                  name
+                </div>
+                <input
                 //   name="title"
                 value={form.title}
-                onChange={(e) => setForm({ ...form, title: e.target.value })}
+                onChange={(e) => {
+                  const newData = { ...form, title: e.target.value };
+                  setForm(newData);
+                  checkDirty(newData);
+                }}
                 placeholder="e.g. naem"
                 className="appearance-none rounded-sm h-8 w-full px-3 py-2 border border-gray-600 placeholder-gray-500 text-gray-900  focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
               />
-              <input
+              </div>
+              <div>
+                <div className="text-slate-600 text-sm">
+                  address:
+                </div>
+                <input
                 //   name="title"
                 value={form.address}
-                onChange={(e) => setForm({ ...form, address: e.target.value })}
+                onChange={(e) => {
+                  const newData = { ...form, address: e.target.value };
+                  setForm(newData);
+                  checkDirty(newData);
+                }}
                 placeholder="e.g. Senior Product Designer"
                 className="appearance-none rounded-sm h-8 w-full px-3 py-2 border border-gray-600 placeholder-gray-500 text-gray-900  focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
               />
+              </div>
+              
               {/* <div>{usercvData?.data?.title}</div>
               <div>{usercvData?.data?.address}</div> */}
             </div>
@@ -184,7 +216,11 @@ const ModalEditCV = ({ id }) => {
                 <input
                   //   name="title"
                   value={form.email}
-                  onChange={(e) => setForm({ ...form, email: e.target.value })}
+                  onChange={(e) => {
+                    const newData = { ...form, email: e.target.value };
+                    setForm(newData);
+                    checkDirty(newData);
+                  }}
                   placeholder="e.g. Senior Product Designer"
                   className="appearance-none rounded-sm h-8 w-full px-3 py-2 border border-gray-400 placeholder-gray-500 text-gray-900  focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
                 />
@@ -195,7 +231,11 @@ const ModalEditCV = ({ id }) => {
                 <input
                   //   name="title"
                   value={form.phone}
-                  onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                  onChange={(e) => {
+                    const newData = { ...form, phone: e.target.value };
+                    setForm(newData);
+                    checkDirty(newData);
+                  }}
                   placeholder="e.g. Senior Product Designer"
                   className="appearance-none rounded-sm h-8 w-full px-3 py-2 border border-gray-400 placeholder-gray-500 text-gray-900  focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
                 />
@@ -209,7 +249,11 @@ const ModalEditCV = ({ id }) => {
               <textarea
                 // name="summary"
                 value={form.summary}
-                onChange={(e) => setForm({ ...form, summary: e.target.value })}
+                onChange={(e) => {
+                  const newData = { ...form, summary: e.target.value };
+                  setForm(newData);
+                  checkDirty(newData);
+                }}
                 placeholder="Tell us a little bit about yourself..."
                 className="h-20 appearance-none bg-slate-100 rounded-sm relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900  focus:outline-none focus:ring-blue-500 focus:border-blue-500 focus:z-10 sm:text-sm"
               ></textarea>
@@ -406,24 +450,27 @@ const ModalEditCV = ({ id }) => {
         <div className="text-end">
           <button
             onClick={handleConfirm}
-            className="bg-green-300 px-4 py-1 rounded-lg cursor-pointer"
+            disabled={!isDirty}
+            className={`px-4 py-1 rounded-lg
+    ${isDirty ? "bg-green-300 cursor-pointer" : "bg-gray-300 cursor-not-allowed"}
+  `}
           >
-            Comfirm
+            Confirm
           </button>
         </div>
         <div>
           {isOpenModalEditCVEducation && (
-            <ModalEducation form={form} setForm={setForm} />
+            <ModalEducation form={form} setForm={setForm} checkDirty = {checkDirty}/>
           )}
         </div>
         <div>
           {isOpenModalEditCVSkill && (
-            <ModalSkill form={form} setForm={setForm} />
+            <ModalSkill form={form} setForm={setForm} checkDirty = {checkDirty}/>
           )}
         </div>
         <div>
           {isOpenModalEditCVExperience && (
-            <ModalWorkExperience form={form} setForm={setForm} />
+            <ModalWorkExperience form={form} setForm={setForm} checkDirty = {checkDirty}/>
           )}
         </div>
       </div>

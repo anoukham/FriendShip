@@ -9,6 +9,7 @@ const initialState = {
     isOpenModalEditCVEducation: false,
     isOpenModalEditCVSkill: false,
     isOpenModalEditCVExperience: false,
+    isOpenModaleKYC: false,
  
 };
 
@@ -49,6 +50,14 @@ const conFigSlice = createSlice({
 
         setCloseModalEditProfile: (state) => {
             state.isOpenModalEditProfile = false;
+        },
+
+        setOpenModaleKYC: (state) => {
+            state.isOpenModaleKYC = true;
+        },
+
+        setCloseModaleKYC: (state) => {
+            state.isOpenModaleKYC = false;
         },
 
          /* ===== CV ===== */
@@ -114,7 +123,9 @@ export const {
     setOpenModalEditCVSkill,
     setCloseModalEditCVSkill,
     setOpenModalEditCVExperience,
-    setCloseModalEditCVExperience
+    setCloseModalEditCVExperience,
+    setOpenModaleKYC,
+    setCloseModaleKYC,
 } = conFigSlice.actions;
 
 export default conFigSlice.reducer;

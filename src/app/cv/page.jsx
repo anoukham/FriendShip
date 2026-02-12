@@ -48,8 +48,8 @@ const page = () => {
     skills: [],
 
     languages: [],
-    certificates: [],
-        projects: [],
+    // certificates: [],
+    //     projects: [],
 
     // employment: "",
     // WorkStyle: "",
@@ -69,8 +69,8 @@ const page = () => {
         experiences: [],
         skills: [],
         languages: [],
-        certificates: [],
-        projects: [],
+        // certificates: [],
+        // projects: [],
 
         // employment: "",
         // WorkStyle: "",
@@ -103,13 +103,13 @@ const page = () => {
       case 4:
         return cvData.skills && cvData.skills.length > 0;
 
-      case 5:
-        return (
-          Array.isArray(cvData.certificates) && cvData.certificates.length > 0 || cvData.certificates === null 
-          && Array.isArray(cvData.projects) && cvData.projects.length > 0 || cvData.projects === null
-        );
+      // case 5:
+      //   return (
+      //     Array.isArray(cvData.certificates) && cvData.certificates.length > 0 || cvData.certificates === null 
+      //     && Array.isArray(cvData.projects) && cvData.projects.length > 0 || cvData.projects === null
+      //   );
 
-      case 6: 
+      case 5: 
       return (
           // cvData.employment &&
           // cvData.WorkStyle &&
@@ -185,12 +185,12 @@ const page = () => {
           {step === 2 && <Step4 updateCV={updateCV} cvData={cvData} />}
           {step === 3 && <Step2 updateCV={updateCV} cvData={cvData} />}
           {step === 4 && <Step3 updateCV={updateCV} cvData={cvData} />}
-          {step === 5 && <Step7 updateCV={updateCV} cvData={cvData}/>}
-          {step === 6 && <Step5 updateCV={updateCV} cvData={cvData} />}
-          {step === 7 && (
+          {/* {step === 5 && <Step7 updateCV={updateCV} cvData={cvData}/>} */}
+          {step === 5 && <Step5 updateCV={updateCV} cvData={cvData} />}
+          {step === 6 && (
             <Step6 updateCV={updateCV} cvData={cvData} setStep={setStep} />
           )}
-           {step === 8 &&
+           {step === 7 &&
           <div className="flex justify-center items-center">
           {usercvLoading && <p>Saving...</p>}
           {usercvError && <p>Error saving CV</p>}

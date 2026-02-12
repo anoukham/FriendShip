@@ -1,29 +1,37 @@
 "use client";
 
 import { ChevronDown, Search, User } from "lucide-react";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useDispatch } from "react-redux";
 import { useNewsInfinite, useCategories, useNewsDetail } from "@/hooks/useNews";
 import { setOpenModalBlogDetail, setSelectedNewsId } from "@/store/slices/configSlice";
 import { useDebounce } from "@/hooks/useDebounce";
-
+       
 const SearchPage = () => {
   const dispatch = useDispatch();
   const [activeCategory, setActiveCategory] = useState(null);
   const [searchTerm, setSearchTerm] = useState('');
   
+  // useEffect(() => {
+  //   console.log('1234')
+  // }, [])
+
   // Debounce search term (300ms delay)
-  const debouncedSearchTerm = useDebounce(searchTerm, 500);
+  const debouncedSearchTerm = useDebounce(searchTerm, 5000);
+
+// console.log('searchTerm',searchTerm)
 
   // Build filters for infinite query
   const filters = {
-    condition: activeCategory ? {
-      categoryCode: { equal: activeCategory }
-    } : {},
-    limit: 8,
-    page: 1,
+    condition:{},
+    limit: 5,
     keyword: debouncedSearchTerm
   };
+
+  if(activeCategory)
+  {
+    filters.condition = {categoryCode : { equal: activeCategory }}
+  }
 
   // TanStack Query infinite scroll
   const {
@@ -31,9 +39,10 @@ const SearchPage = () => {
     fetchNextPage,
     hasNextPage,
     isFetchingNextPage,
+    refetch,
     isLoading,
     error
-  } = useNewsInfinite(filters, 8);
+  } = useNewsInfinite(filters);
 
   const { data: categoriesData, isLoading: categoriesLoading, error: categoriesError } = useCategories();
  
@@ -65,6 +74,12 @@ const SearchPage = () => {
     );
   }
 
+  const search = () => {
+    refetch()
+    // console.log('123')
+  }
+
+  // console.log('blog', data)
   return (
     <div className="container mx-auto flex flex-col gap-12 px-4 py-16">
       <div className="flex flex-col gap-4 sm:gap-0 sm:flex-row sm:justify-between">
@@ -93,6 +108,7 @@ const SearchPage = () => {
             placeholder="Search articles, topics..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
+            onKeyDown={search}
             className="h-6 pl-6 sm:pl-8 lg:pl-10 md:h-4 lg:h-9 w-full text-[8px] sm:text-xs lg:text-sm"
           />
           {searchTerm !== debouncedSearchTerm && (

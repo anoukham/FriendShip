@@ -16,13 +16,15 @@ const Header = () => {
   const dispatch = useDispatch();
   const { profile } = useSelector((state) => state);
 
-  const { data: userData, isLoading: userLoading, error: userError } = useUserProfile();
+  // const { data: userData, isLoading: userLoading, error: userError } = useUserProfile();
 
   useEffect (() => {
     // dispatch(fetchProfile())
   }, [])
 
- 
+  console.log('status', status)
+  console.log('session', session)
+
   return (
     <>
       <div className="bg-white px-4 fixed z-50 w-full border-b border-gray-200">
@@ -68,19 +70,32 @@ const Header = () => {
                   {t('common.postAJob')}
                 </button>
                 {
-                  status === "authenticated" ? (
+                  status === "authenticated" && session?.user?.type === "PARTNER" ? (
                     <div className="flex gap-2 items-center justify-center cursor-pointer">
                       <Link
                         onClick={() => { }}
-                        href="/profile"
+                        href="/profilePartner"
                         className="text-sm">
-                        {t('common.hi')}, {userData?.data.firstName} {userData?.data.lastName}
+                        {t('common.hi')}, {session?.user.name}
                       </Link>
                       <button className=" cursor-pointer text-sm hover:text-pink-500" onClick={() => signOut()}>
                         <LogOut size={16} />
                       </button>
                     </div>
-                  ) : (
+                  ) : status === "authenticated" && session?.user?.type === "LABOR" ? (
+                    <div className="flex gap-2 items-center justify-center cursor-pointer">
+                      <Link
+                        onClick={() => { }}
+                        href="/profile"
+                        className="text-sm">
+                        {t('common.hi')}, {session?.user.name}
+                      </Link>
+                      <button className=" cursor-pointer text-sm hover:text-pink-500" onClick={() => signOut()}>
+                        <LogOut size={16} />
+                      </button>
+                    </div>
+                  )
+                  : (
                     <Link href="/login" className="hover:bg-gray-100 py-2 px-4 rounded-full cursor-pointer text-sm">
                       {t('common.signIn')}
                     </Link>
