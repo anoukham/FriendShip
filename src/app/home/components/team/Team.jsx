@@ -32,10 +32,10 @@ const Team = () => {
         TRUSTED BY TEAMS THAT CARE ABOUT PEOPLE
       </div>
 
-      <Carousel responsive={responsive} autoPlay autoPlaySpeed={5000} itemClass="flex justify-center">
+      <Carousel responsive={responsive} autoPlay arrows={false} infinite={true} showDots={true} autoPlaySpeed={5000} itemClass="flex justify-center">
         {Logos.map((item) => (
-          <div key={item.id} className="h-20">
-            <img src={item.src} alt={item.name} className="h-20" />
+          <div key={item.id} className="">
+            <img src={item.src} alt={item.name} className="h-30 w-30" />
           </div>
         ))}
       </Carousel>

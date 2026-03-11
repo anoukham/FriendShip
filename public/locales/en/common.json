@@ -1,0 +1,36 @@
+{
+  "common": {
+    "findJobs": "Find Jobs",
+    "companies": "Companies", 
+    "about": "About",
+    "howItWork": "How it Work",
+    "contact": "Contact",
+    "postAJob": "Post a Job",
+    "signIn": "Sign In",
+    "hi": "Hi",
+    "logout": "Logout",
+    "language": "Language"
+  },
+  "login": {
+    "welcomeBackJobSeekers": "Welcome Back! Job Seekers",
+    "welcomeBackEmployer": "Welcome Back! Employer",
+    "pleaseEnterDetails": "Please enter your details to access your account.",
+    "pleaseEnterDetailsEmployer": "Please enter your details to access your account. Employer",
+    "jobSeekers": "Job Seekers", 
+    "employer": "Employer",
+    "emailAddress": "Email Address",
+    "password": "Password",
+    "forgotPassword": "Forgot password?",
+    "login": "Log in",
+    "signingIn": "Signing in...",
+    "newToFriendship": "New to FriendShip?",
+    "createAccount": "Create an account",
+    "backToHome": "← Back to home",
+    "orContinueWith": "OR CONTINUE WITH",
+    "google": "Google",
+    "linkedIn": "LinkedIn",
+    "trustedByCompanies": "Trusted by 10,000+ Companies",
+    "connectWithTalent": "Connect with talent that drives your business forward.",
+    "supportiveNetworking": "Join the community where supportive networking meets professional growth."
+  }
+}

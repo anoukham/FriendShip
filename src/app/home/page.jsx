@@ -5,11 +5,14 @@ import Category from './components/category/Category'
 import FriendShipWork from './components/FriendShipWork'
 import Featured from './components/Featured/Featured'
 import ManageWork from './components/ManageWork'
-import Testtionminal from './components/testtionminal/Testtionminal'
+import Testtionminal from './components/testionminal/Testionminal'
+import Header from '@/components/general/Header'
+import Footer from '@/components/general/Footer'
 
 function HomePage() {
   return <>
     <div className='bg-gray-100 w-full h-full mx-auto'>
+      <Header />
       <HeroSection />
       <Teams />
       <Category />
@@ -17,6 +20,7 @@ function HomePage() {
       <Featured />
       <ManageWork />
       <Testtionminal />
+      <Footer />
     </div>
   </>
 }

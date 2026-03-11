@@ -1,6 +1,5 @@
 import "./globals.css";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
+import { Providers } from "@/providers/Providers";
 
 export const metadata = {
   title: "Employment Service",
@@ -9,16 +8,16 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body
         className={`antialiased`}
       >
-        <Header />
-
-        {children}
-        <Footer />
+        <Providers >
+          {children}
+        </Providers>
       </body>
-      
+
     </html>
   );
 }
+
